@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_040",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project named secondary computed field celkemKreditu instead of totalCredits",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 40.",
+    "The strict profile does not accept celkemKreditu as totalCredits. The secondary field is missing and the alias is extra."
+  ]
+}

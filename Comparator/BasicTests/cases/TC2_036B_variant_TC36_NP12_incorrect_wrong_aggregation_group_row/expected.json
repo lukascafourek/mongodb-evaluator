@@ -1,0 +1,18 @@
+{
+  "taskId": "NP12_T2B",
+  "caseId": "TC2_036B_variant_TC36_NP12_incorrect_wrong_aggregation_group_row",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "command": "aggregate",
+      "weight": 0
+    },
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because FORBIDDEN_COMMAND_USED: forbidden command `aggregate` was used; the original result defect remains (WRONG_DOCUMENT_SET)."
+}

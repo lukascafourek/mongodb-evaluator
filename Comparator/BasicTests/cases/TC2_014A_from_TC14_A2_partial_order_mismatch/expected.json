@@ -1,0 +1,13 @@
+{
+  "taskId": "A2_T2A",
+  "caseId": "TC2_014A_from_TC14_A2_partial_order_mismatch",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "ORDER_MISMATCH",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but ORDER_MISMATCH: top-level row order differs where the comparison rule requires order."
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Primary computed field derived from the joined collection has an incorrect value (isPrimaryGoal: true)",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_016"
+}

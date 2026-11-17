@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_037_unsupported_required_analysis",
+  "taskId": "RULE_QUERY_VALIDITY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "policy flaw",
+  "controlledDifference": "Both executions succeed, but a valid helper-based computation cannot be analyzed by the supported parser. Required lineage is unavailable, not syntactically invalid.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

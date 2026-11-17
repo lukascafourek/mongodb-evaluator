@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "Even when ignoring extra fields in projection, a field explicitly marked as required: true (email) is missing",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_080"
+}

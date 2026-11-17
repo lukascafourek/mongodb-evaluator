@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "weight": 0.0
+    },
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Use of forbidden command aggregate and omission of mandatory command find",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "caseId": "TT4_012"
+}

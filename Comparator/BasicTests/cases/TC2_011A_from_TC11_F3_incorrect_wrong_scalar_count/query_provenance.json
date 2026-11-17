@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_011A_from_TC11_F3_incorrect_wrong_scalar_count",
+  "taskId": "F3_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "filter flaw",
+  "controlledDifference": "The student omits some hands-on assessment types from the regex, so the count is too low.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC11_F3_incorrect_wrong_scalar_count",
+  "sourceTaskId": "F3"
+}

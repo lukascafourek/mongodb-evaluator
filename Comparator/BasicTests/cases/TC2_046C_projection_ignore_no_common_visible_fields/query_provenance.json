@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_046C_projection_ignore_no_common_visible_fields",
+  "taskId": "PROJECTION_IGNORE_EVIDENCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level projection.ignore evidence case",
+  "controlledDifference": "projection.ignore has no common visible field or value proving the rows are comparable. The comparator must not accept this as CORRECT.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

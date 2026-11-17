@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_006",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project inside thesis included only title: \"$thesis.title\" (omitted supervisor)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 6."
+  ]
+}

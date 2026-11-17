@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_057A_benign_projection_ignore_duplicate_evidence_correct",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "M1 comparator-level fixture for material row-matching ambiguity diagnostics.",
+  "taskId": "GENERIC_MATERIAL_ROW_AMBIGUITY"
+}

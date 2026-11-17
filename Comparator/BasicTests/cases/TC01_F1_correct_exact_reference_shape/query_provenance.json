@@ -1,0 +1,9 @@
+{
+  "caseId": "TC01_F1_correct_exact_reference_shape",
+  "taskId": "F1",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Same as the reference query.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

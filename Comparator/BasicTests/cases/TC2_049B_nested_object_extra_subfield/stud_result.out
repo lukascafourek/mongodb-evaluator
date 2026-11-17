@@ -1,0 +1,9 @@
+[
+  {
+    "student": "Anna",
+    "address": {
+      "city": "Prague",
+      "country": "CZ"
+    }
+  }
+]

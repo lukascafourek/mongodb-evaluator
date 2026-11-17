@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "Username and email are missing under exact-reference projection. The two identical Brno rows are exchangeable and their alternative pairings do not change the missing-field penalty, so AMBIGUOUS_ROW_MATCH is not supported.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_065"
+}

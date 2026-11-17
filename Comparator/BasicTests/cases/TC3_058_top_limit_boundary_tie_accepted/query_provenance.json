@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_058_top_limit_boundary_tie_accepted",
+  "taskId": "RULE_WINDOW_TIES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Either document tied at the top-limit boundary is acceptable without a required tie-breaker.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

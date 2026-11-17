@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_058K_null_vs_value_same_row_wrong_field_value",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "M2 v3 comparator-level fixture for deterministic JSON primitive wrong field value diagnostics.",
+  "taskId": "GENERIC_WRONG_FIELD_VALUE"
+}

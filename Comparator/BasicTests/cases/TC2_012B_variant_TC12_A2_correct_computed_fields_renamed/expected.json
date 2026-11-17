@@ -1,0 +1,17 @@
+{
+  "taskId": "A2_T2B",
+  "caseId": "TC2_012B_variant_TC12_A2_correct_computed_fields_renamed",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "fields": [
+        "subjectCount",
+        "averageCredits"
+      ],
+      "weight": 1
+    }
+  ],
+  "feedback": "The result is accepted: FIELD_NAME_MISMATCH_ACCEPTED: computed field names differ while the configured computed values match for `subjectCount`, `averageCredits`."
+}

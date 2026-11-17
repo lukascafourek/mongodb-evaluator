@@ -1,0 +1,17 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "ORDER_MISMATCH",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The required _id and email are missing, with incorrect tie ordering. Missing fields are not EXTRA_FIELD.",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "caseId": "TT4_017"
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "department": "Computer Science",
+    "thesis": {
+      "supervisor": "Ing. Jan Marek, Ph.D."
+    },
+    "reviewScores": [
+      94,
+      91,
+      88
+    ],
+    "averageReviewScore": 91.0,
+    "totalPoints": 97
+  },
+  {
+    "department": "Cybernetics",
+    "thesis": {
+      "supervisor": "doc. Ing. Tomas Vacek, Ph.D."
+    },
+    "reviewScores": [
+      90,
+      85,
+      80
+    ],
+    "averageReviewScore": 85.0,
+    "totalPoints": 85
+  },
+  {
+    "department": "Cybernetics",
+    "thesis": {
+      "supervisor": "doc. Ing. Tomas Vacek, Ph.D."
+    },
+    "reviewScores": [
+      90,
+      85,
+      80
+    ],
+    "averageReviewScore": 85.0,
+    "totalPoints": 85
+  },
+  {
+    "department": "Cybernetics",
+    "thesis": {
+      "supervisor": "Ing. Marie Prochazkova, Ph.D."
+    },
+    "reviewScores": [
+      86,
+      82,
+      78
+    ],
+    "averageReviewScore": 82.0,
+    "totalPoints": 88
+  },
+  {
+    "department": "Software Engineering",
+    "thesis": {
+      "supervisor": "Ing. Jan Marek, Ph.D."
+    },
+    "reviewScores": [
+      81,
+      77,
+      77
+    ],
+    "averageReviewScore": 78.33333333333333,
+    "totalPoints": 85
+  }
+]

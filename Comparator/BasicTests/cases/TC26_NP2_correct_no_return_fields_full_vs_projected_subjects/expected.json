@@ -1,0 +1,17 @@
+{
+  "taskId": "NP2",
+  "caseId": "TC26_NP2_correct_no_return_fields_full_vs_projected_subjects",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1.0
+    },
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The same visible subjects are returned under the non-strict projection and order rules. The task did not specify output details or ordering, so fuller rows and a different order are accepted."
+}

@@ -1,0 +1,27 @@
+{
+  "taskId": "GENERIC_GAP_ARRAY_OBJECT_SHAPE",
+  "caseId": "TC2_050D_array_objects_returned_as_parallel_arrays",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "labDays",
+      "path": "$[*].labDays",
+      "weight": 0.8
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "field": "labRooms",
+      "path": "$[*].labRooms",
+      "weight": 0.8
+    },
+    {
+      "code": "MISSING_FIELD",
+      "field": "labs",
+      "path": "$[*].labs",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but EXTRA_FIELD: extra field `labDays` is present at `$[*].labDays`; EXTRA_FIELD: extra field `labRooms` is present at `$[*].labRooms`; and MISSING_FIELD: required field `labs` is missing at `$[*].labs`."
+}

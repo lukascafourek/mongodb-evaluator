@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_055D_nested_flattening_ambiguous_needs_review",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "Task15 comparator-level fixture with hand-authored result evidence.",
+  "taskId": "GENERIC_NESTED_FLATTENING"
+}

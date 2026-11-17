@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_006_double_absolute_near_zero",
+  "taskId": "RULE_NUMERIC",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The absolute Double floor accepts a small difference near zero.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

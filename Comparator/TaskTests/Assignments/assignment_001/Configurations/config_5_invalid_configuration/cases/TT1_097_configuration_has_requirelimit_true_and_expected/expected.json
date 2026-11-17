@@ -1,0 +1,13 @@
+{
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_COMPARISON_CONFIG",
+      "weight": null
+    }
+  ],
+  "feedback": "The case reference uses `$limit: 3`, but the case configuration requires a five-row window. The local reference result therefore contains three rows.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_097"
+}

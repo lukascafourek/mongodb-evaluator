@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_046",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $limit specified value 3 instead of 5 ({ $limit: 3 })",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 46.",
+    "The required five-row window contains only three rows. This is a required-window mismatch, not a top-level shape change."
+  ]
+}

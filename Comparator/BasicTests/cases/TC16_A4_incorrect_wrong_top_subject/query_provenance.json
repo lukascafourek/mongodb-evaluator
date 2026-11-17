@@ -1,0 +1,9 @@
+{
+  "caseId": "TC16_A4_incorrect_wrong_top_subject",
+  "taskId": "A4",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "tie-break flaw",
+  "controlledDifference": "The student finds a subject with the maximum count but uses the wrong tie-breaker.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

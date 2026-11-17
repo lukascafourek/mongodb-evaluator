@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_022_object_array_normalization_multiple",
+  "taskId": "RULE_OBJECT_WRAPPER",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A two-element array cannot be normalized to the required nested object.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

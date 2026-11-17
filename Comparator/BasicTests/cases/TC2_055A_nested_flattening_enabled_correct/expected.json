@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_NESTED_FLATTENING",
+  "caseId": "TC2_055A_nested_flattening_enabled_correct",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "The result is accepted: ACCEPTABLE_PROJECTION_DIFFERENCE."
+}

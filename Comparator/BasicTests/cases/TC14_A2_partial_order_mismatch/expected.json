@@ -1,0 +1,13 @@
+{
+  "taskId": "A2",
+  "caseId": "TC14_A2_partial_order_mismatch",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "ORDER_MISMATCH",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The correct rows were returned, but they are not in the expected order. Sort by the number of subjects in descending order."
+}

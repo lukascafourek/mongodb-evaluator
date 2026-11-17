@@ -1,0 +1,14 @@
+{
+  "caseId": "TT4_017",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In find() projection suppressed _id: 0, omitted email: 1, and in .sort({ gpa: 1 }) omitted secondary sort username: 1",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 17.",
+    "The required _id and email are missing, with incorrect tie ordering. Missing fields are not EXTRA_FIELD.",
+    "The output document order is not guaranteed (or contains unresolved sort ties); exact .out comparison is not reproducible."
+  ],
+  "fixtureCheckPolicy": "skipNondeterministic"
+}

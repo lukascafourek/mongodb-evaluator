@@ -1,0 +1,17 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The email field is missing and Email is extra; the top-level result is still an array of documents.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_015"
+}

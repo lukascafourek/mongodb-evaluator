@@ -1,0 +1,13 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "The relaxed profile permits omission of username and email. The two identical Brno rows have equivalent pairings with no different grading outcome, so a material row ambiguity is not established.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_092"
+}

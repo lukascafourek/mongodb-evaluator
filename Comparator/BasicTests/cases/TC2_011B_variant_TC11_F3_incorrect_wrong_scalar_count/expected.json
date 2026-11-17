@@ -1,0 +1,20 @@
+{
+  "taskId": "F3_T2B",
+  "caseId": "TC2_011B_variant_TC11_F3_incorrect_wrong_scalar_count",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "command": "countDocuments",
+      "weight": 0
+    },
+    {
+      "code": "WRONG_SINGLE_METRIC",
+      "expected": 11,
+      "actual": 10,
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because FORBIDDEN_COMMAND_USED: forbidden command `countDocuments` was used; the original result defect remains (WRONG_SINGLE_METRIC)."
+}

@@ -1,0 +1,13 @@
+{
+  "caseId": "TT1_124",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project omitted _id: 0, omitted unique fields username and email (Brno records collision), and omitted $slice on topScores",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 124.",
+    "The output document order is not guaranteed (or contains unresolved sort ties); exact .out comparison is not reproducible."
+  ],
+  "fixtureCheckPolicy": "skipNondeterministic"
+}

@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_041",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $sort changed primary sort direction to { averageScore: 1, username: 1 } over the same set of 5 documents",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 41.",
+    "Reversing sort before skip/limit changes the selected students, not just their order."
+  ]
+}

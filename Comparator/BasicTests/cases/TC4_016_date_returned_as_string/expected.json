@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_BSON_TYPES",
+  "caseId": "TC4_016_date_returned_as_string",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "instant"
+    }
+  ],
+  "feedback": "An ISO timestamp string does not replace the required BSON Date type."
+}

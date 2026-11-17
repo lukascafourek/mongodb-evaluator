@@ -1,0 +1,19 @@
+{
+  "keyFields": [
+    "id"
+  ],
+  "rows": [
+    {
+      "id": "CTU-DBS-101",
+      "rank": 6
+    },
+    {
+      "id": "CTU-AI-210",
+      "rank": 6
+    },
+    {
+      "id": "CTU-MDB-201",
+      "rank": 5
+    }
+  ]
+}

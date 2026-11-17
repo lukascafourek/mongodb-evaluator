@@ -1,0 +1,14 @@
+{
+  "taskId": "NP10",
+  "caseId": "TC34_NP10_incorrect_forbidden_command_used",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "command": "mapReduce",
+      "weight": 0
+    }
+  ],
+  "feedback": "The visible result matches, but the query uses the forbidden deprecated `mapReduce` command. Use the aggregation pipeline solution instead."
+}

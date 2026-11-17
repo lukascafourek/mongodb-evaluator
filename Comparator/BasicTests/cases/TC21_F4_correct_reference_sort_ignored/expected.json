@@ -1,0 +1,13 @@
+{
+  "taskId": "F4",
+  "caseId": "TC21_F4_correct_reference_sort_ignored",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The result contains the expected visible documents. The order differs from the reference output, but the task text does not require sorting."
+}

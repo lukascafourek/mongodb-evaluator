@@ -1,0 +1,30 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape"
+  },
+  "order": {
+    "mode": "ignore"
+  },
+  "computedFields": [],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "allowSubsetAsPartial",
+    "paths": {
+      "enrollments": {
+        "order": "ignore",
+        "completeness": "allowSubsetAsPartial"
+      }
+    }
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Truncating document count before sorting leads to selecting an incorrect set of documents",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_050"
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_047_multiple_partial_issues_minimum_weight",
+  "taskId": "RULE_SCORING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Missing and extra fields are reported separately; the lower issue weight determines the result.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

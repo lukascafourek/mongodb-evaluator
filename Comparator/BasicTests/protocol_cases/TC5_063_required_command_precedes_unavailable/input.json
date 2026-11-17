@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "2.1",
+  "taskId": "RULE_VERDICT_PRIORITY",
+  "caseId": "TC5_063_required_command_precedes_unavailable",
+  "referenceQuery": {
+    "language": "mongodb.js",
+    "source": "db.students.aggregate([{ \"$match\": { \"_id\": \"__no_such_student_for_protocol__\" } }, { \"$group\": { \"_id\": null, \"count\": { \"$sum\": 1 } } }]);"
+  },
+  "studentQuery": {
+    "language": "mongodb.js",
+    "source": "db.students.find({ \"_id\": \"__no_such_student_for_protocol__\" });"
+  },
+  "configuration": {
+    "projection": {
+      "mode": "exactReferenceShape"
+    },
+    "order": {
+      "mode": "ignore"
+    },
+    "computedFields": [],
+    "arrays": {
+      "defaultOrder": "ignore",
+      "defaultCompleteness": "exact",
+      "paths": {}
+    },
+    "window": {
+      "mode": "none",
+      "limit": null,
+      "skip": null,
+      "allowUnexpectedLimitAsPartial": false,
+      "allowUnexpectedSkipAsPartial": false
+    },
+    "policy": {
+      "requiredCommands": [
+        "$group"
+      ],
+      "forbiddenCommands": [],
+      "commandDetection": "structural"
+    },
+    "output": {
+      "profile": "extended"
+    }
+  },
+  "datasets": [
+    {
+      "datasetId": "A",
+      "snapshotId": "TC5_063_required_command_precedes_unavailable-A",
+      "reference": {
+        "execution": {
+          "status": "success",
+          "source": "runner"
+        },
+        "result": {
+          "format": "json",
+          "text": "[]",
+          "numericFidelity": "lossless"
+        }
+      },
+      "student": {
+        "execution": {
+          "status": "infrastructureError",
+          "source": "runner",
+          "errorCode": "DATABASE_UNAVAILABLE",
+          "message": "Database connection unavailable."
+        }
+      }
+    }
+  ]
+}

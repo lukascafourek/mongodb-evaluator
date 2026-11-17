@@ -1,0 +1,50 @@
+{
+  "assignmentId": "assignment_007",
+  "mutants": [
+    {
+      "mutantId": "mutant_wrong_city",
+      "file": "Assignments/assignment_007/mutants/mutant_wrong_city.mongodb.js",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": [
+        "visible",
+        "hidden_02_wrong_city_trap"
+      ],
+      "reason": "Filters on Brno instead of Prague."
+    },
+    {
+      "mutantId": "mutant_remove_city_filter",
+      "file": "Assignments/assignment_007/mutants/mutant_remove_city_filter.mongodb.js",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": [
+        "visible",
+        "hidden_01_null_missing_address",
+        "hidden_02_wrong_city_trap"
+      ],
+      "reason": "Returns non-Prague rows."
+    },
+    {
+      "mutantId": "mutant_wrong_leaf_value",
+      "file": "Assignments/assignment_007/mutants/mutant_wrong_leaf_value.mongodb.js",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": [
+        "visible",
+        "hidden_02_wrong_city_trap"
+      ],
+      "reason": "Uses city value as street leaf."
+    },
+    {
+      "mutantId": "mutant_missing_leaf",
+      "file": "Assignments/assignment_007/mutants/mutant_missing_leaf.mongodb.js",
+      "status": "equivalent_under_config",
+      "expectedToBeKilledBy": [],
+      "reason": "projection.ignore allows missing non-essential address leaf in this flexible-shape demonstration."
+    },
+    {
+      "mutantId": "mutant_extra_wrong_nested_object",
+      "file": "Assignments/assignment_007/mutants/mutant_extra_wrong_nested_object.mongodb.js",
+      "status": "equivalent_under_config",
+      "expectedToBeKilledBy": [],
+      "reason": "projection.ignore can accept extra projected nested object when common flattened leaves establish row evidence."
+    }
+  ]
+}

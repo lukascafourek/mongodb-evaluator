@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Joining on non-unique department instead of foreign key thesisId produces a Cartesian product of students and theses",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_013"
+}

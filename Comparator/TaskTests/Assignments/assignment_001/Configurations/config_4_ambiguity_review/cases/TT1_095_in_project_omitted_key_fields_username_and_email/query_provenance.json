@@ -1,0 +1,13 @@
+{
+  "caseId": "TT1_095",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project omitted key fields username and email and one record has a different address.city value",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 95.",
+    "Only horakm uses temporaryAddress.city; the other rows use address.city. Without the projected username tie-breaker, ordering of the two equally scored Brno-source rows is unstable."
+  ],
+  "fixtureCheckPolicy": "skipNondeterministic"
+}

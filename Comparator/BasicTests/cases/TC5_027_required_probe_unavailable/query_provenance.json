@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_027_required_probe_unavailable",
+  "taskId": "RULE_CONTROLLED_PROBES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Original results are available, but a necessary supplementary probe is unavailable. No independent severe error is established.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

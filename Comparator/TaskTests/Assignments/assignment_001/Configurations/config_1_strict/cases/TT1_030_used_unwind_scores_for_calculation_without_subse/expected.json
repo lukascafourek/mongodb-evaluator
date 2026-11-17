@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_GROUPING",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Deconstructed array was not grouped back; result contains duplicate documents at array item level",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_030"
+}

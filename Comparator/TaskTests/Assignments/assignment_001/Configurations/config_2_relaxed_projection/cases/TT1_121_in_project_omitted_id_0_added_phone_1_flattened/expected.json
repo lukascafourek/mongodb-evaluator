@@ -1,0 +1,21 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    },
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "fields": [
+        "averageScore",
+        "totalCredits"
+      ],
+      "weight": 1
+    }
+  ],
+  "feedback": "ACCEPTABLE_PROJECTION_DIFFERENCE; FIELD_NAME_MISMATCH_ACCEPTED (informational, weight 1): Combination of 5 deviations in projection, structure, and field names that are all explicitly allowed in Config 2",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_121"
+}

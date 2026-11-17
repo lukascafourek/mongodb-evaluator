@@ -1,0 +1,12 @@
+{
+  "assignmentId": "assignment_002",
+  "studentFacingTerms": {
+    "subjects that include laboratory sessions": "schedule.labs.0 exists",
+    "subject identifier": "courseCode",
+    "subject name": "title",
+    "credit value": "credits",
+    "full list of laboratory sessions": "schedule.labs",
+    "ascending order by subject identifier": "sort courseCode ascending"
+  },
+  "note": "This mapping is documentation only and must not be used by comparator logic."
+}

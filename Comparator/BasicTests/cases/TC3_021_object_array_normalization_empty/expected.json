@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_OBJECT_WRAPPER",
+  "caseId": "TC3_021_object_array_normalization_empty",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_TYPE",
+      "weight": 0.8,
+      "field": "thesis"
+    }
+  ],
+  "feedback": "An empty array cannot be normalized to the required nested object."
+}

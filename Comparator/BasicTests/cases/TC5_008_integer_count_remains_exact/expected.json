@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_NUMERIC",
+  "caseId": "TC5_008_integer_count_remains_exact",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0,
+      "referenceField": "count"
+    }
+  ],
+  "feedback": "An integer count differs by one; Double tolerance never applies to a count."
+}

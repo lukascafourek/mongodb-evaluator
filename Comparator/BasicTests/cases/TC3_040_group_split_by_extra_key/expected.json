@@ -1,0 +1,17 @@
+{
+  "taskId": "RULE_GROUPING",
+  "caseId": "TC3_040_group_split_by_extra_key",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_GROUPING",
+      "weight": 0,
+      "groupKey": {
+        "department": "Department of Computer Science",
+        "semester": "summer"
+      }
+    }
+  ],
+  "feedback": "Adding track to the group key splits one required group into two rows."
+}

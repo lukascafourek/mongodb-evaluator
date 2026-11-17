@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_049_unknown_numeric_type_immaterial",
+  "taskId": "RULE_NUMERIC_EVIDENCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "controlled query deviation",
+  "controlledDifference": "Equal plain-JSON numeric values need no review when no type-dependent policy changes the decision.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

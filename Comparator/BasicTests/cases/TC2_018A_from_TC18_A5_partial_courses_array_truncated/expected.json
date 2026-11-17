@@ -1,0 +1,15 @@
+{
+  "taskId": "A5_T2A",
+  "caseId": "TC2_018A_from_TC18_A5_partial_courses_array_truncated",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "field": "courses",
+      "path": "$[campus='Dejvice'].courses",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but NESTED_ARRAY_TRUNCATED: array `courses` contains only part of the expected elements at `$[campus='Dejvice'].courses`."
+}

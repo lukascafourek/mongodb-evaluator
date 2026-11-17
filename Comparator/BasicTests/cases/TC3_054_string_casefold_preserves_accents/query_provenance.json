@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_054_string_casefold_preserves_accents",
+  "taskId": "RULE_STRING_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "An accent difference remains a value mismatch when only letter case is ignored.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

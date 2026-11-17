@@ -1,0 +1,120 @@
+{
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "description": "Active students, score statistics and sorted window — relaxed projection and aliases",
+  "projection": {
+    "mode": "ignore",
+    "paths": {
+      "address": {
+        "mode": "exactReferenceShape",
+        "requiredFields": [
+          "city",
+          "zip"
+        ]
+      }
+    },
+    "allowFlattenedNestedObjects": true
+  },
+  "order": {
+    "mode": "byFields",
+    "fields": [
+      {
+        "field": "averageScore",
+        "direction": -1
+      },
+      {
+        "field": "username",
+        "direction": 1
+      }
+    ]
+  },
+  "computedFields": [
+    {
+      "referenceField": "averageScore",
+      "role": "avg",
+      "isPrimaryGoal": true,
+      "dataType": "double",
+      "numericTolerance": 0.01,
+      "requireDerivedValue": true,
+      "allowDifferentName": true,
+      "allowedAliases": [
+        "prumer",
+        "avgScore"
+      ]
+    },
+    {
+      "referenceField": "totalCredits",
+      "role": "sum",
+      "isPrimaryGoal": false,
+      "dataType": "int",
+      "numericTolerance": 0,
+      "requireDerivedValue": true,
+      "allowDifferentName": true,
+      "allowedAliases": [
+        "celkemKreditu"
+      ]
+    }
+  ],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {
+      "topScores": {
+        "order": "respect",
+        "completeness": "exact",
+        "expectedLength": 3
+      }
+    }
+  },
+  "window": {
+    "mode": "required",
+    "limit": 5,
+    "skip": 1,
+    "requireLimitOperator": true,
+    "referenceResultIsWindowed": true,
+    "allowUnexpectedLimitAsPartial": true,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [
+      "aggregate",
+      "$match",
+      "$project"
+    ],
+    "forbiddenCommands": [
+      "$where",
+      "$function"
+    ],
+    "commandDetection": "structural"
+  },
+  "matching": {
+    "documentKeyFields": [
+      "username"
+    ],
+    "fallback": "commonVisibleFields",
+    "ambiguityPolicy": "reviewMaterialDifferences",
+    "preserveMultiplicity": true
+  },
+  "regularFields": {
+    "username": {
+      "required": true
+    },
+    "email": {
+      "required": true
+    }
+  },
+  "scoring": {
+    "aggregationMode": "minimumIssueWeight",
+    "roundingDecimals": 3,
+    "suppressDuplicateCauses": true
+  },
+  "output": {
+    "profile": "fixture",
+    "feedbackLanguage": "en"
+  },
+  "analysis": {
+    "fieldLineage": true,
+    "queryLanguage": "mongodb.js",
+    "unsupportedSyntax": "reviewWhenRequired",
+    "coincidentalMatchPolicy": "reviewWithEvidence"
+  }
+}

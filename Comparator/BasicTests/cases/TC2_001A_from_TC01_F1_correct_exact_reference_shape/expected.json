@@ -1,0 +1,8 @@
+{
+  "taskId": "F1_T2A",
+  "caseId": "TC2_001A_from_TC01_F1_correct_exact_reference_shape",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The result matches the expected visible output."
+}

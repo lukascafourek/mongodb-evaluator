@@ -1,0 +1,8 @@
+{
+  "taskId": "F3",
+  "caseId": "TC10_F3_correct_scalar_wrapped_as_document",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [],
+  "feedback": "The numeric result matches the expected count."
+}

@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_108",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project omitted _id: 0, for topScores omitted $slice (returned all elements), and in $limit specified 3 instead of 5",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 108.",
+    "The query returns only three of the required five documents, adds _id and keeps extra score elements."
+  ]
+}

@@ -1,0 +1,105 @@
+[
+  {
+    "studentNumber": "FEE241037",
+    "firstName": "Anna",
+    "surname": "Novakova",
+    "address": {
+      "city": "Prague"
+    },
+    "interests": [
+      "databases",
+      "hiking",
+      "classical music"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-DBS-101",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "B",
+        "points": 84,
+        "attempts": 1
+      },
+      {
+        "courseCode": "CTU-MDB-201",
+        "semester": "2024S",
+        "status": "enrolled",
+        "attendance": 92
+      },
+      {
+        "courseCode": "CTU-STA-220",
+        "semester": "2023S",
+        "status": "passed",
+        "grade": "A",
+        "points": 91
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241319",
+    "firstName": "Krystof",
+    "surname": "Vlcek",
+    "address": {
+      "city": "Prague"
+    },
+    "interests": [
+      "NoSQL databases",
+      "distributed tracing"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-MDB-201",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 96
+      },
+      {
+        "courseCode": "CTU-CLD-320",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 90
+      },
+      {
+        "courseCode": "CTU-NLP-330",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 82
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241258",
+    "firstName": "Tomas",
+    "surname": "Horak",
+    "address": {
+      "city": "Prague"
+    },
+    "interests": [
+      "NoSQL databases",
+      "distributed systems"
+    ],
+    "primaryCourseCode": "CTU-MDB-201",
+    "completedCourseCodes": [
+      "CTU-DBS-101",
+      "CTU-NET-180",
+      "CTU-PRG-100"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-MDB-201",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 97
+      },
+      {
+        "courseCode": "CTU-CLD-320",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 86
+      }
+    ]
+  }
+]

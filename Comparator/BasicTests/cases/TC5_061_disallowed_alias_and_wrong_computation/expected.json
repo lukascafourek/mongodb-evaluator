@@ -1,0 +1,19 @@
+{
+  "taskId": "RULE_COMPUTED_ALIAS_POLICY",
+  "caseId": "TC5_061_disallowed_alias_and_wrong_computation",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0,
+      "field": "total"
+    },
+    {
+      "code": "UNALLOWED_COMPUTED_FIELD_ALIAS",
+      "weight": 0.9,
+      "field": "doubledCredits"
+    }
+  ],
+  "feedback": "The primary total is miscomputed (14 instead of 15); the separately correct doubled-credits value is returned as otherDoubledCredits, which is not an allowed alias. The severe computation error determines the verdict."
+}

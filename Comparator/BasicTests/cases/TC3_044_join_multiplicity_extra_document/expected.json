@@ -1,0 +1,16 @@
+{
+  "taskId": "RULE_JOIN",
+  "caseId": "TC3_044_join_multiplicity_extra_document",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0,
+      "documentKey": {
+        "id": "stu-2024-002"
+      }
+    }
+  ],
+  "feedback": "Multiple joined matches produce an extra copy of a primary document."
+}

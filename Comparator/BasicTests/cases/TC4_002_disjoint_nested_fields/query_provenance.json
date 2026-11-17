@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_002_disjoint_nested_fields",
+  "taskId": "RULE_VISIBLE_EVIDENCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Different nested paths provide no shared visible evidence for document matching.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

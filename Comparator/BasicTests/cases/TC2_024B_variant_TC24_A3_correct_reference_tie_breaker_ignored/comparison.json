@@ -1,0 +1,41 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape",
+    "excludeComputedFields": true
+  },
+  "order": {
+    "mode": "byFields",
+    "fields": [
+      {
+        "field": "passedCount",
+        "direction": -1
+      }
+    ],
+    "tiePolicy": "ignoreUnspecifiedTies",
+    "feedbackHint": "Sort the most frequently completed subjects first."
+  },
+  "computedFields": [
+    {
+      "referenceField": "passedCount",
+      "role": "count"
+    }
+  ],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "allowSubsetAsPartial",
+    "paths": {}
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [
+      "aggregate"
+    ],
+    "forbiddenCommands": []
+  }
+}

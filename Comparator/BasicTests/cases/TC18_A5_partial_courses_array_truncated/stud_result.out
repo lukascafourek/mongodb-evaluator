@@ -1,0 +1,31 @@
+[
+  {
+    "courseCount": 9,
+    "campus": "Dejvice",
+    "averageCredits": 5.33,
+    "courses": [
+      {
+        "courseCode": "CTU-DBS-101",
+        "title": "Database Systems",
+        "credits": 6
+      },
+      {
+        "courseCode": "CTU-MDB-201",
+        "title": "MongoDB and Document Databases",
+        "credits": 5
+      }
+    ]
+  },
+  {
+    "courseCount": 1,
+    "campus": "Charles Square",
+    "averageCredits": 5,
+    "courses": [
+      {
+        "courseCode": "CTU-ROB-280",
+        "title": "Robotics Laboratory",
+        "credits": 5
+      }
+    ]
+  }
+]

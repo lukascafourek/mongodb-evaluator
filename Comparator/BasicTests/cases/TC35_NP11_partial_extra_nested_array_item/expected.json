@@ -1,0 +1,14 @@
+{
+  "taskId": "NP11",
+  "caseId": "TC35_NP11_partial_extra_nested_array_item",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_ARRAY_ITEM",
+      "weight": 0.8,
+      "path": "assessment.components"
+    }
+  ],
+  "feedback": "The correct subject is returned, but one nested array contains an extra item that is not present in the expected result. Remove the extra array item unless the task asks for it."
+}

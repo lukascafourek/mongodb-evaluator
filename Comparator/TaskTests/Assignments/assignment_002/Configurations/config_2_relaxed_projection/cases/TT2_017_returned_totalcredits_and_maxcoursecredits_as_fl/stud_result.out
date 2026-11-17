@@ -1,0 +1,46 @@
+[
+  {
+    "department": "Computer Science",
+    "semester": "Summer",
+    "uniqueStudents": [
+      "cernyk",
+      "dvorakm"
+    ],
+    "enrollmentCount": 2,
+    "totalCredits": 12,
+    "maxCourseCredits": 6
+  },
+  {
+    "department": "Computer Science",
+    "semester": "Winter",
+    "uniqueStudents": [
+      "cernyk",
+      "dvorakm"
+    ],
+    "enrollmentCount": 2,
+    "totalCredits": 12,
+    "maxCourseCredits": 6
+  },
+  {
+    "department": "Cybernetics",
+    "semester": "Summer",
+    "uniqueStudents": [
+      "horakm",
+      "svobodap"
+    ],
+    "enrollmentCount": 2,
+    "totalCredits": 10,
+    "maxCourseCredits": 5
+  },
+  {
+    "department": "Cybernetics",
+    "semester": "Winter",
+    "uniqueStudents": [
+      "novakj",
+      "svobodap"
+    ],
+    "enrollmentCount": 3,
+    "totalCredits": 16,
+    "maxCourseCredits": 6
+  }
+]

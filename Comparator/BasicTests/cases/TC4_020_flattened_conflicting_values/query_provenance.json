@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_020_flattened_conflicting_values",
+  "taskId": "RULE_FLATTENING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Flat fields with conflicting leaf values do not match the reference address.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.3
+    }
+  ],
+  "feedback": "Secondary computed field combining primary and joined fields has an incorrect value (isPrimaryGoal: false)",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_009"
+}

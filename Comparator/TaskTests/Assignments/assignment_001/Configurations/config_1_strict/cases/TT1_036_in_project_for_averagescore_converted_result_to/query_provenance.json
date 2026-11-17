@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_036",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project for averageScore converted result to string via $toString (e.g., \"86.25\")",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 36.",
+    "The primary numeric averageScore is returned as a string."
+  ]
+}

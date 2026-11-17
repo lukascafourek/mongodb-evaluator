@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_UNORDERED_LIMIT",
+  "caseId": "TC2_054D_unordered_limit_returns_too_few_with_limit_partial",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "UNEXPECTED_LIMIT",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but UNEXPECTED_LIMIT."
+}

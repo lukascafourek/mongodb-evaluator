@@ -1,0 +1,77 @@
+[
+  {
+    "username": "dvorakm",
+    "address": {
+      "city": "Plzeň",
+      "zip": "30100"
+    },
+    "topScores": [
+      88,
+      82,
+      79
+    ],
+    "Email": "martin.dvorak@fel.cvut.cz",
+    "prumer": 80.5,
+    "celkemKreditu": 110
+  },
+  {
+    "username": "horakm",
+    "address": {
+      "city": "Brno",
+      "zip": "60200"
+    },
+    "topScores": [
+      90,
+      85,
+      80
+    ],
+    "Email": "michal.horak@fel.cvut.cz",
+    "prumer": 85.0,
+    "celkemKreditu": 85
+  },
+  {
+    "username": "kralj",
+    "address": {
+      "city": "Praha",
+      "zip": "16000"
+    },
+    "topScores": [
+      98,
+      94,
+      93
+    ],
+    "Email": "jakub.kral@fel.cvut.cz",
+    "prumer": 94.0,
+    "celkemKreditu": 160
+  },
+  {
+    "username": "novakj",
+    "address": {
+      "city": "Brno",
+      "zip": "60200"
+    },
+    "topScores": [
+      90,
+      85,
+      80
+    ],
+    "Email": "jan.novak@fel.cvut.cz",
+    "prumer": 85.0,
+    "celkemKreditu": 85
+  },
+  {
+    "username": "pokornat",
+    "address": {
+      "city": "Ústí nad Labem",
+      "zip": "40001"
+    },
+    "topScores": [
+      72,
+      69,
+      68
+    ],
+    "Email": "tereza.pokorna@fel.cvut.cz",
+    "prumer": 68.5,
+    "celkemKreditu": 65
+  }
+]

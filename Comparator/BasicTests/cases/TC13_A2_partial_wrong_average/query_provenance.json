@@ -1,0 +1,9 @@
+{
+  "caseId": "TC13_A2_partial_wrong_average",
+  "taskId": "A2",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "computed value flaw",
+  "controlledDifference": "The student truncates the average instead of rounding it.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

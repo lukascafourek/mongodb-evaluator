@@ -1,0 +1,15 @@
+{
+  "taskId": "F2",
+  "caseId": "TC08_F2_partial_truncated_assessment_components",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "field": "assessment.components",
+      "path": "$.assessment.components",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The correct subject was returned, but the array `assessment.components` contains only part of the expected elements."
+}

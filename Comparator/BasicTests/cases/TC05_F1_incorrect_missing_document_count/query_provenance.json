@@ -1,0 +1,9 @@
+{
+  "caseId": "TC05_F1_incorrect_missing_document_count",
+  "taskId": "F1",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "filter flaw",
+  "controlledDifference": "The student searches for plural database-related terms but forgets the singular word `database`, which misses a valid Prague student.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

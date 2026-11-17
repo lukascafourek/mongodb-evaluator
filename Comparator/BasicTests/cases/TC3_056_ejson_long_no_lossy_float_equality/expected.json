@@ -1,0 +1,20 @@
+{
+  "taskId": "RULE_EJSON",
+  "caseId": "TC3_056_ejson_long_no_lossy_float_equality",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "value",
+      "expected": {
+        "$numberLong": "9007199254740993"
+      },
+      "actual": {
+        "$numberLong": "9007199254740992"
+      }
+    }
+  ],
+  "feedback": "Adjacent large integers must remain distinct without floating-point conversion."
+}

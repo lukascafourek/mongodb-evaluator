@@ -1,0 +1,9 @@
+{
+  "commands": [
+    "aggregate"
+  ],
+  "pipelineStages": [
+    "$match",
+    "$count"
+  ]
+}

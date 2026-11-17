@@ -1,0 +1,108 @@
+{
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "description": "Approved theses joined to active students — relaxed ordering and array completeness",
+  "projection": {
+    "mode": "ignore",
+    "paths": {
+      "thesis": {
+        "mode": "exactReferenceShape",
+        "requiredFields": [
+          "title",
+          "supervisor"
+        ]
+      }
+    }
+  },
+  "order": {
+    "mode": "ignore"
+  },
+  "computedFields": [
+    {
+      "referenceField": "averageReviewScore",
+      "role": "avg",
+      "isPrimaryGoal": false,
+      "dataType": "double",
+      "numericTolerance": 0.01,
+      "requireDerivedValue": true,
+      "allowDifferentName": false
+    },
+    {
+      "referenceField": "totalPoints",
+      "role": "sum",
+      "isPrimaryGoal": false,
+      "dataType": "int",
+      "numericTolerance": 0,
+      "requireDerivedValue": true,
+      "allowDifferentName": false
+    }
+  ],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "allowSubsetAsPartial",
+    "paths": {
+      "reviewScores": {
+        "order": "ignore",
+        "completeness": "allowSubsetAsPartial",
+        "allowEmptySubset": false
+      }
+    }
+  },
+  "window": {
+    "mode": "required",
+    "limit": 5,
+    "skip": 1,
+    "requireLimitOperator": true,
+    "referenceResultIsWindowed": true,
+    "allowUnexpectedLimitAsPartial": true,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [
+      "aggregate",
+      "$match",
+      "$lookup",
+      "$project"
+    ],
+    "forbiddenCommands": [
+      "$where",
+      "$function"
+    ],
+    "commandDetection": "structural"
+  },
+  "matching": {
+    "documentKeyFields": [
+      "username"
+    ],
+    "fallback": "commonVisibleFields",
+    "ambiguityPolicy": "reviewMaterialDifferences",
+    "preserveMultiplicity": true
+  },
+  "regularFields": {
+    "username": {
+      "required": true
+    },
+    "department": {
+      "required": true
+    }
+  },
+  "scoring": {
+    "aggregationMode": "minimumIssueWeight",
+    "roundingDecimals": 3,
+    "suppressDuplicateCauses": true
+  },
+  "output": {
+    "profile": "fixture",
+    "feedbackLanguage": "en"
+  },
+  "analysis": {
+    "fieldLineage": true,
+    "queryLanguage": "mongodb.js",
+    "unsupportedSyntax": "reviewWhenRequired",
+    "coincidentalMatchPolicy": "reviewWithEvidence"
+  },
+  "normalization": {
+    "singleElementObjectArrays": [
+      "thesis"
+    ]
+  }
+}

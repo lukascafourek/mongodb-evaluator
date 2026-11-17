@@ -1,0 +1,14 @@
+{
+  "caseId": "TT1_044",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $sort sorted by { totalCredits: -1 } instead of { averageScore: -1, username: 1 } over the same document set",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 44.",
+    "Sorting by totalCredits before the window selects a different set of students.",
+    "Sort ties can change which documents enter the limited output; exact .out comparison is not reproducible."
+  ],
+  "fixtureCheckPolicy": "skipNondeterministic"
+}

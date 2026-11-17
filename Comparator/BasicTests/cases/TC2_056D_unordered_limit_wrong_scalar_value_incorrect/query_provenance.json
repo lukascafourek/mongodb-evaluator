@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_056D_unordered_limit_wrong_scalar_value_incorrect",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "unorderedLimit presentation-level regression fixture.",
+  "taskId": "GENERIC_UNORDERED_LIMIT_PRESENTATION"
+}

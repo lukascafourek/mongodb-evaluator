@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_FLATTENING",
+  "caseId": "TC4_020_flattened_conflicting_values",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "Flat fields with conflicting leaf values do not match the reference address."
+}

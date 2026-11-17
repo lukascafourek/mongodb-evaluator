@@ -1,0 +1,16 @@
+[
+  {
+    "id": "subj-001",
+    "schedule": {
+      "steps": [
+        "data modelling",
+        "SQL",
+        "databases"
+      ],
+      "labels": [
+        "winter",
+        "summer"
+      ]
+    }
+  }
+]

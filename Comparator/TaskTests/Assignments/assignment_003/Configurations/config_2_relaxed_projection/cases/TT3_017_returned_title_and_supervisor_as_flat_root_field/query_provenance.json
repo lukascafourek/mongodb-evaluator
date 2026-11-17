@@ -1,0 +1,12 @@
+{
+  "caseId": "TT3_017",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Returned title and supervisor as flat root fields instead of nested object thesis and renamed averageReviewScore to avgReviewScore",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 17.",
+    "The sort key now follows the computed alias before skip/limit. Stored output was derived from the unchanged reference rows and this explicit projection; confirm with the MongoDB runner."
+  ]
+}

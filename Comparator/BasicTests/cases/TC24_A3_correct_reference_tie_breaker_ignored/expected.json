@@ -1,0 +1,13 @@
+{
+  "taskId": "A3",
+  "caseId": "TC24_A3_correct_reference_tie_breaker_ignored",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The rows are sorted by the required frequency value. Rows with the same completion count appear in a different order, but the task text does not require a tie-breaker."
+}

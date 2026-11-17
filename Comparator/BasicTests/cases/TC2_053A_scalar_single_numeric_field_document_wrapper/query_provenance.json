@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_053A_scalar_single_numeric_field_document_wrapper",
+  "taskId": "GENERIC_GAP_SCALAR_WRAPPERS",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level scalar wrapper case",
+  "controlledDifference": "Configured scalar comparison accepts a single numeric-field document wrapper.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "caseId": "TT1_100",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Command $project is listed simultaneously in both mandatoryCommands and forbiddenCommands in the configuration",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 100.",
+    "The case configuration requires and forbids `$project` simultaneously. The shared reference is not changed.",
+    "Case-local overrides take precedence over the profile/assignment defaults."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_COMMAND_POLICY",
+  "caseId": "TC3_032_required_operator_actual_stage",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The query uses the required group stage and returns the correct totals."
+}

@@ -1,0 +1,17 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.3
+    }
+  ],
+  "feedback": "Missing primary key field combined with an incorrect value of a secondary computed field",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_109"
+}

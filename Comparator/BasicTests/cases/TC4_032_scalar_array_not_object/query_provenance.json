@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_032_scalar_array_not_object",
+  "taskId": "RULE_NESTED_OBJECT",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A singleton scalar array cannot normalize to the required profile object.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

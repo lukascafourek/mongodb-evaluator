@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_063",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Used a combination of $addFields and $unset instead of $project stage (result is otherwise identical)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 63."
+  ]
+}

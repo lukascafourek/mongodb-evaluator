@@ -1,0 +1,13 @@
+{
+  "caseId": "TT1_070",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Configuration requires field birthDate in regularFields, which the reference query does not return at all",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 70.",
+    "The case configuration requires `birthDate`, which the shared valid reference omits.",
+    "Case-local overrides take precedence over the profile/assignment defaults."
+  ]
+}

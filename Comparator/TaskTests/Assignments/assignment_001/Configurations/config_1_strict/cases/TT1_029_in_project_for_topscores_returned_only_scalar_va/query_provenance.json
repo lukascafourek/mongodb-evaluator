@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_029",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project for topScores returned only scalar value $max: \"$scores\" instead of a 3-element array",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 29.",
+    "topScores is scalar instead of the required array."
+  ]
+}

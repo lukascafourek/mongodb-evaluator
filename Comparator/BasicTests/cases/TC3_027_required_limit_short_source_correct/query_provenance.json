@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_027_required_limit_short_source_correct",
+  "taskId": "RULE_RESULT_WINDOW",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "identical to reference",
+  "controlledDifference": "All eligible documents are returned when fewer documents exist than the required limit.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

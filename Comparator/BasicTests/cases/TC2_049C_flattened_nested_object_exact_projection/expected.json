@@ -1,0 +1,27 @@
+{
+  "taskId": "GENERIC_GAP_NESTED_SHAPE",
+  "caseId": "TC2_049C_flattened_nested_object_exact_projection",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "city",
+      "path": "$[*].city",
+      "weight": 0.8
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "field": "country",
+      "path": "$[*].country",
+      "weight": 0.8
+    },
+    {
+      "code": "MISSING_FIELD",
+      "field": "address",
+      "path": "$[*].address",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but EXTRA_FIELD: extra field `city` is present at `$[*].city`; EXTRA_FIELD: extra field `country` is present at `$[*].country`; and MISSING_FIELD: required field `address` is missing at `$[*].address`."
+}

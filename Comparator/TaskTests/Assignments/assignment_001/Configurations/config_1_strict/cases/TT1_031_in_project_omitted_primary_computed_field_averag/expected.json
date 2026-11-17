@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Computed field that is the primary goal of the task is missing (isPrimaryGoal: true)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_031"
+}

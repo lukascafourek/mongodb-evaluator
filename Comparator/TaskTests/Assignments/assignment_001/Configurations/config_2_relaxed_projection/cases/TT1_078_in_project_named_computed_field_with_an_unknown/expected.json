@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "weight": 0
+    }
+  ],
+  "feedback": "bodovyPrumer is outside the configured aliases for the required primary field averageScore.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_078"
+}

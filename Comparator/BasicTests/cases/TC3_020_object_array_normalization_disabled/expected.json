@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_OBJECT_WRAPPER",
+  "caseId": "TC3_020_object_array_normalization_disabled",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_TYPE",
+      "weight": 0.8,
+      "field": "thesis"
+    }
+  ],
+  "feedback": "A single-element object array is returned where object normalization is disabled."
+}

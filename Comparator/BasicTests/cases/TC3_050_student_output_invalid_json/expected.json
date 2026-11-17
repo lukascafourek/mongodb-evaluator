@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_OUTPUT",
+  "caseId": "TC3_050_student_output_invalid_json",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "INVALID_OUTPUT",
+      "weight": 0
+    }
+  ],
+  "feedback": "The student output is truncated and cannot be parsed as a complete result."
+}

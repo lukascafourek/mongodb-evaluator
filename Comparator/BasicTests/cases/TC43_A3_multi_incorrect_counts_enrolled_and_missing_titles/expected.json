@@ -1,0 +1,14 @@
+{
+  "taskId": "A3",
+  "caseId": "TC43_A3_multi_incorrect_counts_enrolled_and_missing_titles",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "path": "$",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result rows do not match the expected successful-completion summary. The query counts records that are not successful completions, so the core aggregation result is wrong. Fix the filtering logic before addressing projection details."
+}

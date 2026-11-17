@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_STRING_POLICY",
+  "caseId": "TC4_010_casefold_sharp_s",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "Unicode case folding accepts the sharp-s expansion without changing the identifier."
+}

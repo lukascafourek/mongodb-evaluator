@@ -1,0 +1,15 @@
+[
+  {
+    "id": "S1",
+    "scores": [
+      {
+        "subject": "Math",
+        "score": 80
+      },
+      {
+        "subject": "Physics",
+        "score": 85
+      }
+    ]
+  }
+]

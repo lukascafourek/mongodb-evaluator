@@ -1,0 +1,25 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0
+    },
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0
+    },
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The omitted approval filter changes membership. thesis has the wrong nested type and _id is extra.",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_024"
+}

@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_082",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Completely omitted $sort stage in query (documents returned in natural collection order)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 82.",
+    "ACCEPTABLE_ORDER_DIFFERENCE applies to the stored result of this profile only: missing $sort before $skip/$limit may select different documents if collection order or the dataset changes."
+  ]
+}

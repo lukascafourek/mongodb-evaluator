@@ -1,0 +1,14 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE",
+      "path": "$.reviewScores",
+      "weight": 1
+    }
+  ],
+  "feedback": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE (informational, weight 1): Single-element lookup array and unsorted reviewScores are accepted in Config 3 (allowSingleElementArrayForObject: true, requireElementOrder: false)",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_019"
+}

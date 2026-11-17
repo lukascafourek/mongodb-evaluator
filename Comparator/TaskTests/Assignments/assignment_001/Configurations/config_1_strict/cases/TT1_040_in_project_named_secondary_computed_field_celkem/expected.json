@@ -1,0 +1,17 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "weight": 0.3
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The strict profile does not accept celkemKreditu as totalCredits. The secondary field is missing and the alias is extra.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_040"
+}

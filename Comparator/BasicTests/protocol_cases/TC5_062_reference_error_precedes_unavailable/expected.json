@@ -1,0 +1,18 @@
+{
+  "taskId": "RULE_EXECUTION_AVAILABILITY",
+  "caseId": "TC5_062_reference_error_precedes_unavailable",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_REFERENCE_QUERY",
+      "weight": null
+    },
+    {
+      "code": "EVALUATION_UNAVAILABLE",
+      "weight": null
+    }
+  ],
+  "executionStatus": "unavailable",
+  "feedback": "A trusted parser proves the reference query is invalid while the student execution is unavailable. The reference error takes priority over missing student execution evidence."
+}

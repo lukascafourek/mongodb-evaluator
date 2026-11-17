@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_ARRAY_ORDER",
+  "caseId": "TC4_023_nested_ordered_path_permuted",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "ARRAY_ORDER_MISMATCH",
+      "weight": 0.8,
+      "field": "schedule.steps"
+    }
+  ],
+  "feedback": "Reversing the ordered steps violates their path-specific sequence requirement."
+}

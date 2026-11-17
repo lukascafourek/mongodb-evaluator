@@ -1,0 +1,11 @@
+{
+  "taskId": "RULE_OUTPUT_CONTRACT",
+  "caseId": "TC5_034_inconsistent_summary_and_duplicate_scoring",
+  "schemaValid": true,
+  "semanticValid": false,
+  "violations": [
+    "summary_issue_count_mismatch",
+    "duplicate_cause_penalty"
+  ],
+  "feedback": "The output has an incorrect issue count and applies the same missing-field cause three times."
+}

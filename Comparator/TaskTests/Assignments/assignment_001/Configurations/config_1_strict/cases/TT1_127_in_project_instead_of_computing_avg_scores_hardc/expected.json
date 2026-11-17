@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "COMPUTATION_REQUIREMENT_NOT_MET",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Output values match numerically on the dataset, but AST Field Lineage Tracking detects that averageScore was not computed from the source field scores",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_127"
+}

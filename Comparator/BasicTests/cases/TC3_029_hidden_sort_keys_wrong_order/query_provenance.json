@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_029_hidden_sort_keys_wrong_order",
+  "taskId": "RULE_HIDDEN_SORT_KEYS",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The rows are ordered incorrectly by the hidden rank field.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

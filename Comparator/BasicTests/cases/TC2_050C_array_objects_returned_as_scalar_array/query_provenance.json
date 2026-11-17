@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_050C_array_objects_returned_as_scalar_array",
+  "taskId": "GENERIC_GAP_ARRAY_OBJECT_SHAPE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level array object shape case",
+  "controlledDifference": "Array of objects returned as a scalar array is not equivalent under current config.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

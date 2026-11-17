@@ -1,0 +1,21 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.0
+    },
+    {
+      "code": "ARRAY_ORDER_MISMATCH",
+      "weight": 0.8
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "Combination of a severe error in the primary computed field (isPrimaryGoal: true) and two partial errors",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_117"
+}

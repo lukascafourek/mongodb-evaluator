@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_018_nested_relaxed_path_extra_leaf",
+  "taskId": "RULE_NESTED_PROJECTION",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The relaxed profile object contains an acceptable extra phone field.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

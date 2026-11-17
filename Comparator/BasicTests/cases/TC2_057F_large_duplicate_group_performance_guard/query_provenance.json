@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_057F_large_duplicate_group_performance_guard",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "M1 comparator-level fixture for material row-matching ambiguity diagnostics.",
+  "taskId": "GENERIC_MATERIAL_ROW_AMBIGUITY"
+}

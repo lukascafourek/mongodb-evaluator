@@ -1,0 +1,15 @@
+{
+  "taskId": "RULE_ARRAY_MULTIPLICITY",
+  "caseId": "TC3_009_unordered_duplicate_occurrence_extra",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_ARRAY_ITEM",
+      "weight": 0.8,
+      "field": "items",
+      "path": "$[id=stu-2024-003].items"
+    }
+  ],
+  "feedback": "The array contains one extra duplicate occurrence."
+}

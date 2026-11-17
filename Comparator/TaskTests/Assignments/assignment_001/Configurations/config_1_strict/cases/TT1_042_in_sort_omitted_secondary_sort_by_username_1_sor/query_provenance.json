@@ -1,0 +1,13 @@
+{
+  "caseId": "TT1_042",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $sort omitted secondary sort by username: 1 ({ $sort: { averageScore: -1 } }) when averages are tied",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 42.",
+    "The output document order is not guaranteed (or contains unresolved sort ties); exact .out comparison is not reproducible."
+  ],
+  "fixtureCheckPolicy": "skipNondeterministic"
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC2_045A_unexpected_skip_partial",
+  "taskId": "NP9_T2_SKIP_A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "skip flaw",
+  "controlledDifference": "The student query applies an unexpected cursor skip and returns only a valid suffix subset.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_SCORING_ROUNDING",
+  "caseId": "TC5_054_partial_score_rounds_to_one",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.9996,
+      "field": "name"
+    }
+  ],
+  "feedback": "Rounding a partial score of 0.9996 to 1.000 does not change PARTIALLY_CORRECT into CORRECT."
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_038_composite_group_identity_correct",
+  "taskId": "RULE_GROUPING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The complete department and semester key preserves the correct groups.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

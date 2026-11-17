@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Ada",
+    "email": "ada@example.test",
+    "score": 10
+  },
+  {
+    "name": "Boris",
+    "email": "boris@example.test",
+    "score": 20
+  },
+  {
+    "name": "Cyril",
+    "email": "cyril@example.test",
+    "score": 30
+  }
+]

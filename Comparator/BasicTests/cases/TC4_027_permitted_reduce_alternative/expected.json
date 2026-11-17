@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_FORBIDDEN_COMMAND",
+  "caseId": "TC4_027_permitted_reduce_alternative",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "A reduce expression computes the required total without using the forbidden group stage."
+}

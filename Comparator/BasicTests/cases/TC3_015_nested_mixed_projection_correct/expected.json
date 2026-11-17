@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_NESTED_PROJECTION",
+  "caseId": "TC3_015_nested_mixed_projection_correct",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "The optional nested district field is omitted while the strict meta object is preserved."
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_049",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Stages $limit: 5 and $skip: 1 are swapped in the pipeline (first $limit: 5, then $skip: 1)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 49."
+  ]
+}

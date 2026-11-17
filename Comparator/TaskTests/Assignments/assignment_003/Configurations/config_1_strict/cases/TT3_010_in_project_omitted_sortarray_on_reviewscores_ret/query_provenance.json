@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_010",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project omitted $sortArray on reviewScores (returned joined array in original order instead of descending)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 10."
+  ]
+}

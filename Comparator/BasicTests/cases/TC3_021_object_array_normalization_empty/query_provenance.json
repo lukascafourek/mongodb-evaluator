@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_021_object_array_normalization_empty",
+  "taskId": "RULE_OBJECT_WRAPPER",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "An empty array cannot be normalized to the required nested object.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

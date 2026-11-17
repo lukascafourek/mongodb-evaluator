@@ -1,0 +1,13 @@
+{
+  "taskId": "A5_T2A",
+  "caseId": "TC2_023A_from_TC23_A5_correct_reference_sort_ignored",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "The result is accepted: ACCEPTABLE_ORDER_DIFFERENCE: top-level row order differs, which is accepted by the comparison rule."
+}

@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_CONTROLLED_PROBES",
+  "caseId": "TC5_026_final_skip_probe_explains_prefix",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "UNEXPECTED_SKIP",
+      "weight": 0.8,
+      "skipValue": 1
+    }
+  ],
+  "feedback": "Removing a final skip restores the reference on the same snapshot."
+}

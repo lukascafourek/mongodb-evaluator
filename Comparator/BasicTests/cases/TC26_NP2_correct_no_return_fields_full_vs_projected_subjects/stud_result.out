@@ -1,0 +1,673 @@
+[
+  {
+    "_id": "subj-006",
+    "courseCode": "CTU-WEB-150",
+    "title": "Web Application Development",
+    "department": "Department of Software Engineering",
+    "faculty": "Faculty of Information Technology",
+    "credits": 5,
+    "language": "English",
+    "level": "Bachelor",
+    "semesterOffered": [
+      "winter",
+      "summer"
+    ],
+    "prerequisites": [
+      "CTU-PRG-100"
+    ],
+    "tags": [
+      "web",
+      "frontend",
+      "backend"
+    ],
+    "instructors": [
+      {
+        "name": "David Svoboda",
+        "role": "lecturer"
+      }
+    ],
+    "schedule": {
+      "campus": "Dejvice",
+      "labs": [
+        {
+          "day": "Tuesday",
+          "time": "16:15",
+          "room": "FIT-TH:A-104"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": false,
+      "components": [
+        {
+          "type": "web project",
+          "weight": 70
+        },
+        {
+          "type": "code review",
+          "weight": 30
+        }
+      ]
+    }
+  },
+  {
+    "_id": "subj-012",
+    "courseCode": "CTU-SWE-260",
+    "title": "Software Engineering",
+    "department": "Department of Software Engineering",
+    "faculty": "Faculty of Information Technology",
+    "credits": 5,
+    "language": "English",
+    "level": "Bachelor",
+    "semesterOffered": [
+      "summer"
+    ],
+    "prerequisites": [
+      "CTU-PRG-100"
+    ],
+    "tags": [
+      "requirements",
+      "UML",
+      "testing"
+    ],
+    "instructors": [
+      {
+        "name": "Karel Hruby",
+        "role": "lecturer"
+      }
+    ],
+    "schedule": {
+      "campus": "Dejvice",
+      "lectures": [
+        {
+          "day": "Tuesday",
+          "time": "14:30",
+          "room": "FIT-TH:A-145"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": false,
+      "components": [
+        {
+          "type": "team analysis",
+          "weight": 40
+        },
+        {
+          "type": "prototype",
+          "weight": 40
+        },
+        {
+          "type": "presentation",
+          "weight": 20
+        }
+      ]
+    }
+  },
+  {
+    "_id": "subj-009",
+    "courseCode": "CTU-STA-220",
+    "title": "Statistics for Data Science",
+    "department": "Department of Mathematics",
+    "faculty": "Faculty of Electrical Engineering",
+    "credits": 5,
+    "language": "English",
+    "level": "Bachelor",
+    "semesterOffered": [
+      "summer"
+    ],
+    "prerequisites": [
+      "CTU-MTH-120"
+    ],
+    "tags": [
+      "statistics",
+      "probability",
+      "data analysis"
+    ],
+    "instructors": [
+      {
+        "name": "Radek Fiala",
+        "role": "lecturer",
+        "office": "T2:D4-311"
+      }
+    ],
+    "schedule": {
+      "campus": "Dejvice",
+      "lectures": [
+        {
+          "day": "Wednesday",
+          "time": "12:45",
+          "room": "T2:D2-255"
+        }
+      ],
+      "labs": [
+        {
+          "day": "Wednesday",
+          "time": "14:30",
+          "room": "T2:D2-255"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": true,
+      "components": [
+        {
+          "type": "R assignments",
+          "weight": 25
+        },
+        {
+          "type": "data report",
+          "weight": 25
+        },
+        {
+          "type": "exam",
+          "weight": 50
+        }
+      ]
+    }
+  },
+  {
+    "_id": "subj-014",
+    "courseCode": "CTU-ROB-280",
+    "title": "Robotics Laboratory",
+    "department": "Department of Control Engineering",
+    "faculty": "Faculty of Electrical Engineering",
+    "credits": 5,
+    "language": "English",
+    "level": "Bachelor",
+    "semesterOffered": "summer",
+    "prerequisites": [
+      "CTU-PRG-100",
+      "CTU-MTH-120"
+    ],
+    "tags": [
+      "robotics",
+      "sensors",
+      "control"
+    ],
+    "instructors": [
+      {
+        "name": "Martin Krejci",
+        "role": "lab coordinator"
+      },
+      {
+        "name": "Ivana Ruzickova",
+        "role": "robotics tutor"
+      }
+    ],
+    "schedule": {
+      "campus": "Charles Square",
+      "labs": [
+        {
+          "day": "Tuesday",
+          "time": "10:00",
+          "room": "KN:G-112"
+        },
+        {
+          "day": "Thursday",
+          "time": "10:00",
+          "room": "KN:G-112"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": false,
+      "components": [
+        {
+          "type": "robot challenge",
+          "weight": 60
+        },
+        {
+          "type": "lab notebook",
+          "weight": 25
+        },
+        {
+          "type": "demo",
+          "weight": 15
+        }
+      ]
+    }
+  },
+  {
+    "_id": "subj-018",
+    "courseCode": "CTU-PM-200",
+    "title": "Project Management",
+    "department": "Department of Economics and Management",
+    "faculty": "Faculty of Electrical Engineering",
+    "credits": 4,
+    "language": "English",
+    "level": "Bachelor",
+    "semesterOffered": "summer",
+    "tags": [
+      "planning",
+      "risk management",
+      "teamwork"
+    ],
+    "instructors": [
+      {
+        "name": "Lukas Sykora",
+        "role": "lecturer"
+      }
+    ],
+    "schedule": {
+      "campus": "Dejvice",
+      "seminars": [
+        {
+          "day": "Monday",
+          "time": "14:30",
+          "room": "T2:A2-61"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": false,
+      "components": [
+        {
+          "type": "project plan",
+          "weight": 35
+        },
+        {
+          "type": "risk analysis",
+          "weight": 25
+        },
+        {
+          "type": "team presentation",
+          "weight": 40
+        }
+      ]
+    }
+  },
+  {
+    "_id": "subj-005",
+    "courseCode": "CTU-NLP-330",
+    "title": "Natural Language Processing",
+    "department": "Department of Computer Science",
+    "faculty": "Faculty of Electrical Engineering",
+    "credits": 5,
+    "language": "English",
+    "level": "Master",
+    "semesterOffered": [
+      "summer"
+    ],
+    "prerequisites": "CTU-ML-310",
+    "tags": [
+      "NLP",
+      "text mining",
+      "language models"
+    ],
+    "instructors": [
+      {
+        "name": "Barbora Simkova",
+        "role": "lecturer"
+      },
+      {
+        "name": "Jan Pospisil",
+        "role": "seminar tutor"
+      }
+    ],
+    "schedule": {
+      "campus": "Dejvice",
+      "lectures": [
+        {
+          "day": "Monday",
+          "time": "16:15",
+          "room": "T2:C3-52"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": false,
+      "components": [
+        {
+          "type": "paper review",
+          "weight": 25
+        },
+        {
+          "type": "implementation project",
+          "weight": 50
+        },
+        {
+          "type": "presentation",
+          "weight": 25
+        }
+      ]
+    },
+    "resources": "ACL Anthology reading list"
+  },
+  {
+    "_id": "subj-002",
+    "courseCode": "CTU-MDB-201",
+    "title": "MongoDB and Document Databases",
+    "department": "Department of Computer Science",
+    "faculty": "Faculty of Electrical Engineering",
+    "credits": 5,
+    "language": "English",
+    "level": "Master",
+    "semesterOffered": "summer",
+    "prerequisites": [
+      "CTU-DBS-101"
+    ],
+    "tags": [
+      "MongoDB",
+      "NoSQL",
+      "aggregation"
+    ],
+    "instructors": [
+      {
+        "name": "Tomas Horak",
+        "role": "lecturer",
+        "email": "tomas.horak@cvut.cz"
+      }
+    ],
+    "schedule": {
+      "campus": "Dejvice",
+      "lectures": [
+        {
+          "day": "Tuesday",
+          "time": "12:45",
+          "room": "T2:C3-132"
+        }
+      ],
+      "labs": [
+        {
+          "day": "Thursday",
+          "time": "09:15",
+          "room": "T2:C4-205"
+        },
+        {
+          "day": "Friday",
+          "time": "11:00",
+          "room": "T2:C4-205"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": true,
+      "components": [
+        {
+          "type": "query assignment",
+          "weight": 40
+        },
+        {
+          "type": "oral exam",
+          "weight": 20
+        },
+        {
+          "type": "final test",
+          "weight": 40
+        }
+      ]
+    },
+    "resources": [
+      "MongoDB manual",
+      "course Git repository"
+    ]
+  },
+  {
+    "_id": "subj-020",
+    "courseCode": "CTU-LAW-110",
+    "title": "Data Protection and IT Law",
+    "department": "Department of Humanities",
+    "faculty": "Faculty of Electrical Engineering",
+    "credits": 3,
+    "language": "English",
+    "level": "Bachelor",
+    "semesterOffered": [
+      "summer"
+    ],
+    "tags": [
+      "GDPR",
+      "law",
+      "privacy"
+    ],
+    "instructors": {
+      "name": "Veronika Kratochvilova",
+      "role": "lecturer"
+    },
+    "schedule": {
+      "campus": "Dejvice",
+      "seminars": [
+        {
+          "day": "Friday",
+          "time": "12:45",
+          "room": "T2:A3-51"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": false,
+      "components": [
+        {
+          "type": "legal brief",
+          "weight": 60
+        },
+        {
+          "type": "quiz",
+          "weight": 40
+        }
+      ]
+    }
+  },
+  {
+    "_id": "subj-017",
+    "courseCode": "CTU-ETH-130",
+    "title": "Ethics in Technology",
+    "department": "Department of Humanities",
+    "faculty": "Faculty of Electrical Engineering",
+    "credits": 3,
+    "language": "English",
+    "level": "Bachelor",
+    "semesterOffered": [
+      "winter",
+      "summer"
+    ],
+    "tags": [
+      "ethics",
+      "society",
+      "technology policy"
+    ],
+    "instructors": [
+      {
+        "name": "Marie Dolezalova",
+        "role": "lecturer"
+      }
+    ],
+    "schedule": {
+      "campus": "Dejvice",
+      "seminars": [
+        {
+          "day": "Wednesday",
+          "time": "16:15",
+          "room": "T2:A3-44"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": false,
+      "components": [
+        {
+          "type": "essay",
+          "weight": 50
+        },
+        {
+          "type": "seminar discussion",
+          "weight": 30
+        },
+        {
+          "type": "case study",
+          "weight": 20
+        }
+      ]
+    }
+  },
+  {
+    "_id": "subj-015",
+    "courseCode": "CTU-DSG-290",
+    "title": "Data Visualization",
+    "department": "Department of Computer Graphics",
+    "faculty": "Faculty of Electrical Engineering",
+    "credits": 4,
+    "language": "English",
+    "level": "Master",
+    "semesterOffered": [
+      "summer"
+    ],
+    "prerequisites": [
+      "CTU-STA-220"
+    ],
+    "tags": [
+      "visualization",
+      "dashboards",
+      "D3"
+    ],
+    "instructors": {
+      "name": "Sarka Jelinkova",
+      "role": "lecturer"
+    },
+    "schedule": {
+      "campus": "Dejvice",
+      "lectures": [
+        {
+          "day": "Friday",
+          "time": "10:00",
+          "room": "T2:C3-132"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": false,
+      "components": [
+        {
+          "type": "visual analytics project",
+          "weight": 70
+        },
+        {
+          "type": "critique report",
+          "weight": 30
+        }
+      ]
+    }
+  },
+  {
+    "_id": "subj-001",
+    "courseCode": "CTU-DBS-101",
+    "title": "Database Systems",
+    "department": "Department of Computer Science",
+    "faculty": "Faculty of Electrical Engineering",
+    "credits": 6,
+    "language": "English",
+    "level": "Bachelor",
+    "semesterOffered": [
+      "winter",
+      "summer"
+    ],
+    "prerequisites": [
+      "CTU-PRG-100"
+    ],
+    "tags": [
+      "databases",
+      "SQL",
+      "data modelling"
+    ],
+    "instructors": [
+      {
+        "name": "Eva Kralova",
+        "role": "lecturer",
+        "email": "eva.kralova@cvut.cz"
+      },
+      {
+        "name": "Marek Dvorak",
+        "role": "lab tutor",
+        "email": "marek.dvorak@cvut.cz"
+      }
+    ],
+    "schedule": {
+      "campus": "Dejvice",
+      "lectures": [
+        {
+          "day": "Monday",
+          "time": "10:00",
+          "room": "T2:C3-55"
+        }
+      ],
+      "labs": [
+        {
+          "day": "Wednesday",
+          "time": "14:30",
+          "room": "T2:C4-112"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": true,
+      "components": [
+        {
+          "type": "semester project",
+          "weight": 30
+        },
+        {
+          "type": "midterm test",
+          "weight": 20
+        },
+        {
+          "type": "final exam",
+          "weight": 50
+        }
+      ]
+    }
+  },
+  {
+    "_id": "subj-010",
+    "courseCode": "CTU-CYB-240",
+    "title": "Cybersecurity Basics",
+    "department": "Department of Telecommunications",
+    "faculty": "Faculty of Electrical Engineering",
+    "credits": 5,
+    "language": "English",
+    "level": "Bachelor",
+    "semesterOffered": [
+      "summer"
+    ],
+    "prerequisites": [
+      "CTU-NET-180"
+    ],
+    "tags": [
+      "security",
+      "cryptography",
+      "networks"
+    ],
+    "instructors": [
+      {
+        "name": "Jakub Nemec",
+        "role": "lecturer"
+      }
+    ],
+    "schedule": {
+      "campus": "Dejvice",
+      "lectures": [
+        {
+          "day": "Monday",
+          "time": "12:45",
+          "room": "T2:B2-115"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": true,
+      "components": [
+        {
+          "type": "lab tasks",
+          "weight": 40
+        },
+        {
+          "type": "security essay",
+          "weight": 20
+        },
+        {
+          "type": "exam",
+          "weight": 40
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0
+    }
+  ],
+  "feedback": "The primary numeric averageScore is returned as a string.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_036"
+}

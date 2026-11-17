@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_054E_unordered_limit_missing_full_reference_config_error",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "Task15 comparator-level fixture with hand-authored result evidence.",
+  "taskId": "GENERIC_UNORDERED_LIMIT"
+}

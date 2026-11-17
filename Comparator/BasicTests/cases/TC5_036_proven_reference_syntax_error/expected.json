@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_QUERY_VALIDITY",
+  "caseId": "TC5_036_proven_reference_syntax_error",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_REFERENCE_QUERY",
+      "weight": null
+    }
+  ],
+  "feedback": "An invalid reference query is a configuration/reference error, never a student penalty."
+}

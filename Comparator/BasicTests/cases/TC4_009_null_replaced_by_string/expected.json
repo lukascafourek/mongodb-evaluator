@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_NULL_MISSING",
+  "caseId": "TC4_009_null_replaced_by_string",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "profile.nickname"
+    }
+  ],
+  "feedback": "The string null is distinct from a BSON null value."
+}

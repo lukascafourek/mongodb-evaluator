@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_OBJECT_WRAPPER",
+  "caseId": "TC3_019_object_array_normalization_enabled",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "A single-element object array is accepted as the expected nested object."
+}

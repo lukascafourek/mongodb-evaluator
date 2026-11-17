@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_COMPUTED_PROVENANCE",
+  "caseId": "TC5_020_computed_value_overwritten",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "COMPUTATION_REQUIREMENT_NOT_MET",
+      "weight": 0,
+      "field": "total"
+    }
+  ],
+  "feedback": "An earlier correct computation is overwritten by a literal before return. Its mere AST presence does not satisfy requireDerivedValue."
+}

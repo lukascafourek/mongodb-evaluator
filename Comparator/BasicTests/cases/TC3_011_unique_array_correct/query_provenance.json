@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_011_unique_array_correct",
+  "taskId": "RULE_ARRAY_UNIQUENESS",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The array contains each required value once; element order is ignored.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

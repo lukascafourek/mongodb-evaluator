@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_111",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Omitted _id: 0, omitted email, flattened address object, sorted topScores ascending, and used $subtract for totalCredits",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 111.",
+    "The same students remain. Exact projection detects extra/missing fields, the score array is reversed and the secondary credit value is wrong."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "taskId": "RULE_SCORING",
+  "caseId": "TC5_017_one_cause_multiple_documents",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5,
+      "field": "name",
+      "occurrenceCount": 3,
+      "affectedDocuments": [
+        "stu-2024-001",
+        "stu-2024-002",
+        "stu-2024-003"
+      ]
+    }
+  ],
+  "feedback": "One projection omission affects three documents. Apply a single 0.5 coefficient, not 0.5 cubed."
+}

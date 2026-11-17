@@ -1,0 +1,11 @@
+{
+  "caseId": "TT4_012",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Solved the task using db.students.aggregate([...]) instead of db.students.find(...) (when aggregate is in forbiddenCommands)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 12."
+  ]
+}

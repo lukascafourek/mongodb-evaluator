@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_042_joined_records_swapped",
+  "taskId": "RULE_JOIN",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The joined courses are attached to the wrong primary documents.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

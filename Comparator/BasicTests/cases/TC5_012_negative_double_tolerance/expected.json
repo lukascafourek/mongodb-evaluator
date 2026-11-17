@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_NUMERIC",
+  "caseId": "TC5_012_negative_double_tolerance",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_NUMERIC_TOLERANCE",
+      "weight": null,
+      "path": "numeric.double.absoluteTolerance"
+    }
+  ],
+  "feedback": "A negative automatic tolerance is a configuration error."
+}

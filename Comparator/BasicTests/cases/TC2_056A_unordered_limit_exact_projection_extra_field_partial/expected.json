@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_UNORDERED_LIMIT_PRESENTATION",
+  "caseId": "TC2_056A_unordered_limit_exact_projection_extra_field_partial",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but EXTRA_FIELD."
+}

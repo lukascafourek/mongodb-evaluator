@@ -1,0 +1,19 @@
+{
+  "taskId": "RULE_SCORING",
+  "caseId": "TC5_014_same_errors_productIssueWeights",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.4,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5,
+      "field": "name"
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8,
+      "field": "extra"
+    }
+  ],
+  "feedback": "The same two independent projection mistakes are aggregated under the selected mode; issue weights are retained-score coefficients."
+}

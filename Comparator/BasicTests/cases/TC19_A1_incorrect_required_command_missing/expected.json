@@ -1,0 +1,14 @@
+{
+  "taskId": "A1",
+  "caseId": "TC19_A1_incorrect_required_command_missing",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "command": "aggregate",
+      "weight": 0
+    }
+  ],
+  "feedback": "The visible result is correct, but the task policy requires `aggregate`, and it was not used."
+}

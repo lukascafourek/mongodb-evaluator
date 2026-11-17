@@ -1,0 +1,21 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    },
+    {
+      "code": "EXTRA_ARRAY_ITEM",
+      "weight": 0.8
+    },
+    {
+      "code": "MISSING_REQUIRED_LIMIT",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "Combination of 3 partial errors: exclusion projection with extra subfield, un-sliced examScores array, and missing limit",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "caseId": "TT4_018"
+}

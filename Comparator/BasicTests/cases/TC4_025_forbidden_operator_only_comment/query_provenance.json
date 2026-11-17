@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_025_forbidden_operator_only_comment",
+  "taskId": "RULE_FORBIDDEN_COMMAND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "A forbidden operator mentioned only in a source-code comment does not violate command policy.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

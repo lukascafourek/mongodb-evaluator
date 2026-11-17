@@ -1,0 +1,13 @@
+{
+  "caseId": "TT1_012",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project omitted field username: 1 (matched via unique email)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 12.",
+    "The output document order is not guaranteed (or contains unresolved sort ties); exact .out comparison is not reproducible."
+  ],
+  "fixtureCheckPolicy": "skipNondeterministic"
+}

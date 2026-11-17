@@ -1,0 +1,14 @@
+{
+  "taskId": "F2_T2A",
+  "caseId": "TC2_007A_from_TC07_F2_correct_assessment_components_order_ignore",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE",
+      "path": "$.assessment.components",
+      "weight": 1
+    }
+  ],
+  "feedback": "The result is accepted: ACCEPTABLE_ARRAY_ORDER_DIFFERENCE: array order differs at `$.assessment.components`, which is accepted by the comparison rule."
+}

@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_035",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project for averageScore used integer rounding $round: [{ $avg: \"$scores\" }, 0]",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 35.",
+    "Rounding averageScore to an integer exceeds the declared tolerance for the primary computed field."
+  ]
+}

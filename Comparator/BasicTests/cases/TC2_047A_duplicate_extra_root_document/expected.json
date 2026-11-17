@@ -1,0 +1,15 @@
+{
+  "taskId": "GENERIC_GAP_DUPLICATE_ROOT",
+  "caseId": "TC2_047A_duplicate_extra_root_document",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "EXTRA_DOCUMENT",
+      "expectedCount": 2,
+      "actualCount": 3,
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because EXTRA_DOCUMENT: more top-level rows than expected (expected 2, got 3)."
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "_id": "stu_301",
+    "username": "svobodap",
+    "department": "Computer Science",
+    "thesis": {
+      "title": "Automated Evaluation of NoSQL Queries",
+      "supervisor": "Ing. Jan Marek, Ph.D.",
+      "thesisCode": "DP-2026-01"
+    },
+    "reviewScores": [
+      94,
+      91,
+      88
+    ],
+    "averageReviewScore": 91.0,
+    "totalPoints": 97,
+    "thesisId": "th_01"
+  },
+  {
+    "_id": "stu_303",
+    "username": "horakm",
+    "department": "Cybernetics",
+    "thesis": {
+      "title": "Deep Reinforcement Learning for Drone Control",
+      "supervisor": "doc. Ing. Tomas Vacek, Ph.D.",
+      "thesisCode": "DP-2026-03"
+    },
+    "reviewScores": [
+      90,
+      85,
+      80
+    ],
+    "averageReviewScore": 85.0,
+    "totalPoints": 85,
+    "thesisId": "th_03"
+  },
+  {
+    "_id": "stu_302",
+    "username": "novakj",
+    "department": "Cybernetics",
+    "thesis": {
+      "title": "Robotic Path Planning in Dynamic Environments",
+      "supervisor": "doc. Ing. Tomas Vacek, Ph.D.",
+      "thesisCode": "DP-2026-02"
+    },
+    "reviewScores": [
+      90,
+      85,
+      80
+    ],
+    "averageReviewScore": 85.0,
+    "totalPoints": 85,
+    "thesisId": "th_02"
+  },
+  {
+    "_id": "stu_304",
+    "username": "dvorakm",
+    "department": "Computer Science",
+    "thesis": {
+      "title": "Neural Network Hardware Accelerators on FPGA",
+      "supervisor": "Ing. Marie Prochazkova, Ph.D.",
+      "thesisCode": "DP-2026-04"
+    },
+    "reviewScores": [
+      86,
+      82,
+      78
+    ],
+    "averageReviewScore": 82.0,
+    "totalPoints": 88,
+    "thesisId": "th_04"
+  },
+  {
+    "_id": "stu_305",
+    "username": "cernyk",
+    "department": "Software Engineering",
+    "thesis": {
+      "title": "Microservice Observability and Distributed Tracing",
+      "supervisor": "Ing. Jan Marek, Ph.D.",
+      "thesisCode": "DP-2026-05"
+    },
+    "reviewScores": [
+      81,
+      77,
+      77
+    ],
+    "averageReviewScore": 78.33333333333333,
+    "totalPoints": 85,
+    "thesisId": "th_05"
+  }
+]

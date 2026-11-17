@@ -1,0 +1,21 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    },
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The reversed sort changes the selected window. Flattening address also violates exact projection.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_107"
+}

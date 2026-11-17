@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Omission of a mandatory command ($project in mandatoryCommands)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_063"
+}

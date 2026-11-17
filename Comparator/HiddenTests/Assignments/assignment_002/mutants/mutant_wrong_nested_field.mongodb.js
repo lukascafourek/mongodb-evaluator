@@ -1,0 +1,5 @@
+db.subjects.aggregate([
+  { $match: { "schedule.lectures.0": { $exists: true } } },
+  { $project: { _id: 0, courseCode: 1, title: 1, credits: 1, labs: "$schedule.labs" } },
+  { $sort: { courseCode: 1 } }
+])

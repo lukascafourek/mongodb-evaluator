@@ -1,0 +1,3 @@
+# TC2_056C_unordered_limit_projection_ignore_extra_field_with_evidence_correct
+
+unorderedLimit plus projection.ignore accepts extra projection fields when common visible fields establish row evidence.

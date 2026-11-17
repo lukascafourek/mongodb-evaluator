@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_009_plain_json_large_long_exact",
+  "taskId": "RULE_BSON_TYPES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Adjacent integers beyond binary64 exact range stay distinct in lossless JSON parsing.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_COMPARISON_CONFIG",
+      "weight": null
+    }
+  ],
+  "feedback": "The case configuration requires `studentId` as a document key, but the reference output contains no such field.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_099"
+}

@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_048",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $skip specified value 2 instead of 1 ({ $skip: 2 })",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 48.",
+    "The different required skip selects a different window."
+  ]
+}

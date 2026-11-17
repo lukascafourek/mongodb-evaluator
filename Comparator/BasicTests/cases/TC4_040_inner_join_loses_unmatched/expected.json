@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_JOIN",
+  "caseId": "TC4_040_inner_join_loses_unmatched",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0
+    }
+  ],
+  "feedback": "An inner unwind drops the unmatched parent required by the outer join."
+}

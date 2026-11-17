@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_VISIBLE_EVIDENCE",
+  "caseId": "TC4_002_disjoint_nested_fields",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "NO_COMMON_VISIBLE_FIELDS",
+      "weight": null
+    }
+  ],
+  "feedback": "Different nested paths provide no shared visible evidence for document matching."
+}

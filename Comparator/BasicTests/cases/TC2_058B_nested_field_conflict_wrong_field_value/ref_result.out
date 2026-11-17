@@ -1,0 +1,9 @@
+[
+  {
+    "studentId": "S1",
+    "address": {
+      "city": "Prague",
+      "street": "Main"
+    }
+  }
+]

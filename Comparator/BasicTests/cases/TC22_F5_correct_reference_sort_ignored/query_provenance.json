@@ -1,0 +1,9 @@
+{
+  "caseId": "TC22_F5_correct_reference_sort_ignored",
+  "taskId": "F5",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Same filter/projection as reference, but reverse order; the task does not require order.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

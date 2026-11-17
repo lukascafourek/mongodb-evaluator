@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_007_extra_null_field",
+  "taskId": "RULE_NULL_MISSING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Adding a null field is an extra-field difference, not an absent value.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

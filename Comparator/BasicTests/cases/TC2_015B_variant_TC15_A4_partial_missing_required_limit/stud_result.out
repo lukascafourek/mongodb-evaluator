@@ -1,0 +1,142 @@
+[
+  {
+    "courseCode": "CTU-AI-210",
+    "title": "Introduction to Artificial Intelligence",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-CLD-320",
+    "title": "Cloud Computing",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-CYB-240",
+    "title": "Cybersecurity Basics",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-DBS-101",
+    "title": "Database Systems",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-ETH-130",
+    "title": "Ethics in Technology",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-IOT-270",
+    "title": "Internet of Things",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-MDB-201",
+    "title": "MongoDB and Document Databases",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-ML-310",
+    "title": "Machine Learning",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-MTH-120",
+    "title": "Discrete Mathematics",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-NET-180",
+    "title": "Computer Networks",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-NLP-330",
+    "title": "Natural Language Processing",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-PM-200",
+    "title": "Project Management",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-PRG-100",
+    "title": "Programming Fundamentals",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-ROB-280",
+    "title": "Robotics Laboratory",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-STA-220",
+    "title": "Statistics for Data Science",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-SWE-260",
+    "title": "Software Engineering",
+    "faculty": "Faculty of Information Technology",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-UX-170",
+    "title": "User Experience Design",
+    "faculty": "Faculty of Information Technology",
+    "assessmentComponentCount": 3,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-DSG-290",
+    "title": "Data Visualization",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 2,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-LAW-110",
+    "title": "Data Protection and IT Law",
+    "faculty": "Faculty of Electrical Engineering",
+    "assessmentComponentCount": 2,
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "courseCode": "CTU-WEB-150",
+    "title": "Web Application Development",
+    "faculty": "Faculty of Information Technology",
+    "assessmentComponentCount": 2,
+    "tests2ExtraField": "extra-for-tests2"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "taskId": "F1",
+  "caseId": "TC03_F1_partial_extra_id_strict_projection",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "_id",
+      "path": "$[*]._id",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The correct documents were returned, but the result contains the extra field `_id`. Remove `_id` from the projection."
+}

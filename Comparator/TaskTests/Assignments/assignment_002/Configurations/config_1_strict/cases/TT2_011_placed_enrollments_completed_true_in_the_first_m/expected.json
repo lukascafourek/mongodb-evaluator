@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Filtering array elements before $unwind passes the whole student document if any enrollment matches, leaking uncompleted enrollments into $group",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_011"
+}

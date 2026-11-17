@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_008_unordered_duplicate_occurrence_missing",
+  "taskId": "RULE_ARRAY_MULTIPLICITY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "One required duplicate occurrence is missing from the array.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

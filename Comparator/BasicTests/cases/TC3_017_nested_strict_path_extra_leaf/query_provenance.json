@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_017_nested_strict_path_extra_leaf",
+  "taskId": "RULE_NESTED_PROJECTION",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The strict meta object contains the extra debug field.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

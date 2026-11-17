@@ -1,0 +1,14 @@
+{
+  "taskId": "NP10_T2A",
+  "caseId": "TC2_034A_from_TC34_NP10_incorrect_forbidden_command_used",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "command": "mapReduce",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because FORBIDDEN_COMMAND_USED: forbidden command `mapReduce` was used."
+}

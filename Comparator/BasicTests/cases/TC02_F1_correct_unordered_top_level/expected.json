@@ -1,0 +1,13 @@
+{
+  "taskId": "F1",
+  "caseId": "TC02_F1_correct_unordered_top_level",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The same visible documents were returned. The top-level order differs, but order is not required."
+}

@@ -1,0 +1,21 @@
+{
+  "taskId": "A5",
+  "caseId": "TC42_A5_multi_partial_missing_average_and_truncated_courses",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "field": "averageCredits",
+      "path": "$[*].averageCredits",
+      "weight": 0.3
+    },
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "field": "courses",
+      "path": "$[*].courses",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The teaching-location groups and counts are correct, but the average credit value is missing and the course lists are incomplete. Add the average calculation and return the full list of matching subjects for each location."
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_044_unique_computed_field_candidate",
+  "taskId": "RULE_AMBIGUITY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "One renamed computed field gives an unambiguous value-based correspondence.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

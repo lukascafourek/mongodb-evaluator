@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_NESTED_OBJECT",
+  "caseId": "TC4_034_normalized_object_extra_field",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8,
+      "field": "profile.debug"
+    }
+  ],
+  "feedback": "An extra nested field remains an extra-field difference after normalization."
+}

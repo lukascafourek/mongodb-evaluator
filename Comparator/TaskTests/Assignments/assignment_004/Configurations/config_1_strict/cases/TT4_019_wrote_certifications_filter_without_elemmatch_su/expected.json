@@ -1,0 +1,29 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    },
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0
+    },
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0
+    },
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "ORDER_MISMATCH",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The missing $elemMatch changes the selected document set; suppressing required _id is a missing field, not an extra field. The omitted username sort key is an additional ordering defect.",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "caseId": "TT4_019"
+}

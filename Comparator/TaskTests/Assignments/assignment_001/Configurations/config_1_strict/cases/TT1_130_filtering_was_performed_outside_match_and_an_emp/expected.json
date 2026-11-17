@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "weight": 0
+    }
+  ],
+  "feedback": "The only $match stage is empty and has no filtering effect; the real filter is implemented by $redact. A structural effective-command check must reject the no-op $match despite matching baseline result documents.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_130"
+}

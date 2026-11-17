@@ -1,0 +1,100 @@
+{
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "description": "Active students with an advanced certification using find — relaxed projection and aliases",
+  "projection": {
+    "mode": "ignore",
+    "paths": {
+      "contact": {
+        "mode": "exactReferenceShape",
+        "requiredFields": [
+          "city",
+          "zip"
+        ]
+      }
+    },
+    "allowFlattenedNestedObjects": true
+  },
+  "order": {
+    "mode": "byFields",
+    "fields": [
+      {
+        "field": "gpa",
+        "direction": 1
+      },
+      {
+        "field": "username",
+        "direction": 1
+      }
+    ]
+  },
+  "computedFields": [],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {
+      "examScores": {
+        "order": "respect",
+        "completeness": "exact",
+        "expectedLength": 2
+      }
+    }
+  },
+  "window": {
+    "mode": "required",
+    "limit": 4,
+    "skip": 1,
+    "requireLimitOperator": true,
+    "referenceResultIsWindowed": true,
+    "allowUnexpectedLimitAsPartial": true,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": [
+      "$where",
+      "$function"
+    ],
+    "commandDetection": "structural"
+  },
+  "matching": {
+    "documentKeyFields": [
+      "_id",
+      "username"
+    ],
+    "fallback": "commonVisibleFields",
+    "ambiguityPolicy": "reviewMaterialDifferences",
+    "preserveMultiplicity": true
+  },
+  "regularFields": {
+    "_id": {
+      "required": true
+    },
+    "username": {
+      "required": true
+    },
+    "email": {
+      "required": true
+    },
+    "department": {
+      "required": true
+    },
+    "gpa": {
+      "required": true
+    }
+  },
+  "scoring": {
+    "aggregationMode": "minimumIssueWeight",
+    "roundingDecimals": 3,
+    "suppressDuplicateCauses": true
+  },
+  "output": {
+    "profile": "fixture",
+    "feedbackLanguage": "en"
+  },
+  "analysis": {
+    "fieldLineage": true,
+    "queryLanguage": "mongodb.js",
+    "unsupportedSyntax": "reviewWhenRequired",
+    "coincidentalMatchPolicy": "reviewWithEvidence"
+  }
+}

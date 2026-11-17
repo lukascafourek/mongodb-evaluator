@@ -1,0 +1,31 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape"
+  },
+  "order": {
+    "mode": "ignore"
+  },
+  "computedFields": [
+    {
+      "referenceField": "average",
+      "role": "avg",
+      "numericTolerance": 0.125
+    }
+  ],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {}
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": []
+  }
+}

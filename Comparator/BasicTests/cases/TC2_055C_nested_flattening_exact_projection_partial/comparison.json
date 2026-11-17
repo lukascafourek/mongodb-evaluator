@@ -1,0 +1,27 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape",
+    "allowFlattenedNestedObjects": true,
+    "flattenedLeafMatching": "byLeafNameAndValue"
+  },
+  "order": {
+    "mode": "ignore"
+  },
+  "computedFields": [],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {}
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "taskId": "F1",
+  "caseId": "TC04_F1_partial_missing_enrollments",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "field": "enrollments",
+      "path": "$[*].enrollments",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The correct documents were returned, but the required field `enrollments` is missing. Include course participation records in the result."
+}

@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_WEIGHT_PRECEDENCE",
+  "caseId": "TC5_044_global_weight_beats_default",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.8,
+      "field": "name"
+    }
+  ],
+  "feedback": "A global scoring weight takes precedence over fieldDefaults for the same missing regular field."
+}

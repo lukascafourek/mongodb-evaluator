@@ -1,0 +1,15 @@
+{
+  "taskId": "GENERIC_GAP_NULL_MISSING",
+  "caseId": "TC2_048A_expected_null_student_missing_exact_projection",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "field": "middleName",
+      "path": "$[*].middleName",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but MISSING_FIELD: required field `middleName` is missing at `$[*].middleName`."
+}

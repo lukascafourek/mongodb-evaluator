@@ -1,0 +1,9 @@
+{
+  "caseId": "TC27_NP3_incorrect_no_return_fields_wrong_students_same_count",
+  "taskId": "NP3",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "filter flaw",
+  "controlledDifference": "The student uses Prague instead of Brno, so the visible rows are wrong even though the count is the same.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

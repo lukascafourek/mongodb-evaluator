@@ -1,0 +1,13 @@
+{
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "AMBIGUOUS_ROW_MATCH",
+      "weight": null
+    }
+  ],
+  "feedback": "Ambiguous document matching combined with partial projection and array length errors (diagnostics forwarded to instructor)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_124"
+}

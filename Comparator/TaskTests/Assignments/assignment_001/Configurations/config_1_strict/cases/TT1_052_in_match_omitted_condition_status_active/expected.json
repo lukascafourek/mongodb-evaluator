@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0
+    },
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0
+    }
+  ],
+  "feedback": "Without the active-status filter, inactive malyp enters the limited result and required cernyk is displaced. The query and output are identical to TT1_115 and therefore have the same two document-set diagnostics.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_052"
+}

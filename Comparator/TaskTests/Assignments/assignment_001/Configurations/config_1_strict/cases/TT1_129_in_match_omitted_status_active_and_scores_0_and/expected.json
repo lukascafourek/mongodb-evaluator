@@ -1,0 +1,13 @@
+{
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "COINCIDENTAL_MATCH_SUSPECTED",
+      "weight": null
+    }
+  ],
+  "feedback": "Seemingly correct output is a coincidental match on the primary dataset; AST field footprint inspection and shadow dataset probing reveal missing filters on status and scores",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_129"
+}

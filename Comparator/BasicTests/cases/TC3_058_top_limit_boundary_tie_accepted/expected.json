@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_WINDOW_TIES",
+  "caseId": "TC3_058_top_limit_boundary_tie_accepted",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "Either document tied at the top-limit boundary is acceptable without a required tie-breaker."
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TT2_020",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project omitted field semester (leaving only department as visible group identifier)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_2_en scenario 20."
+  ]
+}

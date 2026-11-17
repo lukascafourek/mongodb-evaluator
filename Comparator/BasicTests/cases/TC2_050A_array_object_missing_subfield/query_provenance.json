@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_050A_array_object_missing_subfield",
+  "taskId": "GENERIC_GAP_ARRAY_OBJECT_SHAPE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level array object shape case",
+  "controlledDifference": "Array object missing subfield must not be accepted as CORRECT.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_047_document_list_returned_as_strings",
+  "taskId": "RULE_OUTPUT_SHAPE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A list of identifier strings does not satisfy the required document element shape.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

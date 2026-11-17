@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_NESTED_PROJECTION",
+  "caseId": "TC3_017_nested_strict_path_extra_leaf",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8,
+      "field": "meta.debug"
+    }
+  ],
+  "feedback": "The strict meta object contains the extra debug field."
+}

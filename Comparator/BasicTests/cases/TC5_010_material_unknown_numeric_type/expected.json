@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_BSON_TYPES",
+  "caseId": "TC5_010_material_unknown_numeric_type",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "NUMERIC_TYPE_EVIDENCE_UNAVAILABLE",
+      "weight": null,
+      "field": "value"
+    }
+  ],
+  "feedback": "Plain JSON lacks actual numeric types. Exact comparison rejects while Double tolerance accepts; required type evidence is unavailable."
+}

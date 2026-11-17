@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_003A_from_TC03_F1_partial_extra_id_strict_projection",
+  "taskId": "F1_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "projection flaw",
+  "controlledDifference": "The student forgets `_id: 0`, so MongoDB returns the system identifier.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC03_F1_partial_extra_id_strict_projection",
+  "sourceTaskId": "F1"
+}

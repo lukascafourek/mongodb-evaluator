@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_026B_variant_TC26_NP2_correct_no_return_fields_full_vs_projec",
+  "taskId": "NP2_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The student returns full documents and a different order; the task does not constrain projection or order.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC26_NP2_correct_no_return_fields_full_vs_projected_subjects",
+  "sourceTaskId": "NP2"
+}

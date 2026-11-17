@@ -1,0 +1,25 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    },
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "ARRAY_ORDER_MISMATCH",
+      "weight": 0.8
+    },
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.3
+    }
+  ],
+  "feedback": "The same students remain. Exact projection detects extra/missing fields, the score array is reversed and the secondary credit value is wrong.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_111"
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TT4_006",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In find() projection specified examScores: 1 without $slice: -2 (returned all 4 elements of examScores instead of the last 2)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 6."
+  ]
+}

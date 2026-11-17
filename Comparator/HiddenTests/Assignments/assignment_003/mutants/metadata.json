@@ -1,0 +1,53 @@
+{
+  "assignmentId": "assignment_003",
+  "mutants": [
+    {
+      "mutantId": "mutant_remove_computed_field",
+      "file": "Assignments/assignment_003/mutants/mutant_remove_computed_field.mongodb.js",
+      "mutationType": "remove_computed_projection_field",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+      "reason": "The task requires totalCredits; omitting it produces a missing computed field under the comparison config."
+    },
+    {
+      "mutantId": "mutant_remove_group_stage",
+      "file": "Assignments/assignment_003/mutants/mutant_remove_group_stage.mongodb.js",
+      "mutationType": "remove_group_stage",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+      "reason": "Returning raw subject rows cannot satisfy grouped faculty counts and sums."
+    },
+    {
+      "mutantId": "mutant_sum_to_avg",
+      "file": "Assignments/assignment_003/mutants/mutant_sum_to_avg.mongodb.js",
+      "mutationType": "sum_to_avg",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+      "reason": "Datasets with multiple matching subjects in one faculty distinguish total credit sum from average."
+    },
+    {
+      "mutantId": "mutant_wrong_group_key",
+      "file": "Assignments/assignment_003/mutants/mutant_wrong_group_key.mongodb.js",
+      "mutationType": "wrong_group_key",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+      "reason": "Grouping by department instead of faculty changes the visible top-level group set."
+    },
+    {
+      "mutantId": "mutant_wrong_sort_direction",
+      "file": "Assignments/assignment_003/mutants/mutant_wrong_sort_direction.mongodb.js",
+      "mutationType": "wrong_sort_direction",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+      "reason": "All datasets with multiple output groups require totalCredits descending order."
+    },
+    {
+      "mutantId": "mutant_wrong_threshold",
+      "file": "Assignments/assignment_003/mutants/mutant_wrong_threshold.mongodb.js",
+      "mutationType": "boundary_operator_gte_to_gt",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+      "reason": "The task includes subjects with credits exactly 5; the hidden boundary datasets expose the omitted rows."
+    }
+  ]
+}

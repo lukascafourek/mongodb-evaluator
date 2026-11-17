@@ -1,0 +1,14 @@
+[
+  {
+    "id": "stu-2024-001",
+    "profile": [
+      {
+        "city": "Prague",
+        "district": "Vinohrady"
+      }
+    ],
+    "contact": {
+      "email": "anna.novakova@student.cvut.cz"
+    }
+  }
+]

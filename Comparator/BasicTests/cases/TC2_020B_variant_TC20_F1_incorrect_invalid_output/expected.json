@@ -1,0 +1,13 @@
+{
+  "taskId": "F1_T2B",
+  "caseId": "TC2_020B_variant_TC20_F1_incorrect_invalid_output",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "INVALID_OUTPUT",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because INVALID_OUTPUT: the student output could not be parsed as a MongoDB/JSON result."
+}

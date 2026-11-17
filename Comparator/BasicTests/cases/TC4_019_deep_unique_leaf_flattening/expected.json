@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_FLATTENING",
+  "caseId": "TC4_019_deep_unique_leaf_flattening",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "Unique leaf names and values allow a deeply nested address to be returned as flat fields."
+}

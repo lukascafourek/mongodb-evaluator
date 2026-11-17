@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_037_null_group_key_preserved",
+  "taskId": "RULE_GROUPING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "identical to reference",
+  "controlledDifference": "A missing laboratory day becomes a valid null group key and remains separate from the named weekday.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

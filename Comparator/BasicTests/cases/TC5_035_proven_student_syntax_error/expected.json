@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_QUERY_VALIDITY",
+  "caseId": "TC5_035_proven_student_syntax_error",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "INVALID_QUERY",
+      "weight": 0
+    }
+  ],
+  "feedback": "A trusted supported parser proves a missing closing brace in the student query."
+}

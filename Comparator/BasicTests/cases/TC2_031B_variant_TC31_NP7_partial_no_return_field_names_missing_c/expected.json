@@ -1,0 +1,15 @@
+{
+  "taskId": "NP7_T2B",
+  "caseId": "TC2_031B_variant_TC31_NP7_partial_no_return_field_names_missing_c",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "MISSING_DOCUMENT",
+      "expectedCount": 2,
+      "actualCount": 1,
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because MISSING_DOCUMENT: fewer top-level rows than expected (expected 2, got 1)."
+}

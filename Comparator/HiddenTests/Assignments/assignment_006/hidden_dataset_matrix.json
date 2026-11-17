@@ -1,0 +1,88 @@
+{
+  "assignmentId": "assignment_006",
+  "taskSummary": "Find any five students enrolled in the database systems elective and return name, email, score.",
+  "referenceQuerySummary": "Limited reference query plus reference_full_query without limit for unorderedLimit evidence.",
+  "hiddenDatasets": [
+    {
+      "datasetId": "hidden_01_many_matching",
+      "path": "Assignments/assignment_006/datasets/hidden_01_many_matching/seed.mongodb.js",
+      "purpose": "Different insertion order and more than five matching rows.",
+      "targetErrors": [
+        "wrong base set",
+        "missing required limit",
+        "too small limit",
+        "missing projection"
+      ],
+      "targetIssueCodes": [
+        "WRONG_DOCUMENT_SET",
+        "MISSING_REQUIRED_LIMIT",
+        "UNEXPECTED_LIMIT",
+        "EXTRA_FIELD"
+      ],
+      "targetMutants": [
+        "mutant_wrong_filter_similar_elective",
+        "mutant_remove_filter",
+        "mutant_missing_limit",
+        "mutant_too_small_limit",
+        "mutant_missing_projection"
+      ],
+      "collections": [
+        "students"
+      ]
+    },
+    {
+      "datasetId": "hidden_02_wrong_base_set_trap",
+      "path": "Assignments/assignment_006/datasets/hidden_02_wrong_base_set_trap/seed.mongodb.js",
+      "purpose": "Similar elective names and high scoring non-matches.",
+      "targetErrors": [
+        "wrong base set",
+        "missing required limit",
+        "too small limit",
+        "missing projection"
+      ],
+      "targetIssueCodes": [
+        "WRONG_DOCUMENT_SET",
+        "MISSING_REQUIRED_LIMIT",
+        "UNEXPECTED_LIMIT",
+        "EXTRA_FIELD"
+      ],
+      "targetMutants": [
+        "mutant_wrong_filter_similar_elective",
+        "mutant_remove_filter",
+        "mutant_missing_limit",
+        "mutant_too_small_limit",
+        "mutant_missing_projection"
+      ],
+      "collections": [
+        "students"
+      ]
+    },
+    {
+      "datasetId": "hidden_03_null_missing_electives",
+      "path": "Assignments/assignment_006/datasets/hidden_03_null_missing_electives/seed.mongodb.js",
+      "purpose": "Missing, null, empty, matching, and non-matching electives.",
+      "targetErrors": [
+        "wrong base set",
+        "missing required limit",
+        "too small limit",
+        "missing projection"
+      ],
+      "targetIssueCodes": [
+        "WRONG_DOCUMENT_SET",
+        "MISSING_REQUIRED_LIMIT",
+        "UNEXPECTED_LIMIT",
+        "EXTRA_FIELD"
+      ],
+      "targetMutants": [
+        "mutant_wrong_filter_similar_elective",
+        "mutant_remove_filter",
+        "mutant_missing_limit",
+        "mutant_too_small_limit",
+        "mutant_missing_projection"
+      ],
+      "collections": [
+        "students"
+      ]
+    }
+  ]
+}

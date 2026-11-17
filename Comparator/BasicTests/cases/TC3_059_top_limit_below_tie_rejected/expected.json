@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_WINDOW_TIES",
+  "caseId": "TC3_059_top_limit_below_tie_rejected",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "A lower-ranked document is not an acceptable substitute for a document at the top-limit boundary."
+}

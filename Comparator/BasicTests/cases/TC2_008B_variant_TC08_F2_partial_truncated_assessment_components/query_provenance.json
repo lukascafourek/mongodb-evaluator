@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_008B_variant_TC08_F2_partial_truncated_assessment_components",
+  "taskId": "F2_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "array projection flaw",
+  "controlledDifference": "The student returns only the first two assessment components.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC08_F2_partial_truncated_assessment_components",
+  "sourceTaskId": "F2"
+}

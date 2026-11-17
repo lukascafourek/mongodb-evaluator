@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_032A_from_TC32_NP8_incorrect_extra_document_count",
+  "taskId": "NP8_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "filter flaw",
+  "controlledDifference": "The student filters only by city and forgets the database-topic requirement, so extra Prague students are returned.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC32_NP8_incorrect_extra_document_count",
+  "sourceTaskId": "NP8"
+}

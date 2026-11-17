@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_CONFIGURATION",
+  "caseId": "TC5_004_contradictory_effective_commands",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "CONFIG_CONTRADICTORY_COMMANDS",
+      "weight": null,
+      "command": "aggregate"
+    }
+  ],
+  "feedback": "A structurally valid configuration requires and forbids aggregate. Reject before grading."
+}

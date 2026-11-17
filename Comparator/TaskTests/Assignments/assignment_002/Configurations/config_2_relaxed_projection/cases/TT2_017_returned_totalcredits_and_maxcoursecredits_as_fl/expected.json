@@ -1,0 +1,20 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    },
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "fields": [
+        "averageGrade"
+      ],
+      "weight": 1
+    }
+  ],
+  "feedback": "ACCEPTABLE_PROJECTION_DIFFERENCE; FIELD_NAME_MISMATCH_ACCEPTED (informational, weight 1): Nested object is flattened and primary computed field is renamed to an allowed alias (allowFlattening: true, allowDifferentName: true)",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_017"
+}

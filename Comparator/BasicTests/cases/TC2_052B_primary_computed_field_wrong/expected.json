@@ -1,0 +1,17 @@
+{
+  "taskId": "GENERIC_GAP_PRIMARY_COMPUTED",
+  "caseId": "TC2_052B_primary_computed_field_wrong",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "field": "totalCredits",
+      "path": "$[faculty='FIT'].totalCredits",
+      "expected": 11,
+      "actual": 10,
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_COMPUTED_VALUE: computed field `totalCredits` has value 10 instead of 11 at `$[faculty='FIT'].totalCredits`."
+}

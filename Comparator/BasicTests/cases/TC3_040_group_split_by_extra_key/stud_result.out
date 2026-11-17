@@ -1,0 +1,20 @@
+[
+  {
+    "department": "Department of Computer Science",
+    "semester": "summer",
+    "track": "Bachelor",
+    "count": 1
+  },
+  {
+    "department": "Department of Computer Science",
+    "semester": "summer",
+    "track": "Master",
+    "count": 1
+  },
+  {
+    "department": "Department of Computer Science",
+    "semester": "winter",
+    "track": "Bachelor",
+    "count": 2
+  }
+]

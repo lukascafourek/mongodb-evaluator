@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_045",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Stage $sort: { averageScore: -1, username: 1 } placed before $project (where averageScore does not exist yet)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 45.",
+    "Sorting before averageScore exists changes the window membership."
+  ]
+}

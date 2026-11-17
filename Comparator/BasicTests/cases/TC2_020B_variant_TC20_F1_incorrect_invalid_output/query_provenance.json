@@ -1,0 +1,20 @@
+{
+  "caseId": "TC2_020B_variant_TC20_F1_incorrect_invalid_output",
+  "taskId": "F1_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "invalid query",
+  "controlledDifference": "The student submission is syntactically invalid and cannot produce a valid MongoDB result.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "The student query is intentionally invalid; stud_result.out is intentionally invalid output.",
+    "The query is intentionally syntactically invalid; INVALID_OUTPUT remains the primary expected diagnostic even though find is forbidden. A command checker may be unable to parse the query."
+  ],
+  "sourceCaseId": "TC20_F1_incorrect_invalid_output",
+  "sourceTaskId": "F1",
+  "expectedExecution": {
+    "student": {
+      "status": "runtimeError",
+      "messagePattern": "(?i)SyntaxError:"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "username": "svobodap",
+    "email": "petr.svoboda@fel.cvut.cz",
+    "topScores": [
+      95,
+      90,
+      85
+    ],
+    "averageScore": 86.25,
+    "totalCredits": 135,
+    "city": "Praha"
+  },
+  {
+    "username": "horakm",
+    "email": "michal.horak@fel.cvut.cz",
+    "topScores": [
+      90,
+      85,
+      80
+    ],
+    "averageScore": 85.0,
+    "totalCredits": 85,
+    "city": "Brno"
+  },
+  {
+    "username": "novakj",
+    "email": "jan.novak@fel.cvut.cz",
+    "topScores": [
+      90,
+      85,
+      80
+    ],
+    "averageScore": 85.0,
+    "totalCredits": 85,
+    "city": "Brno"
+  },
+  {
+    "username": "dvorakm",
+    "email": "martin.dvorak@fel.cvut.cz",
+    "topScores": [
+      88,
+      82,
+      79
+    ],
+    "averageScore": 80.5,
+    "totalCredits": 110,
+    "city": "Plzeň"
+  },
+  {
+    "username": "cernyk",
+    "email": "karel.cerny@fel.cvut.cz",
+    "topScores": [
+      83,
+      82,
+      80
+    ],
+    "averageScore": 78.33333333333333,
+    "totalCredits": 140,
+    "city": "Olomouc"
+  }
+]

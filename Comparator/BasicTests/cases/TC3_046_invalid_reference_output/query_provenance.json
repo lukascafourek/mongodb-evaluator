@@ -1,0 +1,11 @@
+{
+  "caseId": "TC3_046_invalid_reference_output",
+  "taskId": "RULE_CONFIGURATION",
+  "referenceQuerySolvesTask": false,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The reference output is truncated and cannot be parsed as a complete result.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The reference result is deliberately truncated during output formatting."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_BSON_TYPES",
+  "caseId": "TC4_015_date_millisecond_difference",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "instant"
+    }
+  ],
+  "feedback": "A one-millisecond difference changes the BSON Date value."
+}

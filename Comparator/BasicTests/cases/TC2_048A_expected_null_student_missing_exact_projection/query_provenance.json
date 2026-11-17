@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_048A_expected_null_student_missing_exact_projection",
+  "taskId": "GENERIC_GAP_NULL_MISSING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level null vs missing case",
+  "controlledDifference": "Expected null is a visible expected value; missing field is not equivalent under exact projection.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

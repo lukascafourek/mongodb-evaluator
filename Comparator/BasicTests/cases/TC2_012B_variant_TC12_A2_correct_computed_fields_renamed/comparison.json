@@ -1,0 +1,39 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape",
+    "excludeComputedFields": true
+  },
+  "order": {
+    "mode": "matchReferenceOrder",
+    "feedbackHint": "Sort by number of subjects descending."
+  },
+  "computedFields": [
+    {
+      "referenceField": "subjectCount",
+      "role": "count"
+    },
+    {
+      "referenceField": "averageCredits",
+      "role": "avg",
+      "numericTolerance": 0.01
+    }
+  ],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {}
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [
+      "aggregate"
+    ],
+    "forbiddenCommands": []
+  }
+}

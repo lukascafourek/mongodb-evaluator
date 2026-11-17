@@ -1,0 +1,6 @@
+verdict,weight,decision_priority,condition,notes
+CORRECT,1.0,5,All mandatory requirements pass; only permitted differences or no issues remain.,Informational issues have weight 1.0.
+PARTIALLY_CORRECT,aggregate(partial weights),4,The main result is correct but at least one supplementary requirement fails.,"Use the resolved aggregation mode: product for teaching presets, minimum for REFERENCE_COMPATIBLE. Final rounding or additive clamping does not change the semantic verdict."
+INCORRECT,0.0,2,At least one independently established severe error invalidates the main result or command policy.,A severe error dominates supplementary errors; an ambiguity affecting that same error prevents treating it as established.
+NEEDS_REVIEW,null,3,Material uncertainty remains after available supported safe additional verification and prevents a reliable decision; no higher-priority error decides the verdict.,Never replace null with zero. Required execution failure sets executionStatus=unavailable; CONFIG_ERROR or independently proven INCORRECT takes priority; unsupported analysis is not a syntax error.
+CONFIG_ERROR,null,1,Configuration or reference input is invalid or required reference evidence is absent.,Stop grading; do not penalize the student.

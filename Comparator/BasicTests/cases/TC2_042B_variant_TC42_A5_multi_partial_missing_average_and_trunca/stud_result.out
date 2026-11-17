@@ -1,0 +1,26 @@
+[
+  {
+    "campus": "Dejvice",
+    "courseCount": 9,
+    "courses": [
+      {
+        "courseCode": "CTU-DBS-101",
+        "title": "Database Systems",
+        "credits": 6
+      }
+    ],
+    "tests2ExtraField": "extra-for-tests2"
+  },
+  {
+    "campus": "Charles Square",
+    "courseCount": 1,
+    "courses": [
+      {
+        "courseCode": "CTU-ROB-280",
+        "title": "Robotics Laboratory",
+        "credits": 5
+      }
+    ],
+    "tests2ExtraField": "extra-for-tests2"
+  }
+]

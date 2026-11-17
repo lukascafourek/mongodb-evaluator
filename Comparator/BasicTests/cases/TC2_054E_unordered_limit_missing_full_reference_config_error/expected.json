@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_UNORDERED_LIMIT",
+  "caseId": "TC2_054E_unordered_limit_missing_full_reference_config_error",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "UNORDERED_LIMIT_FULL_REFERENCE_REQUIRED",
+      "weight": null
+    }
+  ],
+  "feedback": "The comparison configuration or reference output is invalid."
+}

@@ -1,0 +1,13 @@
+{
+  "caseId": "TC2_031B_variant_TC31_NP7_partial_no_return_field_names_missing_c",
+  "taskId": "NP7_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "computed value and result-window flaws",
+  "controlledDifference": "The student omits averageCredits and additionally limits the grouped result to one top-level document, hiding the second faculty group.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The B variant also adds a final $limit: 1, dropping one of the two faculty-group documents. MISSING_DOCUMENT is the severe expected diagnostic; no nested array is truncated."
+  ],
+  "sourceCaseId": "TC31_NP7_partial_no_return_field_names_missing_computed_value",
+  "sourceTaskId": "NP7"
+}

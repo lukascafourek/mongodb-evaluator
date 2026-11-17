@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The required _id is absent; this is MISSING_FIELD, not EXTRA_FIELD.",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "caseId": "TT4_003"
+}

@@ -1,0 +1,17 @@
+{
+  "taskId": "GENERIC_WRONG_FIELD_VALUE",
+  "caseId": "TC2_058J_type_mismatch_same_row_wrong_field_value",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "field": "score",
+      "path": "$[studentId='S1'].score",
+      "expected": 90,
+      "actual": "90",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_FIELD_VALUE."
+}

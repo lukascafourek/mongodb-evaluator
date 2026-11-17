@@ -1,0 +1,76 @@
+[
+  {
+    "studentNumber": "FEE241037",
+    "firstName": "Anna",
+    "surname": "Novakova",
+    "address": {
+      "city": "Prague"
+    },
+    "interests": [
+      "databases",
+      "hiking",
+      "classical music"
+    ]
+  },
+  {
+    "studentNumber": "FEE241319",
+    "firstName": "Krystof",
+    "surname": "Vlcek",
+    "address": {
+      "city": "Prague"
+    },
+    "interests": [
+      "NoSQL databases",
+      "distributed tracing"
+    ]
+  },
+  {
+    "studentNumber": "FIT240289",
+    "firstName": "Matej",
+    "surname": "Kral",
+    "address": {
+      "city": "Prague"
+    },
+    "interests": [
+      "business analysis",
+      "testing"
+    ]
+  },
+  {
+    "studentNumber": "FEE241258",
+    "firstName": "Tomas",
+    "surname": "Horak",
+    "address": {
+      "city": "Prague"
+    },
+    "interests": [
+      "NoSQL databases",
+      "distributed systems"
+    ],
+    "primaryCourseCode": "CTU-MDB-201",
+    "completedCourseCodes": [
+      "CTU-DBS-101",
+      "CTU-NET-180",
+      "CTU-PRG-100"
+    ]
+  },
+  {
+    "studentNumber": "FEE241424",
+    "firstName": "Vaclav",
+    "last name": "Capek",
+    "address": {
+      "city": "Prague"
+    },
+    "interests": [
+      "database performance",
+      "orienteering"
+    ],
+    "primaryCourseCode": "CTU-DBS-101",
+    "completedCourseCodes": [
+      "CTU-PRG-100",
+      "CTU-MTH-120",
+      "CTU-DBS-101",
+      "CTU-MDB-201"
+    ]
+  }
+]

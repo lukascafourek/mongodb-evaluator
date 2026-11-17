@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_NUMERIC",
+  "caseId": "TC3_001_numeric_exact",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The computed average matches the reference value exactly."
+}

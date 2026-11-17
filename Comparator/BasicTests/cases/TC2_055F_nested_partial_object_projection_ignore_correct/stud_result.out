@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Anna",
+    "address": {
+      "street": "Main",
+      "house": "10"
+    }
+  }
+]

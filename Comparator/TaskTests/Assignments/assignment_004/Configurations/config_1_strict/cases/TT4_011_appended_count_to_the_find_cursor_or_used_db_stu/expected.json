@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "RESULT_SHAPE_MISMATCH",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Query returns a single scalar count instead of the requested list of projected student documents",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "caseId": "TT4_011"
+}

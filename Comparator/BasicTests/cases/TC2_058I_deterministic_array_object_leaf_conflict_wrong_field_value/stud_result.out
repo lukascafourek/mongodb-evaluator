@@ -1,0 +1,11 @@
+[
+  {
+    "studentId": "S1",
+    "scores": [
+      {
+        "subject": "Math",
+        "score": 80
+      }
+    ]
+  }
+]

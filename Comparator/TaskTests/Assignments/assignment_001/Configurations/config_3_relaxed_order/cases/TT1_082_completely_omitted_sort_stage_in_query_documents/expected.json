@@ -1,0 +1,13 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "ACCEPTABLE_ORDER_DIFFERENCE (informational, weight 1): Document order differs and $sort stage is missing, but both requireSort and requireDocumentOrder are false",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_082"
+}

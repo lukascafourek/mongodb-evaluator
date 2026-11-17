@@ -1,0 +1,11 @@
+{
+  "caseId": "TC3_050_student_output_invalid_json",
+  "taskId": "RULE_OUTPUT",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "output formatting flaw",
+  "controlledDifference": "The student output is truncated and cannot be parsed as a complete result.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The student result is deliberately truncated during output formatting."
+  ]
+}

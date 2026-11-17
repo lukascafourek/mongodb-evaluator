@@ -1,0 +1,21 @@
+{
+  "taskId": "F2_T2B",
+  "caseId": "TC2_009B_variant_TC09_F2_partial_missing_nested_field",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "tests2ExtraField",
+      "path": "$.tests2ExtraField",
+      "weight": 0.8
+    },
+    {
+      "code": "MISSING_FIELD",
+      "field": "assessment.exam",
+      "path": "$.assessment.exam",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but EXTRA_FIELD: extra field `tests2ExtraField` is present at `$.tests2ExtraField`; and MISSING_FIELD: required field `assessment.exam` is missing at `$.assessment.exam`."
+}

@@ -1,0 +1,8 @@
+{
+  "taskId": "GENERIC_UNORDERED_LIMIT",
+  "caseId": "TC2_054A_unordered_limit_any_subset_correct",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The result matches the expected visible output."
+}

@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_NESTED_FLATTENING",
+  "caseId": "TC2_055B_nested_flattening_disabled_no_common_visible_fields",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "NO_COMMON_VISIBLE_FIELDS",
+      "weight": null
+    }
+  ],
+  "feedback": "The result needs manual review because NO_COMMON_VISIBLE_FIELDS."
+}

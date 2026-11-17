@@ -1,0 +1,139 @@
+{
+  "purpose": "Editable teacher-supplied data and test cases for designing a new MongoDB comparator",
+  "source_archive": "MongoComparator-accepted-baseline-m2-wrong-field-value-2026-07-04(1) (1).zip",
+  "original_fixtures_modified": true,
+  "test_case_count": 364,
+  "sources": {
+    "Tests": 43,
+    "Tests2": 147,
+    "Tests3": 60,
+    "Tests4": 51,
+    "Tests5": 63
+  },
+  "expected_verdict_counts": {
+    "CORRECT": 107,
+    "PARTIALLY_CORRECT": 106,
+    "INCORRECT": 111,
+    "NEEDS_REVIEW": 17,
+    "CONFIG_ERROR": 15
+  },
+  "duplicate_case_ids": 0,
+  "duplicate_identical_case_fixtures": 0,
+  "source_datasets_byte_identical": true,
+  "cases_absent_from_archived_results": [
+    "TC2_058M_order_respected_multi_item_array_leaf_conflict_wrong_field_value",
+    "TC2_058N_order_ignored_multi_item_array_conflict_not_wrong_field_value_without_item_matching"
+  ],
+  "derived_rule_categories": 42,
+  "contract_cases": {
+    "path": "contract_cases/",
+    "count": 5,
+    "source_suite": "Tests5",
+    "case_ids": [
+      "TC5_032_valid_issue_diagnostics",
+      "TC5_033_missing_issue_message",
+      "TC5_034_inconsistent_summary_and_duplicate_scoring",
+      "TC5_041_inconsistent_aggregate_weight",
+      "TC5_042_missing_diagnostic_cause_id"
+    ]
+  },
+  "query_case_count": 352,
+  "case_types": {
+    "query": 352,
+    "output_contract": 5,
+    "input_protocol": 4,
+    "preset_resolution": 3
+  },
+  "shared_dataset": {
+    "path": "dataset/prague_course_dataset_en_ascii.mongodb.js",
+    "collections": [
+      "students",
+      "subjects"
+    ],
+    "query_suite_count": 5
+  },
+  "protocol_cases": {
+    "path": "protocol_cases/",
+    "count": 4,
+    "source_suite": "Tests5",
+    "case_ids": [
+      "TC5_039_required_execution_unavailable",
+      "TC5_040_missing_snapshot_invalid_input",
+      "TC5_062_reference_error_precedes_unavailable",
+      "TC5_063_required_command_precedes_unavailable"
+    ]
+  },
+  "query_data_modes": {
+    "shared_dataset": 295,
+    "prepared_results": 57
+  },
+  "preset_cases": {
+    "path": "preset_cases/",
+    "count": 3,
+    "source_suite": "Tests5",
+    "case_ids": [
+      "TC5_001_nested_override_retains_preset",
+      "TC5_002_array_override_replaces_policy",
+      "TC5_003_explicit_null_and_empty_array"
+    ]
+  },
+  "prepared_result_case_ids": [
+    "TC2_046A_projection_ignore_common_matching_extra_actual",
+    "TC2_046B_projection_ignore_common_matching_missing_actual",
+    "TC2_046C_projection_ignore_no_common_visible_fields",
+    "TC2_046D_projection_ignore_common_field_conflict",
+    "TC2_046E_projection_ignore_nested_common_matching_field",
+    "TC2_047A_duplicate_extra_root_document",
+    "TC2_047B_duplicate_replaces_missing_root_document",
+    "TC2_048A_expected_null_student_missing_exact_projection",
+    "TC2_048B_expected_value_student_null",
+    "TC2_048C_projection_ignore_extra_null_with_evidence",
+    "TC2_049A_nested_object_missing_subfield",
+    "TC2_049B_nested_object_extra_subfield",
+    "TC2_049C_flattened_nested_object_exact_projection",
+    "TC2_050A_array_object_missing_subfield",
+    "TC2_050B_array_object_extra_subfield",
+    "TC2_050C_array_objects_returned_as_scalar_array",
+    "TC2_050D_array_objects_returned_as_parallel_arrays",
+    "TC2_051A_ambiguous_computed_field_match",
+    "TC2_052A_primary_computed_field_missing",
+    "TC2_052B_primary_computed_field_wrong",
+    "TC2_053A_scalar_single_numeric_field_document_wrapper",
+    "TC2_053B_scalar_single_element_array_numeric_field_wrapper",
+    "TC2_054A_unordered_limit_any_subset_correct",
+    "TC2_054B_unordered_limit_doc_outside_full_set_incorrect",
+    "TC2_054C_unordered_limit_returns_too_many_partial",
+    "TC2_054D_unordered_limit_returns_too_few_with_limit_partial",
+    "TC2_054E_unordered_limit_missing_full_reference_config_error",
+    "TC2_055A_nested_flattening_enabled_correct",
+    "TC2_055B_nested_flattening_disabled_no_common_visible_fields",
+    "TC2_055C_nested_flattening_exact_projection_partial",
+    "TC2_055D_nested_flattening_ambiguous_needs_review",
+    "TC2_055E_nested_flattening_value_conflict_incorrect",
+    "TC2_055F_nested_partial_object_projection_ignore_correct",
+    "TC2_056A_unordered_limit_exact_projection_extra_field_partial",
+    "TC2_056B_unordered_limit_exact_projection_missing_field_partial",
+    "TC2_056C_unordered_limit_projection_ignore_extra_field_with_evidence_correct",
+    "TC2_056D_unordered_limit_wrong_scalar_value_incorrect",
+    "TC2_057A_benign_projection_ignore_duplicate_evidence_correct",
+    "TC2_057B_identical_duplicate_rows_outcome_invariant_correct",
+    "TC2_057C_material_row_ambiguity_partial_vs_incorrect_needs_review",
+    "TC2_057D_material_row_ambiguity_nested_evidence_needs_review",
+    "TC2_057E_clear_wrong_document_set_not_ambiguous",
+    "TC2_057F_large_duplicate_group_performance_guard",
+    "TC2_058A_scalar_field_conflict_wrong_field_value",
+    "TC2_058B_nested_field_conflict_wrong_field_value",
+    "TC2_058C_projection_ignore_common_field_conflict_wrong_field_value",
+    "TC2_058D_computed_conflict_remains_wrong_computed_value",
+    "TC2_058E_clear_wrong_document_set_remains_wrong_document_set",
+    "TC2_058F_missing_extra_fields_not_wrong_field_value",
+    "TC2_058G_multi_row_deterministic_conflict_wrong_field_value",
+    "TC2_058H_multiple_wrong_fields_one_row",
+    "TC2_058I_deterministic_array_object_leaf_conflict_wrong_field_value",
+    "TC2_058J_type_mismatch_same_row_wrong_field_value",
+    "TC2_058K_null_vs_value_same_row_wrong_field_value",
+    "TC2_058L_boolean_vs_string_same_row_wrong_field_value",
+    "TC2_058M_order_respected_multi_item_array_leaf_conflict_wrong_field_value",
+    "TC2_058N_order_ignored_multi_item_array_conflict_not_wrong_field_value_without_item_matching"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_ARRAY_ITEM",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "Array contains extra elements because the projection operator $slice: -2 was omitted (expectedLength: 2)",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "caseId": "TT4_006"
+}

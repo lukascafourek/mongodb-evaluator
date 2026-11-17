@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_023",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Overwrote department via $mergeObjects, omitted thesis.supervisor, and computed totalPoints without bonusPoints",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 23."
+  ]
+}

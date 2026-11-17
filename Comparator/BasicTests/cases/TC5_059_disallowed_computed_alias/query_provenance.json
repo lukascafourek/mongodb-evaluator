@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_059_disallowed_computed_alias",
+  "taskId": "RULE_COMPUTED_ALIAS_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "disallowed computed alias",
+  "controlledDifference": "The computed total is correct, but its output name otherTotal is absent from computedFields.allowedAliases.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

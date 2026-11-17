@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_CONFIGURATION",
+  "caseId": "TC4_030_unknown_projection_mode",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_COMPARISON_CONFIG",
+      "weight": null,
+      "field": "projection.mode"
+    }
+  ],
+  "feedback": "An unknown projection mode is rejected before result comparison."
+}

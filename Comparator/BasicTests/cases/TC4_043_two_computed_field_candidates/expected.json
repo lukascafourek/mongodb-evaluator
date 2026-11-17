@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_AMBIGUITY",
+  "caseId": "TC4_043_two_computed_field_candidates",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "AMBIGUOUS_FIELD_MATCH",
+      "weight": null,
+      "field": "subjectCount"
+    }
+  ],
+  "feedback": "Two renamed fields have the expected computed value, so the field mapping is ambiguous."
+}

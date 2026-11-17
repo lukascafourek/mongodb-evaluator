@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0
+    }
+  ],
+  "feedback": "The query exceeds the required five-row window.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_047"
+}

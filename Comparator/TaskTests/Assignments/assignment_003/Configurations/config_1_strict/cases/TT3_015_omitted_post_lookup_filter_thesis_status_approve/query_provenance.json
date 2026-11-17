@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_015",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Omitted post-lookup filter \"thesis.status\": \"approved\" while keeping $limit: 5",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 15."
+  ]
+}

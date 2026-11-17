@@ -1,0 +1,13 @@
+{
+  "caseId": "TC2_016B_variant_TC16_A4_incorrect_wrong_top_subject",
+  "taskId": "A4_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "tie-break flaw",
+  "controlledDifference": "The student finds a subject with the maximum count but uses the wrong tie-breaker.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The variant also forbids the used `aggregate` command; the original query defect remains observable."
+  ],
+  "sourceCaseId": "TC16_A4_incorrect_wrong_top_subject",
+  "sourceTaskId": "A4"
+}

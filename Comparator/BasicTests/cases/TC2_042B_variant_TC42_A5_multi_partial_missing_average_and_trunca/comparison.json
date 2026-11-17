@@ -1,0 +1,46 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape",
+    "excludeComputedFields": true
+  },
+  "order": {
+    "mode": "ignore"
+  },
+  "computedFields": [
+    {
+      "referenceField": "courseCount",
+      "role": "count"
+    },
+    {
+      "referenceField": "averageCredits",
+      "role": "avg",
+      "numericTolerance": 0.01
+    },
+    {
+      "referenceField": "courses",
+      "role": "array"
+    }
+  ],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "allowSubsetAsPartial",
+    "paths": {
+      "courses": {
+        "order": "ignore",
+        "completeness": "allowSubsetAsPartial",
+        "subsetWeight": 0.8
+      }
+    }
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": []
+  }
+}

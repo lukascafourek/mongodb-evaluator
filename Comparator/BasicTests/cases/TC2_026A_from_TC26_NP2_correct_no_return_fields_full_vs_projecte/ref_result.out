@@ -1,0 +1,50 @@
+[
+  {
+    "courseCode": "CTU-CYB-240",
+    "title": "Cybersecurity Basics"
+  },
+  {
+    "courseCode": "CTU-DBS-101",
+    "title": "Database Systems"
+  },
+  {
+    "courseCode": "CTU-DSG-290",
+    "title": "Data Visualization"
+  },
+  {
+    "courseCode": "CTU-ETH-130",
+    "title": "Ethics in Technology"
+  },
+  {
+    "courseCode": "CTU-LAW-110",
+    "title": "Data Protection and IT Law"
+  },
+  {
+    "courseCode": "CTU-MDB-201",
+    "title": "MongoDB and Document Databases"
+  },
+  {
+    "courseCode": "CTU-NLP-330",
+    "title": "Natural Language Processing"
+  },
+  {
+    "courseCode": "CTU-PM-200",
+    "title": "Project Management"
+  },
+  {
+    "courseCode": "CTU-ROB-280",
+    "title": "Robotics Laboratory"
+  },
+  {
+    "courseCode": "CTU-STA-220",
+    "title": "Statistics for Data Science"
+  },
+  {
+    "courseCode": "CTU-SWE-260",
+    "title": "Software Engineering"
+  },
+  {
+    "courseCode": "CTU-WEB-150",
+    "title": "Web Application Development"
+  }
+]

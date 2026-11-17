@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_MATERIAL_ROW_AMBIGUITY",
+  "caseId": "TC2_057C_material_row_ambiguity_partial_vs_incorrect_needs_review",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "AMBIGUOUS_ROW_MATCH",
+      "weight": null
+    }
+  ],
+  "feedback": "The result needs manual review because AMBIGUOUS_ROW_MATCH."
+}

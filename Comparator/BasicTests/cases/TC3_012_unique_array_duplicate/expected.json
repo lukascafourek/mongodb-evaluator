@@ -1,0 +1,15 @@
+{
+  "taskId": "RULE_ARRAY_UNIQUENESS",
+  "caseId": "TC3_012_unique_array_duplicate",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "DUPLICATE_ARRAY_ITEM",
+      "weight": 0.8,
+      "field": "items",
+      "value": "English"
+    }
+  ],
+  "feedback": "A repeated array element violates the uniqueness requirement."
+}

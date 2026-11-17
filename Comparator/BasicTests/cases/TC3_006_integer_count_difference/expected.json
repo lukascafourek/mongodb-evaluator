@@ -1,0 +1,16 @@
+{
+  "taskId": "RULE_NUMERIC",
+  "caseId": "TC3_006_integer_count_difference",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.3,
+      "field": "count",
+      "expected": 3,
+      "actual": 4
+    }
+  ],
+  "feedback": "The computed count is one higher than expected; zero tolerance applies."
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "department": "Computer Science",
+    "semester": [
+      "Winter",
+      "Summer"
+    ],
+    "creditSummary": {
+      "totalCredits": 0,
+      "maxCourseCredits": [
+        6,
+        6
+      ]
+    },
+    "uniqueStudents": [
+      "cernyk",
+      "dvorakm"
+    ],
+    "averageGrade": null,
+    "enrollmentCount": 2
+  },
+  {
+    "department": "Cybernetics",
+    "creditSummary": {
+      "totalCredits": 0,
+      "maxCourseCredits": []
+    },
+    "uniqueStudents": [
+      "jelinkovaa"
+    ],
+    "averageGrade": null,
+    "enrollmentCount": 1,
+    "semester": []
+  },
+  {
+    "department": "Cybernetics",
+    "semester": [
+      "Summer"
+    ],
+    "creditSummary": {
+      "totalCredits": 0,
+      "maxCourseCredits": [
+        5
+      ]
+    },
+    "uniqueStudents": [
+      "horakm"
+    ],
+    "averageGrade": null,
+    "enrollmentCount": 1
+  },
+  {
+    "department": "Cybernetics",
+    "semester": [
+      "Winter",
+      "Summer"
+    ],
+    "creditSummary": {
+      "totalCredits": 0,
+      "maxCourseCredits": [
+        5,
+        5
+      ]
+    },
+    "uniqueStudents": [
+      "svobodap"
+    ],
+    "averageGrade": null,
+    "enrollmentCount": 1
+  }
+]

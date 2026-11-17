@@ -1,0 +1,66 @@
+[
+  {
+    "campus": "Charles Square",
+    "courseCount": 1,
+    "averageCredits": 5.0,
+    "courses": [
+      {
+        "courseCode": "CTU-ROB-280",
+        "title": "Robotics Laboratory",
+        "credits": 5
+      }
+    ]
+  },
+  {
+    "campus": "Dejvice",
+    "courseCount": 9,
+    "averageCredits": 5.33,
+    "courses": [
+      {
+        "courseCode": "CTU-DBS-101",
+        "title": "Database Systems",
+        "credits": 6
+      },
+      {
+        "courseCode": "CTU-MDB-201",
+        "title": "MongoDB and Document Databases",
+        "credits": 5
+      },
+      {
+        "courseCode": "CTU-ML-310",
+        "title": "Machine Learning",
+        "credits": 6
+      },
+      {
+        "courseCode": "CTU-WEB-150",
+        "title": "Web Application Development",
+        "credits": 5
+      },
+      {
+        "courseCode": "CTU-PRG-100",
+        "title": "Programming Fundamentals",
+        "credits": 6
+      },
+      {
+        "courseCode": "CTU-STA-220",
+        "title": "Statistics for Data Science",
+        "credits": 5
+      },
+      {
+        "courseCode": "CTU-NET-180",
+        "title": "Computer Networks",
+        "credits": 5
+      },
+      {
+        "courseCode": "CTU-CLD-320",
+        "title": "Cloud Computing",
+        "credits": 5
+      },
+      {
+        "courseCode": "CTU-IOT-270",
+        "title": "Internet of Things",
+        "credits": 5
+      }
+    ]
+  }
+]

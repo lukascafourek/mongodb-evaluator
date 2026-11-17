@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_012",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $lookup used foreignField: \"thesisCode\" instead of foreignField: \"_id\" (all joins fail and query returns empty result [])",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 12."
+  ]
+}

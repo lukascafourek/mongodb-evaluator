@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_001_disjoint_visible_fields",
+  "taskId": "RULE_VISIBLE_EVIDENCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Disjoint visible fields do not establish document correspondence when projection is optional.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,32 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape",
+    "excludeComputedFields": true
+  },
+  "order": {
+    "mode": "matchReferenceOrder",
+    "feedbackHint": "Sort by assessment component count descending and courseCode ascending."
+  },
+  "computedFields": [
+    {
+      "referenceField": "assessmentComponentCount",
+      "role": "count"
+    }
+  ],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {}
+  },
+  "window": {
+    "mode": "required",
+    "limit": 1,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": []
+  }
+}

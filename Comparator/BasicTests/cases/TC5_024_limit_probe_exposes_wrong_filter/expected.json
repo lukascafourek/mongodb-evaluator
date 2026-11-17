@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_CONTROLLED_PROBES",
+  "caseId": "TC5_024_limit_probe_exposes_wrong_filter",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "Removing the final limit still leaves a wrong selection. Do not classify this as only a supplementary limit mistake."
+}

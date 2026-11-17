@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_046_document_list_returned_as_count",
+  "taskId": "RULE_OUTPUT_SHAPE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A numeric row count does not satisfy the required list of documents.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

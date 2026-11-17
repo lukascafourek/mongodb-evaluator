@@ -1,0 +1,92 @@
+[
+  {
+    "passedCount": 8,
+    "courseCode": "CTU-ETH-130",
+    "title": "Ethics in Technology"
+  },
+  {
+    "passedCount": 7,
+    "courseCode": "CTU-NET-180",
+    "title": "Computer Networks"
+  },
+  {
+    "passedCount": 6,
+    "courseCode": "CTU-STA-220",
+    "title": "Statistics for Data Science"
+  },
+  {
+    "passedCount": 6,
+    "courseCode": "CTU-MDB-201",
+    "title": "MongoDB and Document Databases"
+  },
+  {
+    "passedCount": 6,
+    "courseCode": "CTU-LAW-110",
+    "title": "Data Protection and IT Law"
+  },
+  {
+    "passedCount": 5,
+    "courseCode": "CTU-WEB-150",
+    "title": "Web Application Development"
+  },
+  {
+    "passedCount": 5,
+    "courseCode": "CTU-PM-200",
+    "title": "Project Management"
+  },
+  {
+    "passedCount": 4,
+    "courseCode": "CTU-DBS-101",
+    "title": "Database Systems"
+  },
+  {
+    "passedCount": 4,
+    "courseCode": "CTU-DSG-290",
+    "title": "Data Visualization"
+  },
+  {
+    "passedCount": 4,
+    "courseCode": "CTU-CYB-240",
+    "title": "Cybersecurity Basics"
+  },
+  {
+    "passedCount": 3,
+    "courseCode": "CTU-UX-170",
+    "title": "User Experience Design"
+  },
+  {
+    "passedCount": 3,
+    "courseCode": "CTU-NLP-330",
+    "title": "Natural Language Processing"
+  },
+  {
+    "passedCount": 3,
+    "courseCode": "CTU-ML-310",
+    "title": "Machine Learning"
+  },
+  {
+    "passedCount": 3,
+    "courseCode": "CTU-AI-210",
+    "title": "Introduction to Artificial Intelligence"
+  },
+  {
+    "passedCount": 3,
+    "courseCode": "CTU-MTH-120",
+    "title": "Discrete Mathematics"
+  },
+  {
+    "passedCount": 2,
+    "courseCode": "CTU-SWE-260",
+    "title": "Software Engineering"
+  },
+  {
+    "passedCount": 2,
+    "courseCode": "CTU-ROB-280",
+    "title": "Robotics Laboratory"
+  },
+  {
+    "passedCount": 2,
+    "courseCode": "CTU-IOT-270",
+    "title": "Internet of Things"
+  }
+]

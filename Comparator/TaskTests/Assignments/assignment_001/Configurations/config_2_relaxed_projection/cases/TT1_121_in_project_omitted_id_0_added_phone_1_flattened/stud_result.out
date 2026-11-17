@@ -1,0 +1,77 @@
+[
+  {
+    "username": "svobodap",
+    "email": "petr.svoboda@fel.cvut.cz",
+    "topScores": [
+      95,
+      90,
+      85
+    ],
+    "prumer": 86.25,
+    "city": "Praha",
+    "zip": "16627",
+    "phone": "+420602222111",
+    "_id": "stu_101",
+    "celkemKreditu": 135
+  },
+  {
+    "username": "horakm",
+    "email": "michal.horak@fel.cvut.cz",
+    "topScores": [
+      90,
+      85,
+      80
+    ],
+    "prumer": 85.0,
+    "city": "Brno",
+    "zip": "60200",
+    "phone": "+420604444333",
+    "_id": "stu_103",
+    "celkemKreditu": 85
+  },
+  {
+    "username": "novakj",
+    "email": "jan.novak@fel.cvut.cz",
+    "topScores": [
+      90,
+      85,
+      80
+    ],
+    "prumer": 85.0,
+    "city": "Brno",
+    "zip": "60200",
+    "phone": "+420603333222",
+    "_id": "stu_102",
+    "celkemKreditu": 85
+  },
+  {
+    "username": "dvorakm",
+    "email": "martin.dvorak@fel.cvut.cz",
+    "topScores": [
+      88,
+      82,
+      79
+    ],
+    "prumer": 80.5,
+    "city": "Plzeň",
+    "zip": "30100",
+    "phone": "+420605555444",
+    "_id": "stu_104",
+    "celkemKreditu": 110
+  },
+  {
+    "username": "cernyk",
+    "email": "karel.cerny@fel.cvut.cz",
+    "topScores": [
+      83,
+      82,
+      80
+    ],
+    "prumer": 78.33333333333333,
+    "city": "Olomouc",
+    "zip": "77900",
+    "phone": "+420606666555",
+    "_id": "stu_105",
+    "celkemKreditu": 140
+  }
+]

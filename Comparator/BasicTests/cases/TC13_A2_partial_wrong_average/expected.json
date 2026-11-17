@@ -1,0 +1,17 @@
+{
+  "taskId": "A2",
+  "caseId": "TC13_A2_partial_wrong_average",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "field": "averageCredits",
+      "path": "$[faculty='Faculty of Electrical Engineering'].averageCredits",
+      "expected": 4.5,
+      "actual": 4.0,
+      "weight": 0.3
+    }
+  ],
+  "feedback": "The faculty rows are correct, but computed field `averageCredits` has the wrong value for Faculty of Electrical Engineering."
+}

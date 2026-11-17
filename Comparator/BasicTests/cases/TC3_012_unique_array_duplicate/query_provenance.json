@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_012_unique_array_duplicate",
+  "taskId": "RULE_ARRAY_UNIQUENESS",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A repeated array element violates the uniqueness requirement.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

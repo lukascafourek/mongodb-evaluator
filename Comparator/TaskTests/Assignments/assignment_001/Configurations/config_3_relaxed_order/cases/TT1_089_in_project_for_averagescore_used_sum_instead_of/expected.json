@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    },
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.3
+    }
+  ],
+  "feedback": "averageScore is secondary, but sorting by the incorrect sum changes the selected document set.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_089"
+}

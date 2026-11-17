@@ -1,0 +1,12 @@
+{
+  "caseId": "TT4_003",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In find() projection added _id: 0 (suppressed the required native _id field; documents matched via unique username)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 3.",
+    "The required _id is absent; this is MISSING_FIELD, not EXTRA_FIELD."
+  ]
+}

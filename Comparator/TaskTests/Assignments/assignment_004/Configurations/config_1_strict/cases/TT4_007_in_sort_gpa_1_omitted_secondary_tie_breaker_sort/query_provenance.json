@@ -1,0 +1,13 @@
+{
+  "caseId": "TT4_007",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In .sort({ gpa: 1 }) omitted secondary tie-breaker sort by username: 1 (swaps novakj and horakm tied at gpa = 1.50)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 7.",
+    "The output document order is not guaranteed (or contains unresolved sort ties); exact .out comparison is not reproducible."
+  ],
+  "fixtureCheckPolicy": "skipNondeterministic"
+}

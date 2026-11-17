@@ -1,0 +1,13 @@
+{
+  "taskId": "F3",
+  "caseId": "TC37_F3_incorrect_result_shape_mismatch",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "RESULT_SHAPE_MISMATCH",
+      "weight": 0
+    }
+  ],
+  "feedback": "The task expects a numeric count, but the submitted result has a different shape. Return a numeric count result."
+}

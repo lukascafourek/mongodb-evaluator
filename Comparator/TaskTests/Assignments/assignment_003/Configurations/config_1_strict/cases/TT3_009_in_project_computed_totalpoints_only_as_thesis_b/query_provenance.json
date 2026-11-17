@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_009",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project computed totalPoints only as \"$thesis.basePoints\" (forgot to add \"$bonusPoints\" from the primary students collection)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 9."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_COMMAND_POLICY",
+  "caseId": "TC5_021_comment_does_not_satisfy_aggregate",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "weight": 0,
+      "command": "aggregate"
+    }
+  ],
+  "feedback": "A comment mentioning aggregate does not satisfy the required aggregate command."
+}

@@ -1,0 +1,17 @@
+{
+  "taskId": "NP4_T2B",
+  "caseId": "TC2_028B_variant_TC28_NP4_correct_no_return_fields_practical_subj",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    },
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "The result is accepted: ACCEPTABLE_PROJECTION_DIFFERENCE: ordinary projection differences are accepted by the comparison rule; and ACCEPTABLE_ORDER_DIFFERENCE: top-level row order differs, which is accepted by the comparison rule."
+}

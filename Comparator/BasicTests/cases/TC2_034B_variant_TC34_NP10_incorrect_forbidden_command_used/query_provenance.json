@@ -1,0 +1,14 @@
+{
+  "caseId": "TC2_034B_variant_TC34_NP10_incorrect_forbidden_command_used",
+  "taskId": "NP10_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "policy flaw",
+  "controlledDifference": "The visible result is correct, but the student uses the forbidden deprecated `mapReduce` command instead of the aggregation pipeline.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The reference query uses an aggregation pipeline that solves the task.",
+    "The student query is result-producing: it returns the same visible rows as stud_result.out, but violates command policy by using mapReduce."
+  ],
+  "sourceCaseId": "TC34_NP10_incorrect_forbidden_command_used",
+  "sourceTaskId": "NP10"
+}

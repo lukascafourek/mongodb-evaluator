@@ -1,0 +1,9 @@
+{
+  "caseId": "TC28_NP4_correct_no_return_fields_practical_subjects_order_projection_ignored",
+  "taskId": "NP4",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The student returns the correct practical-class subjects with a smaller shape and different order.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

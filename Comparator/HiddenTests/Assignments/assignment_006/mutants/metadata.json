@@ -1,0 +1,65 @@
+{
+  "assignmentId": "assignment_006",
+  "mutants": [
+    {
+      "mutantId": "mutant_wrong_filter_similar_elective",
+      "file": "Assignments/assignment_006/mutants/mutant_wrong_filter_similar_elective.mongodb.js",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": [
+        "visible",
+        "hidden_01_many_matching",
+        "hidden_02_wrong_base_set_trap",
+        "hidden_03_null_missing_electives"
+      ],
+      "reason": "Non-equivalent under unorderedLimit feature demonstration."
+    },
+    {
+      "mutantId": "mutant_remove_filter",
+      "file": "Assignments/assignment_006/mutants/mutant_remove_filter.mongodb.js",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": [
+        "visible",
+        "hidden_01_many_matching",
+        "hidden_02_wrong_base_set_trap",
+        "hidden_03_null_missing_electives"
+      ],
+      "reason": "Non-equivalent under unorderedLimit feature demonstration."
+    },
+    {
+      "mutantId": "mutant_missing_limit",
+      "file": "Assignments/assignment_006/mutants/mutant_missing_limit.mongodb.js",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": [
+        "visible",
+        "hidden_01_many_matching",
+        "hidden_02_wrong_base_set_trap",
+        "hidden_03_null_missing_electives"
+      ],
+      "reason": "Non-equivalent under unorderedLimit feature demonstration."
+    },
+    {
+      "mutantId": "mutant_too_small_limit",
+      "file": "Assignments/assignment_006/mutants/mutant_too_small_limit.mongodb.js",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": [
+        "visible",
+        "hidden_01_many_matching",
+        "hidden_02_wrong_base_set_trap",
+        "hidden_03_null_missing_electives"
+      ],
+      "reason": "Non-equivalent under unorderedLimit feature demonstration."
+    },
+    {
+      "mutantId": "mutant_missing_projection",
+      "file": "Assignments/assignment_006/mutants/mutant_missing_projection.mongodb.js",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": [
+        "visible",
+        "hidden_01_many_matching",
+        "hidden_02_wrong_base_set_trap",
+        "hidden_03_null_missing_electives"
+      ],
+      "reason": "Non-equivalent under unorderedLimit feature demonstration."
+    }
+  ]
+}

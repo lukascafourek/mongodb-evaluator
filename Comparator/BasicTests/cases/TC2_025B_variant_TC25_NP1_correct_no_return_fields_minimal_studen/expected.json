@@ -1,0 +1,13 @@
+{
+  "taskId": "NP1_T2B",
+  "caseId": "TC2_025B_variant_TC25_NP1_correct_no_return_fields_minimal_studen",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "The result is accepted: ACCEPTABLE_PROJECTION_DIFFERENCE: ordinary projection differences are accepted by the comparison rule."
+}

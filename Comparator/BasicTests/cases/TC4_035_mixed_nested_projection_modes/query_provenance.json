@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_035_mixed_nested_projection_modes",
+  "taskId": "RULE_NESTED_OBJECT",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "An optional profile field may be omitted while the contact object retains its exact shape.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

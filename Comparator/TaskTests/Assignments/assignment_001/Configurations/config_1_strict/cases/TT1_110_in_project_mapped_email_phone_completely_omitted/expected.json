@@ -1,0 +1,21 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0.0
+    },
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "MISSING_REQUIRED_LIMIT",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "Combination of a wrong value in a lower-severity field, a missing nested object, and a missing limit",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_110"
+}

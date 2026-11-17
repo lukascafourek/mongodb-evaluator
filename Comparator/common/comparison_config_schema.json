@@ -1,0 +1,3279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Comparator configuration",
+  "description": "Root: sparse task overrides, including legacy case configurations without taskId or preset. Validate resolvedConfig after merging. Cross-field requirements and coefficient semantics are defined in the design document. Defaults are not inserted by JSON Schema.",
+  "$ref": "#/$defs/taskConfig",
+  "$defs": {
+    "taskConfig": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preset": {
+          "enum": [
+            "RELAXED_PROJECTION",
+            "RELAXED_ORDER",
+            "REFERENCE_COMPATIBLE",
+            "PRACTICE_LENIENT",
+            "DEFAULT_STRICT"
+          ]
+        },
+        "projection": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "exactReferenceShape",
+                "ignore"
+              ]
+            },
+            "excludeComputedFields": {
+              "type": "boolean"
+            },
+            "allowFlattenedNestedObjects": {
+              "type": "boolean"
+            },
+            "flattenedLeafMatching": {
+              "enum": [
+                "byLeafNameAndValue"
+              ]
+            },
+            "flattenedMapping": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "paths": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "exactReferenceShape",
+                      "ignore"
+                    ]
+                  },
+                  "requiredFields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "order": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "ignore",
+                "matchReferenceOrder",
+                "byFields"
+              ]
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "direction": {
+                    "enum": [
+                      -1,
+                      1
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "direction"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tiePolicy": {
+              "enum": [
+                "ignoreUnspecifiedTies"
+              ]
+            },
+            "evidenceFile": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "feedbackHint": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "computedFields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "referenceField": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "secondary",
+                  "primary",
+                  "avg",
+                  "sum",
+                  "count",
+                  "array",
+                  "pushArray"
+                ],
+                "description": "The sum role identifies a sum-valued computed field and, like avg, is secondary unless isPrimaryGoal=true. It does not imply an integer type or change numeric tolerance rules."
+              },
+              "isPrimaryGoal": {
+                "type": "boolean"
+              },
+              "dataType": {
+                "enum": [
+                  "auto",
+                  "object",
+                  "array",
+                  "string",
+                  "bool",
+                  "null",
+                  "int",
+                  "long",
+                  "double",
+                  "decimal",
+                  "date",
+                  "objectId"
+                ]
+              },
+              "numericTolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "systemFloatTolerance": {
+                "type": "number",
+                "minimum": 0,
+                "deprecated": true,
+                "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+              },
+              "roundingTolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "allowDifferentName": {
+                "type": "boolean"
+              },
+              "allowedAliases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "missingWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "wrongValueWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "requireDerivedValue": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "referenceField"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "arrays": {
+          "type": "object",
+          "properties": {
+            "defaultOrder": {
+              "enum": [
+                "ignore",
+                "respect"
+              ]
+            },
+            "defaultCompleteness": {
+              "enum": [
+                "exact",
+                "allowSubsetAsPartial",
+                "allowSubset"
+              ]
+            },
+            "paths": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "order": {
+                    "enum": [
+                      "ignore",
+                      "respect"
+                    ]
+                  },
+                  "completeness": {
+                    "enum": [
+                      "exact",
+                      "allowSubsetAsPartial",
+                      "allowSubset"
+                    ]
+                  },
+                  "requireUniqueElements": {
+                    "type": "boolean"
+                  },
+                  "allowEmptySubset": {
+                    "type": "boolean"
+                  },
+                  "subsetWeight": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  },
+                  "extraWeight": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  },
+                  "expectedLength": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "window": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "none",
+                "required",
+                "unorderedLimit"
+              ]
+            },
+            "limit": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "skip": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "allowUnexpectedLimitAsPartial": {
+              "type": "boolean"
+            },
+            "allowUnexpectedSkipAsPartial": {
+              "type": "boolean"
+            },
+            "requireLimitOperator": {
+              "type": "boolean"
+            },
+            "referenceResultIsWindowed": {
+              "type": "boolean"
+            },
+            "fullReferenceFile": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tiePolicy": {
+              "enum": [
+                "allowBoundaryTies"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "policy": {
+          "type": "object",
+          "properties": {
+            "requiredCommands": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "forbiddenCommands": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "commandDetection": {
+              "enum": [
+                "structural"
+              ]
+            },
+            "requireEffectiveCommands": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "scalar": {
+          "type": "object",
+          "properties": {
+            "acceptSingleNumericFieldDocument": {
+              "type": "boolean"
+            },
+            "acceptSingleElementArrayWithNumericField": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "normalization": {
+          "type": "object",
+          "properties": {
+            "singleElementObjectArrays": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "fieldTypes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "expected": {
+                "enum": [
+                  "object",
+                  "array",
+                  "string",
+                  "bool",
+                  "null",
+                  "int",
+                  "long",
+                  "double",
+                  "decimal",
+                  "date",
+                  "objectId"
+                ]
+              },
+              "mismatchWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              }
+            },
+            "required": [
+              "expected"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "grouping": {
+          "type": "object",
+          "properties": {
+            "keyFields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "strings": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "binary",
+                "unicodeCasefold"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "enum": [
+                "auto",
+                "json",
+                "extendedJson"
+              ]
+            },
+            "preserveBsonTypes": {
+              "const": true
+            },
+            "unknownNumericType": {
+              "enum": [
+                "reviewWhenMaterial"
+              ]
+            },
+            "unsafeIntegerPolicy": {
+              "enum": [
+                "rejectLossyInput"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "numeric": {
+          "type": "object",
+          "properties": {
+            "double": {
+              "type": "object",
+              "properties": {
+                "absoluteTolerance": {
+                  "type": "number",
+                  "minimum": 1e-12
+                },
+                "relativeTolerance": {
+                  "type": "number",
+                  "minimum": 1e-12
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "integerTolerance": {
+              "const": 0
+            },
+            "decimalMode": {
+              "enum": [
+                "exactUnlessConfigured"
+              ]
+            },
+            "nonFiniteMode": {
+              "enum": [
+                "sameTypedValue"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "scoring": {
+          "type": "object",
+          "properties": {
+            "aggregationMode": {
+              "enum": [
+                "minimumIssueWeight",
+                "productIssueWeights",
+                "sumIssuePenalties"
+              ]
+            },
+            "roundingDecimals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "suppressDuplicateCauses": {
+              "const": true
+            },
+            "weights": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "matching": {
+          "type": "object",
+          "properties": {
+            "documentKeyFields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "fallback": {
+              "enum": [
+                "commonVisibleFields"
+              ]
+            },
+            "ambiguityPolicy": {
+              "enum": [
+                "reviewMaterialDifferences"
+              ]
+            },
+            "preserveMultiplicity": {
+              "const": true
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "regularFields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "missingWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "wrongValueSeverity": {
+                "enum": [
+                  "SEVERE",
+                  "PARTIAL"
+                ]
+              },
+              "wrongValueWeight": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 1
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "fieldDefaults": {
+          "type": "object",
+          "properties": {
+            "regularField": {
+              "type": "object",
+              "properties": {
+                "required": {
+                  "type": "boolean"
+                },
+                "missingWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "wrongValueSeverity": {
+                  "enum": [
+                    "SEVERE",
+                    "PARTIAL"
+                  ]
+                },
+                "wrongValueWeight": {
+                  "type": "number",
+                  "minimum": 0,
+                  "exclusiveMaximum": 1
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "arrayField": {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "enum": [
+                    "ignore",
+                    "respect"
+                  ]
+                },
+                "completeness": {
+                  "enum": [
+                    "exact",
+                    "allowSubsetAsPartial",
+                    "allowSubset"
+                  ]
+                },
+                "requireUniqueElements": {
+                  "type": "boolean"
+                },
+                "allowEmptySubset": {
+                  "type": "boolean"
+                },
+                "subsetWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "extraWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "expectedLength": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "computedField": {
+              "type": "object",
+              "properties": {
+                "referenceField": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "enum": [
+                    "secondary",
+                    "primary",
+                    "avg",
+                    "sum",
+                    "count",
+                    "array",
+                    "pushArray"
+                  ],
+                  "description": "The sum role identifies a sum-valued computed field and, like avg, is secondary unless isPrimaryGoal=true. It does not imply an integer type or change numeric tolerance rules."
+                },
+                "isPrimaryGoal": {
+                  "type": "boolean"
+                },
+                "dataType": {
+                  "enum": [
+                    "auto",
+                    "object",
+                    "array",
+                    "string",
+                    "bool",
+                    "null",
+                    "int",
+                    "long",
+                    "double",
+                    "decimal",
+                    "date",
+                    "objectId"
+                  ]
+                },
+                "numericTolerance": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "systemFloatTolerance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "deprecated": true,
+                  "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+                },
+                "roundingTolerance": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "allowDifferentName": {
+                  "type": "boolean"
+                },
+                "allowedAliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "missingWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "wrongValueWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "requireDerivedValue": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "inference": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "referenceResult",
+                  "referenceQueryAst"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "onInsufficientEvidence": {
+              "enum": [
+                "needsReview"
+              ]
+            },
+            "inferWindow": {
+              "type": "boolean"
+            },
+            "inferOrder": {
+              "type": "boolean"
+            },
+            "inferComputedFields": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "analysis": {
+          "type": "object",
+          "properties": {
+            "fieldLineage": {
+              "type": "boolean"
+            },
+            "coincidentalMatchPolicy": {
+              "enum": [
+                "reviewWithEvidence"
+              ]
+            },
+            "queryLanguage": {
+              "enum": [
+                "mongodb.js"
+              ]
+            },
+            "unsupportedSyntax": {
+              "enum": [
+                "reviewWhenRequired"
+              ]
+            },
+            "sandboxProbing": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "readOnly": {
+                  "const": true
+                },
+                "timeoutMs": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxDocuments": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "onUnavailable": {
+                  "enum": [
+                    "needsReview"
+                  ]
+                },
+                "allowedTransformations": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "removeFinalLimit",
+                      "removeFinalSkip"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "requireSameSnapshot": {
+                  "const": true
+                },
+                "requireCompleteResults": {
+                  "const": true
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "nondeterminism": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "manualReview"
+              ]
+            },
+            "operators": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "evaluation": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "singleDataset",
+                "perDataset"
+              ]
+            },
+            "datasetField": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resultField": {
+              "type": "string",
+              "minLength": 1
+            },
+            "datasets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "aggregation": {
+              "enum": [
+                "allMustPass"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "enum": [
+                "fixture",
+                "extended"
+              ]
+            },
+            "includeSummary": {
+              "type": "boolean"
+            },
+            "includeEvidence": {
+              "type": "boolean"
+            },
+            "feedbackLanguage": {
+              "enum": [
+                "en",
+                "cs"
+              ]
+            },
+            "llmAdvisory": {
+              "type": "boolean"
+            },
+            "feedbackMode": {
+              "enum": [
+                "issueMessages"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "preset": {
+      "type": "object",
+      "properties": {
+        "presetId": {
+          "enum": [
+            "RELAXED_PROJECTION",
+            "RELAXED_ORDER",
+            "REFERENCE_COMPATIBLE",
+            "PRACTICE_LENIENT",
+            "DEFAULT_STRICT"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projection": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "exactReferenceShape",
+                "ignore"
+              ]
+            },
+            "excludeComputedFields": {
+              "type": "boolean"
+            },
+            "allowFlattenedNestedObjects": {
+              "type": "boolean"
+            },
+            "flattenedLeafMatching": {
+              "enum": [
+                "byLeafNameAndValue"
+              ]
+            },
+            "flattenedMapping": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "paths": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "exactReferenceShape",
+                      "ignore"
+                    ]
+                  },
+                  "requiredFields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "mode",
+            "excludeComputedFields",
+            "allowFlattenedNestedObjects",
+            "flattenedLeafMatching",
+            "flattenedMapping",
+            "paths"
+          ],
+          "additionalProperties": false
+        },
+        "order": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "ignore",
+                "matchReferenceOrder",
+                "byFields"
+              ]
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "direction": {
+                    "enum": [
+                      -1,
+                      1
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "direction"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tiePolicy": {
+              "enum": [
+                "ignoreUnspecifiedTies"
+              ]
+            },
+            "evidenceFile": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "feedbackHint": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "mode",
+            "fields",
+            "tiePolicy",
+            "evidenceFile"
+          ],
+          "additionalProperties": false
+        },
+        "computedFields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "referenceField": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "secondary",
+                  "primary",
+                  "avg",
+                  "sum",
+                  "count",
+                  "array",
+                  "pushArray"
+                ],
+                "description": "The sum role identifies a sum-valued computed field and, like avg, is secondary unless isPrimaryGoal=true. It does not imply an integer type or change numeric tolerance rules."
+              },
+              "isPrimaryGoal": {
+                "type": "boolean"
+              },
+              "dataType": {
+                "enum": [
+                  "auto",
+                  "object",
+                  "array",
+                  "string",
+                  "bool",
+                  "null",
+                  "int",
+                  "long",
+                  "double",
+                  "decimal",
+                  "date",
+                  "objectId"
+                ]
+              },
+              "numericTolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "systemFloatTolerance": {
+                "type": "number",
+                "minimum": 0,
+                "deprecated": true,
+                "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+              },
+              "roundingTolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "allowDifferentName": {
+                "type": "boolean"
+              },
+              "allowedAliases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "missingWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "wrongValueWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "requireDerivedValue": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "referenceField"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "arrays": {
+          "type": "object",
+          "properties": {
+            "defaultOrder": {
+              "enum": [
+                "ignore",
+                "respect"
+              ]
+            },
+            "defaultCompleteness": {
+              "enum": [
+                "exact",
+                "allowSubsetAsPartial",
+                "allowSubset"
+              ]
+            },
+            "paths": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "order": {
+                    "enum": [
+                      "ignore",
+                      "respect"
+                    ]
+                  },
+                  "completeness": {
+                    "enum": [
+                      "exact",
+                      "allowSubsetAsPartial",
+                      "allowSubset"
+                    ]
+                  },
+                  "requireUniqueElements": {
+                    "type": "boolean"
+                  },
+                  "allowEmptySubset": {
+                    "type": "boolean"
+                  },
+                  "subsetWeight": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  },
+                  "extraWeight": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  },
+                  "expectedLength": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "defaultOrder",
+            "defaultCompleteness",
+            "paths"
+          ],
+          "additionalProperties": false
+        },
+        "window": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "none",
+                "required",
+                "unorderedLimit"
+              ]
+            },
+            "limit": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "skip": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "allowUnexpectedLimitAsPartial": {
+              "type": "boolean"
+            },
+            "allowUnexpectedSkipAsPartial": {
+              "type": "boolean"
+            },
+            "requireLimitOperator": {
+              "type": "boolean"
+            },
+            "referenceResultIsWindowed": {
+              "type": "boolean"
+            },
+            "fullReferenceFile": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tiePolicy": {
+              "enum": [
+                "allowBoundaryTies"
+              ]
+            }
+          },
+          "required": [
+            "mode",
+            "limit",
+            "skip",
+            "allowUnexpectedLimitAsPartial",
+            "allowUnexpectedSkipAsPartial",
+            "requireLimitOperator",
+            "referenceResultIsWindowed",
+            "fullReferenceFile",
+            "tiePolicy"
+          ],
+          "additionalProperties": false
+        },
+        "policy": {
+          "type": "object",
+          "properties": {
+            "requiredCommands": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "forbiddenCommands": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "commandDetection": {
+              "enum": [
+                "structural"
+              ]
+            },
+            "requireEffectiveCommands": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "requiredCommands",
+            "forbiddenCommands",
+            "commandDetection",
+            "requireEffectiveCommands"
+          ],
+          "additionalProperties": false
+        },
+        "scalar": {
+          "type": "object",
+          "properties": {
+            "acceptSingleNumericFieldDocument": {
+              "type": "boolean"
+            },
+            "acceptSingleElementArrayWithNumericField": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "acceptSingleNumericFieldDocument",
+            "acceptSingleElementArrayWithNumericField"
+          ],
+          "additionalProperties": false
+        },
+        "normalization": {
+          "type": "object",
+          "properties": {
+            "singleElementObjectArrays": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "singleElementObjectArrays"
+          ],
+          "additionalProperties": false
+        },
+        "fieldTypes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "expected": {
+                "enum": [
+                  "object",
+                  "array",
+                  "string",
+                  "bool",
+                  "null",
+                  "int",
+                  "long",
+                  "double",
+                  "decimal",
+                  "date",
+                  "objectId"
+                ]
+              },
+              "mismatchWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              }
+            },
+            "required": [
+              "expected"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "grouping": {
+          "type": "object",
+          "properties": {
+            "keyFields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "keyFields"
+          ],
+          "additionalProperties": false
+        },
+        "strings": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "binary",
+                "unicodeCasefold"
+              ]
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "enum": [
+                "auto",
+                "json",
+                "extendedJson"
+              ]
+            },
+            "preserveBsonTypes": {
+              "const": true
+            },
+            "unknownNumericType": {
+              "enum": [
+                "reviewWhenMaterial"
+              ]
+            },
+            "unsafeIntegerPolicy": {
+              "enum": [
+                "rejectLossyInput"
+              ]
+            }
+          },
+          "required": [
+            "format",
+            "preserveBsonTypes",
+            "unknownNumericType",
+            "unsafeIntegerPolicy"
+          ],
+          "additionalProperties": false
+        },
+        "numeric": {
+          "type": "object",
+          "properties": {
+            "double": {
+              "type": "object",
+              "properties": {
+                "absoluteTolerance": {
+                  "type": "number",
+                  "minimum": 1e-12
+                },
+                "relativeTolerance": {
+                  "type": "number",
+                  "minimum": 1e-12
+                }
+              },
+              "required": [
+                "absoluteTolerance",
+                "relativeTolerance"
+              ],
+              "additionalProperties": false
+            },
+            "integerTolerance": {
+              "const": 0
+            },
+            "decimalMode": {
+              "enum": [
+                "exactUnlessConfigured"
+              ]
+            },
+            "nonFiniteMode": {
+              "enum": [
+                "sameTypedValue"
+              ]
+            }
+          },
+          "required": [
+            "double",
+            "integerTolerance",
+            "decimalMode",
+            "nonFiniteMode"
+          ],
+          "additionalProperties": false
+        },
+        "scoring": {
+          "type": "object",
+          "properties": {
+            "aggregationMode": {
+              "enum": [
+                "minimumIssueWeight",
+                "productIssueWeights",
+                "sumIssuePenalties"
+              ]
+            },
+            "roundingDecimals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "suppressDuplicateCauses": {
+              "const": true
+            },
+            "weights": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              }
+            }
+          },
+          "required": [
+            "aggregationMode",
+            "roundingDecimals",
+            "suppressDuplicateCauses",
+            "weights"
+          ],
+          "additionalProperties": false
+        },
+        "matching": {
+          "type": "object",
+          "properties": {
+            "documentKeyFields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "fallback": {
+              "enum": [
+                "commonVisibleFields"
+              ]
+            },
+            "ambiguityPolicy": {
+              "enum": [
+                "reviewMaterialDifferences"
+              ]
+            },
+            "preserveMultiplicity": {
+              "const": true
+            }
+          },
+          "required": [
+            "documentKeyFields",
+            "fallback",
+            "ambiguityPolicy",
+            "preserveMultiplicity"
+          ],
+          "additionalProperties": false
+        },
+        "regularFields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "missingWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "wrongValueSeverity": {
+                "enum": [
+                  "SEVERE",
+                  "PARTIAL"
+                ]
+              },
+              "wrongValueWeight": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 1
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "fieldDefaults": {
+          "type": "object",
+          "properties": {
+            "regularField": {
+              "type": "object",
+              "properties": {
+                "required": {
+                  "type": "boolean"
+                },
+                "missingWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "wrongValueSeverity": {
+                  "enum": [
+                    "SEVERE",
+                    "PARTIAL"
+                  ]
+                },
+                "wrongValueWeight": {
+                  "type": "number",
+                  "minimum": 0,
+                  "exclusiveMaximum": 1
+                }
+              },
+              "required": [
+                "required",
+                "missingWeight",
+                "wrongValueSeverity",
+                "wrongValueWeight"
+              ],
+              "additionalProperties": false
+            },
+            "arrayField": {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "enum": [
+                    "ignore",
+                    "respect"
+                  ]
+                },
+                "completeness": {
+                  "enum": [
+                    "exact",
+                    "allowSubsetAsPartial",
+                    "allowSubset"
+                  ]
+                },
+                "requireUniqueElements": {
+                  "type": "boolean"
+                },
+                "allowEmptySubset": {
+                  "type": "boolean"
+                },
+                "subsetWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "extraWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "expectedLength": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "order",
+                "completeness",
+                "requireUniqueElements",
+                "allowEmptySubset",
+                "subsetWeight",
+                "extraWeight"
+              ],
+              "additionalProperties": false
+            },
+            "computedField": {
+              "type": "object",
+              "properties": {
+                "referenceField": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "enum": [
+                    "secondary",
+                    "primary",
+                    "avg",
+                    "sum",
+                    "count",
+                    "array",
+                    "pushArray"
+                  ],
+                  "description": "The sum role identifies a sum-valued computed field and, like avg, is secondary unless isPrimaryGoal=true. It does not imply an integer type or change numeric tolerance rules."
+                },
+                "isPrimaryGoal": {
+                  "type": "boolean"
+                },
+                "dataType": {
+                  "enum": [
+                    "auto",
+                    "object",
+                    "array",
+                    "string",
+                    "bool",
+                    "null",
+                    "int",
+                    "long",
+                    "double",
+                    "decimal",
+                    "date",
+                    "objectId"
+                  ]
+                },
+                "numericTolerance": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "systemFloatTolerance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "deprecated": true,
+                  "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+                },
+                "roundingTolerance": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "allowDifferentName": {
+                  "type": "boolean"
+                },
+                "allowedAliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "missingWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "wrongValueWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "requireDerivedValue": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "role",
+                "dataType",
+                "numericTolerance",
+                "roundingTolerance",
+                "allowDifferentName",
+                "allowedAliases",
+                "missingWeight",
+                "wrongValueWeight",
+                "requireDerivedValue"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "regularField",
+            "arrayField",
+            "computedField"
+          ],
+          "additionalProperties": false
+        },
+        "inference": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "referenceResult",
+                  "referenceQueryAst"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "onInsufficientEvidence": {
+              "enum": [
+                "needsReview"
+              ]
+            },
+            "inferWindow": {
+              "type": "boolean"
+            },
+            "inferOrder": {
+              "type": "boolean"
+            },
+            "inferComputedFields": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled",
+            "sources",
+            "onInsufficientEvidence",
+            "inferWindow",
+            "inferOrder",
+            "inferComputedFields"
+          ],
+          "additionalProperties": false
+        },
+        "analysis": {
+          "type": "object",
+          "properties": {
+            "fieldLineage": {
+              "type": "boolean"
+            },
+            "coincidentalMatchPolicy": {
+              "enum": [
+                "reviewWithEvidence"
+              ]
+            },
+            "queryLanguage": {
+              "enum": [
+                "mongodb.js"
+              ]
+            },
+            "unsupportedSyntax": {
+              "enum": [
+                "reviewWhenRequired"
+              ]
+            },
+            "sandboxProbing": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "readOnly": {
+                  "const": true
+                },
+                "timeoutMs": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxDocuments": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "onUnavailable": {
+                  "enum": [
+                    "needsReview"
+                  ]
+                },
+                "allowedTransformations": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "removeFinalLimit",
+                      "removeFinalSkip"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "requireSameSnapshot": {
+                  "const": true
+                },
+                "requireCompleteResults": {
+                  "const": true
+                }
+              },
+              "required": [
+                "enabled",
+                "readOnly",
+                "timeoutMs",
+                "maxDocuments",
+                "onUnavailable",
+                "allowedTransformations",
+                "requireSameSnapshot",
+                "requireCompleteResults"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "fieldLineage",
+            "coincidentalMatchPolicy",
+            "sandboxProbing",
+            "queryLanguage",
+            "unsupportedSyntax"
+          ],
+          "additionalProperties": false
+        },
+        "nondeterminism": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "manualReview"
+              ]
+            },
+            "operators": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "mode",
+            "operators"
+          ],
+          "additionalProperties": false
+        },
+        "evaluation": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "singleDataset",
+                "perDataset"
+              ]
+            },
+            "datasetField": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resultField": {
+              "type": "string",
+              "minLength": 1
+            },
+            "datasets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "aggregation": {
+              "enum": [
+                "allMustPass"
+              ]
+            }
+          },
+          "required": [
+            "mode",
+            "datasetField",
+            "resultField",
+            "datasets",
+            "aggregation"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "enum": [
+                "fixture",
+                "extended"
+              ]
+            },
+            "includeSummary": {
+              "type": "boolean"
+            },
+            "includeEvidence": {
+              "type": "boolean"
+            },
+            "feedbackLanguage": {
+              "enum": [
+                "en",
+                "cs"
+              ]
+            },
+            "llmAdvisory": {
+              "type": "boolean"
+            },
+            "feedbackMode": {
+              "enum": [
+                "issueMessages"
+              ]
+            }
+          },
+          "required": [
+            "profile",
+            "includeSummary",
+            "includeEvidence",
+            "feedbackLanguage",
+            "llmAdvisory",
+            "feedbackMode"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "presetId",
+        "description",
+        "projection",
+        "order",
+        "computedFields",
+        "arrays",
+        "window",
+        "policy",
+        "scalar",
+        "normalization",
+        "fieldTypes",
+        "grouping",
+        "strings",
+        "input",
+        "numeric",
+        "scoring",
+        "matching",
+        "regularFields",
+        "fieldDefaults",
+        "inference",
+        "analysis",
+        "nondeterminism",
+        "evaluation",
+        "output"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "output": {
+                "properties": {
+                  "profile": {
+                    "const": "extended"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "output": {
+                "properties": {
+                  "includeSummary": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evaluation": {
+                "properties": {
+                  "mode": {
+                    "const": "perDataset"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluation": {
+                "properties": {
+                  "datasets": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "resolvedConfig": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preset": {
+          "enum": [
+            "RELAXED_PROJECTION",
+            "RELAXED_ORDER",
+            "REFERENCE_COMPATIBLE",
+            "PRACTICE_LENIENT",
+            "DEFAULT_STRICT"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projection": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "exactReferenceShape",
+                "ignore"
+              ]
+            },
+            "excludeComputedFields": {
+              "type": "boolean"
+            },
+            "allowFlattenedNestedObjects": {
+              "type": "boolean"
+            },
+            "flattenedLeafMatching": {
+              "enum": [
+                "byLeafNameAndValue"
+              ]
+            },
+            "flattenedMapping": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "paths": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "exactReferenceShape",
+                      "ignore"
+                    ]
+                  },
+                  "requiredFields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "mode",
+            "excludeComputedFields",
+            "allowFlattenedNestedObjects",
+            "flattenedLeafMatching",
+            "flattenedMapping",
+            "paths"
+          ],
+          "additionalProperties": false
+        },
+        "order": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "ignore",
+                "matchReferenceOrder",
+                "byFields"
+              ]
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "direction": {
+                    "enum": [
+                      -1,
+                      1
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "direction"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tiePolicy": {
+              "enum": [
+                "ignoreUnspecifiedTies"
+              ]
+            },
+            "evidenceFile": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "feedbackHint": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "mode",
+            "fields",
+            "tiePolicy",
+            "evidenceFile"
+          ],
+          "additionalProperties": false
+        },
+        "computedFields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "referenceField": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "secondary",
+                  "primary",
+                  "avg",
+                  "sum",
+                  "count",
+                  "array",
+                  "pushArray"
+                ],
+                "description": "The sum role identifies a sum-valued computed field and, like avg, is secondary unless isPrimaryGoal=true. It does not imply an integer type or change numeric tolerance rules."
+              },
+              "isPrimaryGoal": {
+                "type": "boolean"
+              },
+              "dataType": {
+                "enum": [
+                  "auto",
+                  "object",
+                  "array",
+                  "string",
+                  "bool",
+                  "null",
+                  "int",
+                  "long",
+                  "double",
+                  "decimal",
+                  "date",
+                  "objectId"
+                ]
+              },
+              "numericTolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "systemFloatTolerance": {
+                "type": "number",
+                "minimum": 0,
+                "deprecated": true,
+                "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+              },
+              "roundingTolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "allowDifferentName": {
+                "type": "boolean"
+              },
+              "allowedAliases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "missingWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "wrongValueWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "requireDerivedValue": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "referenceField"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "arrays": {
+          "type": "object",
+          "properties": {
+            "defaultOrder": {
+              "enum": [
+                "ignore",
+                "respect"
+              ]
+            },
+            "defaultCompleteness": {
+              "enum": [
+                "exact",
+                "allowSubsetAsPartial",
+                "allowSubset"
+              ]
+            },
+            "paths": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "order": {
+                    "enum": [
+                      "ignore",
+                      "respect"
+                    ]
+                  },
+                  "completeness": {
+                    "enum": [
+                      "exact",
+                      "allowSubsetAsPartial",
+                      "allowSubset"
+                    ]
+                  },
+                  "requireUniqueElements": {
+                    "type": "boolean"
+                  },
+                  "allowEmptySubset": {
+                    "type": "boolean"
+                  },
+                  "subsetWeight": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  },
+                  "extraWeight": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  },
+                  "expectedLength": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "defaultOrder",
+            "defaultCompleteness",
+            "paths"
+          ],
+          "additionalProperties": false
+        },
+        "window": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "none",
+                "required",
+                "unorderedLimit"
+              ]
+            },
+            "limit": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "skip": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "allowUnexpectedLimitAsPartial": {
+              "type": "boolean"
+            },
+            "allowUnexpectedSkipAsPartial": {
+              "type": "boolean"
+            },
+            "requireLimitOperator": {
+              "type": "boolean"
+            },
+            "referenceResultIsWindowed": {
+              "type": "boolean"
+            },
+            "fullReferenceFile": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tiePolicy": {
+              "enum": [
+                "allowBoundaryTies"
+              ]
+            }
+          },
+          "required": [
+            "mode",
+            "limit",
+            "skip",
+            "allowUnexpectedLimitAsPartial",
+            "allowUnexpectedSkipAsPartial",
+            "requireLimitOperator",
+            "referenceResultIsWindowed",
+            "fullReferenceFile",
+            "tiePolicy"
+          ],
+          "additionalProperties": false
+        },
+        "policy": {
+          "type": "object",
+          "properties": {
+            "requiredCommands": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "forbiddenCommands": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "commandDetection": {
+              "enum": [
+                "structural"
+              ]
+            },
+            "requireEffectiveCommands": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "requiredCommands",
+            "forbiddenCommands",
+            "commandDetection",
+            "requireEffectiveCommands"
+          ],
+          "additionalProperties": false
+        },
+        "scalar": {
+          "type": "object",
+          "properties": {
+            "acceptSingleNumericFieldDocument": {
+              "type": "boolean"
+            },
+            "acceptSingleElementArrayWithNumericField": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "acceptSingleNumericFieldDocument",
+            "acceptSingleElementArrayWithNumericField"
+          ],
+          "additionalProperties": false
+        },
+        "normalization": {
+          "type": "object",
+          "properties": {
+            "singleElementObjectArrays": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "singleElementObjectArrays"
+          ],
+          "additionalProperties": false
+        },
+        "fieldTypes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "expected": {
+                "enum": [
+                  "object",
+                  "array",
+                  "string",
+                  "bool",
+                  "null",
+                  "int",
+                  "long",
+                  "double",
+                  "decimal",
+                  "date",
+                  "objectId"
+                ]
+              },
+              "mismatchWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              }
+            },
+            "required": [
+              "expected"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "grouping": {
+          "type": "object",
+          "properties": {
+            "keyFields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "keyFields"
+          ],
+          "additionalProperties": false
+        },
+        "strings": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "binary",
+                "unicodeCasefold"
+              ]
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "enum": [
+                "auto",
+                "json",
+                "extendedJson"
+              ]
+            },
+            "preserveBsonTypes": {
+              "const": true
+            },
+            "unknownNumericType": {
+              "enum": [
+                "reviewWhenMaterial"
+              ]
+            },
+            "unsafeIntegerPolicy": {
+              "enum": [
+                "rejectLossyInput"
+              ]
+            }
+          },
+          "required": [
+            "format",
+            "preserveBsonTypes",
+            "unknownNumericType",
+            "unsafeIntegerPolicy"
+          ],
+          "additionalProperties": false
+        },
+        "numeric": {
+          "type": "object",
+          "properties": {
+            "double": {
+              "type": "object",
+              "properties": {
+                "absoluteTolerance": {
+                  "type": "number",
+                  "minimum": 1e-12
+                },
+                "relativeTolerance": {
+                  "type": "number",
+                  "minimum": 1e-12
+                }
+              },
+              "required": [
+                "absoluteTolerance",
+                "relativeTolerance"
+              ],
+              "additionalProperties": false
+            },
+            "integerTolerance": {
+              "const": 0
+            },
+            "decimalMode": {
+              "enum": [
+                "exactUnlessConfigured"
+              ]
+            },
+            "nonFiniteMode": {
+              "enum": [
+                "sameTypedValue"
+              ]
+            }
+          },
+          "required": [
+            "double",
+            "integerTolerance",
+            "decimalMode",
+            "nonFiniteMode"
+          ],
+          "additionalProperties": false
+        },
+        "scoring": {
+          "type": "object",
+          "properties": {
+            "aggregationMode": {
+              "enum": [
+                "minimumIssueWeight",
+                "productIssueWeights",
+                "sumIssuePenalties"
+              ]
+            },
+            "roundingDecimals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "suppressDuplicateCauses": {
+              "const": true
+            },
+            "weights": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              }
+            }
+          },
+          "required": [
+            "aggregationMode",
+            "roundingDecimals",
+            "suppressDuplicateCauses",
+            "weights"
+          ],
+          "additionalProperties": false
+        },
+        "matching": {
+          "type": "object",
+          "properties": {
+            "documentKeyFields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "fallback": {
+              "enum": [
+                "commonVisibleFields"
+              ]
+            },
+            "ambiguityPolicy": {
+              "enum": [
+                "reviewMaterialDifferences"
+              ]
+            },
+            "preserveMultiplicity": {
+              "const": true
+            }
+          },
+          "required": [
+            "documentKeyFields",
+            "fallback",
+            "ambiguityPolicy",
+            "preserveMultiplicity"
+          ],
+          "additionalProperties": false
+        },
+        "regularFields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "missingWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "wrongValueSeverity": {
+                "enum": [
+                  "SEVERE",
+                  "PARTIAL"
+                ]
+              },
+              "wrongValueWeight": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 1
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "fieldDefaults": {
+          "type": "object",
+          "properties": {
+            "regularField": {
+              "type": "object",
+              "properties": {
+                "required": {
+                  "type": "boolean"
+                },
+                "missingWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "wrongValueSeverity": {
+                  "enum": [
+                    "SEVERE",
+                    "PARTIAL"
+                  ]
+                },
+                "wrongValueWeight": {
+                  "type": "number",
+                  "minimum": 0,
+                  "exclusiveMaximum": 1
+                }
+              },
+              "required": [
+                "required",
+                "missingWeight",
+                "wrongValueSeverity",
+                "wrongValueWeight"
+              ],
+              "additionalProperties": false
+            },
+            "arrayField": {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "enum": [
+                    "ignore",
+                    "respect"
+                  ]
+                },
+                "completeness": {
+                  "enum": [
+                    "exact",
+                    "allowSubsetAsPartial",
+                    "allowSubset"
+                  ]
+                },
+                "requireUniqueElements": {
+                  "type": "boolean"
+                },
+                "allowEmptySubset": {
+                  "type": "boolean"
+                },
+                "subsetWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "extraWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "expectedLength": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "order",
+                "completeness",
+                "requireUniqueElements",
+                "allowEmptySubset",
+                "subsetWeight",
+                "extraWeight"
+              ],
+              "additionalProperties": false
+            },
+            "computedField": {
+              "type": "object",
+              "properties": {
+                "referenceField": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "enum": [
+                    "secondary",
+                    "primary",
+                    "avg",
+                    "sum",
+                    "count",
+                    "array",
+                    "pushArray"
+                  ],
+                  "description": "The sum role identifies a sum-valued computed field and, like avg, is secondary unless isPrimaryGoal=true. It does not imply an integer type or change numeric tolerance rules."
+                },
+                "isPrimaryGoal": {
+                  "type": "boolean"
+                },
+                "dataType": {
+                  "enum": [
+                    "auto",
+                    "object",
+                    "array",
+                    "string",
+                    "bool",
+                    "null",
+                    "int",
+                    "long",
+                    "double",
+                    "decimal",
+                    "date",
+                    "objectId"
+                  ]
+                },
+                "numericTolerance": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "systemFloatTolerance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "deprecated": true,
+                  "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+                },
+                "roundingTolerance": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "allowDifferentName": {
+                  "type": "boolean"
+                },
+                "allowedAliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "missingWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "wrongValueWeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "requireDerivedValue": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "role",
+                "dataType",
+                "numericTolerance",
+                "roundingTolerance",
+                "allowDifferentName",
+                "allowedAliases",
+                "missingWeight",
+                "wrongValueWeight",
+                "requireDerivedValue"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "regularField",
+            "arrayField",
+            "computedField"
+          ],
+          "additionalProperties": false
+        },
+        "inference": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "referenceResult",
+                  "referenceQueryAst"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "onInsufficientEvidence": {
+              "enum": [
+                "needsReview"
+              ]
+            },
+            "inferWindow": {
+              "type": "boolean"
+            },
+            "inferOrder": {
+              "type": "boolean"
+            },
+            "inferComputedFields": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled",
+            "sources",
+            "onInsufficientEvidence",
+            "inferWindow",
+            "inferOrder",
+            "inferComputedFields"
+          ],
+          "additionalProperties": false
+        },
+        "analysis": {
+          "type": "object",
+          "properties": {
+            "fieldLineage": {
+              "type": "boolean"
+            },
+            "coincidentalMatchPolicy": {
+              "enum": [
+                "reviewWithEvidence"
+              ]
+            },
+            "queryLanguage": {
+              "enum": [
+                "mongodb.js"
+              ]
+            },
+            "unsupportedSyntax": {
+              "enum": [
+                "reviewWhenRequired"
+              ]
+            },
+            "sandboxProbing": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "readOnly": {
+                  "const": true
+                },
+                "timeoutMs": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxDocuments": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "onUnavailable": {
+                  "enum": [
+                    "needsReview"
+                  ]
+                },
+                "allowedTransformations": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "removeFinalLimit",
+                      "removeFinalSkip"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "requireSameSnapshot": {
+                  "const": true
+                },
+                "requireCompleteResults": {
+                  "const": true
+                }
+              },
+              "required": [
+                "enabled",
+                "readOnly",
+                "timeoutMs",
+                "maxDocuments",
+                "onUnavailable",
+                "allowedTransformations",
+                "requireSameSnapshot",
+                "requireCompleteResults"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "fieldLineage",
+            "coincidentalMatchPolicy",
+            "sandboxProbing",
+            "queryLanguage",
+            "unsupportedSyntax"
+          ],
+          "additionalProperties": false
+        },
+        "nondeterminism": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "manualReview"
+              ]
+            },
+            "operators": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "mode",
+            "operators"
+          ],
+          "additionalProperties": false
+        },
+        "evaluation": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "singleDataset",
+                "perDataset"
+              ]
+            },
+            "datasetField": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resultField": {
+              "type": "string",
+              "minLength": 1
+            },
+            "datasets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "aggregation": {
+              "enum": [
+                "allMustPass"
+              ]
+            }
+          },
+          "required": [
+            "mode",
+            "datasetField",
+            "resultField",
+            "datasets",
+            "aggregation"
+          ],
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "enum": [
+                "fixture",
+                "extended"
+              ]
+            },
+            "includeSummary": {
+              "type": "boolean"
+            },
+            "includeEvidence": {
+              "type": "boolean"
+            },
+            "feedbackLanguage": {
+              "enum": [
+                "en",
+                "cs"
+              ]
+            },
+            "llmAdvisory": {
+              "type": "boolean"
+            },
+            "feedbackMode": {
+              "enum": [
+                "issueMessages"
+              ]
+            }
+          },
+          "required": [
+            "profile",
+            "includeSummary",
+            "includeEvidence",
+            "feedbackLanguage",
+            "llmAdvisory",
+            "feedbackMode"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "taskId",
+        "preset",
+        "projection",
+        "order",
+        "computedFields",
+        "arrays",
+        "window",
+        "policy",
+        "scalar",
+        "normalization",
+        "fieldTypes",
+        "grouping",
+        "strings",
+        "input",
+        "numeric",
+        "scoring",
+        "matching",
+        "regularFields",
+        "fieldDefaults",
+        "inference",
+        "analysis",
+        "nondeterminism",
+        "evaluation",
+        "output"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "output": {
+                "properties": {
+                  "profile": {
+                    "const": "extended"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "output": {
+                "properties": {
+                  "includeSummary": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evaluation": {
+                "properties": {
+                  "mode": {
+                    "const": "perDataset"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluation": {
+                "properties": {
+                  "datasets": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

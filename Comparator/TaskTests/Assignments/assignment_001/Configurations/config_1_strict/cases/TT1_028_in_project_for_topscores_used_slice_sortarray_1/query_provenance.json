@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_028",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project for topScores used $slice: [{ $sortArray: ... }, 1, 3] (wrong offset in $slice)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 28.",
+    "The selected documents are unchanged. topScores contains the wrong values; this is not WRONG_DOCUMENT_SET."
+  ]
+}

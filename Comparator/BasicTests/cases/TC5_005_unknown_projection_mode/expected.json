@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_CONFIGURATION",
+  "caseId": "TC5_005_unknown_projection_mode",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_COMPARISON_CONFIG",
+      "weight": null,
+      "path": "projection.mode"
+    }
+  ],
+  "feedback": "An unsupported projection mode is rejected by configuration validation before grading."
+}

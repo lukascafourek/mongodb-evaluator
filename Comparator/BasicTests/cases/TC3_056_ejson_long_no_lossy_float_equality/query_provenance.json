@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_056_ejson_long_no_lossy_float_equality",
+  "taskId": "RULE_EJSON",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Adjacent large integers must remain distinct without floating-point conversion.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

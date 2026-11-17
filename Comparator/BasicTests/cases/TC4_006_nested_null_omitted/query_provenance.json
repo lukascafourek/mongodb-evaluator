@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_006_nested_null_omitted",
+  "taskId": "RULE_NULL_MISSING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The student omits a required nested field whose reference value is null.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

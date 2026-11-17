@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_030_equivalent_filters_across_datasets",
+  "taskId": "RULE_MULTI_DATASET",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Equivalent gte and negated lt credit filters agree in two views, including the exact five-credit boundary; this does not prove universal equivalence.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

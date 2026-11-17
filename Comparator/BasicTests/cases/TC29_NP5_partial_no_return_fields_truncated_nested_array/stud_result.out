@@ -1,0 +1,67 @@
+[
+  {
+    "_id": "subj-002",
+    "courseCode": "CTU-MDB-201",
+    "title": "MongoDB and Document Databases",
+    "department": "Department of Computer Science",
+    "faculty": "Faculty of Electrical Engineering",
+    "credits": 5,
+    "language": "English",
+    "level": "Master",
+    "semesterOffered": "summer",
+    "prerequisites": [
+      "CTU-DBS-101"
+    ],
+    "tags": [
+      "MongoDB",
+      "NoSQL",
+      "aggregation"
+    ],
+    "instructors": [
+      {
+        "name": "Tomas Horak",
+        "role": "lecturer",
+        "email": "tomas.horak@cvut.cz"
+      }
+    ],
+    "schedule": {
+      "campus": "Dejvice",
+      "lectures": [
+        {
+          "day": "Tuesday",
+          "time": "12:45",
+          "room": "T2:C3-132"
+        }
+      ],
+      "labs": [
+        {
+          "day": "Thursday",
+          "time": "09:15",
+          "room": "T2:C4-205"
+        },
+        {
+          "day": "Friday",
+          "time": "11:00",
+          "room": "T2:C4-205"
+        }
+      ]
+    },
+    "assessment": {
+      "exam": true,
+      "components": [
+        {
+          "type": "query assignment",
+          "weight": 40
+        },
+        {
+          "type": "oral exam",
+          "weight": 20
+        }
+      ]
+    },
+    "resources": [
+      "MongoDB manual",
+      "course Git repository"
+    ]
+  }
+]

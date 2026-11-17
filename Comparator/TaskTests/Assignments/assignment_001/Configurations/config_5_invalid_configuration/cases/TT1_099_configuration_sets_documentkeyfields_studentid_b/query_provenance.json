@@ -1,0 +1,13 @@
+{
+  "caseId": "TT1_099",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Configuration sets documentKeyFields: [\"studentId\"], but field studentId does not exist in the reference result",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 99.",
+    "The case configuration requires `studentId` as a document key, but the reference output contains no such field.",
+    "Case-local overrides take precedence over the profile/assignment defaults."
+  ]
+}

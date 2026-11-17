@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_014_empty_array_subset_disallowed",
+  "taskId": "RULE_ARRAY_SUBSET",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "An empty array violates the requirement for a nonempty subset.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

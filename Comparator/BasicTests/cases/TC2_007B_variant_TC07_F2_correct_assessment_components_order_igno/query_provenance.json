@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_007B_variant_TC07_F2_correct_assessment_components_order_igno",
+  "taskId": "F2_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The student uses aggregation and reverses the nested assessment components array. Array order is ignored.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC07_F2_correct_assessment_components_order_ignored",
+  "sourceTaskId": "F2"
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_048B_expected_value_student_null",
+  "taskId": "GENERIC_GAP_NULL_MISSING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level null vs value case",
+  "controlledDifference": "Changing an ordinary scalar value to null must not be accepted as a projection difference.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

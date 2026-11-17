@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_030_unknown_projection_mode",
+  "taskId": "RULE_CONFIGURATION",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "configuration control",
+  "controlledDifference": "An unknown projection mode is rejected before result comparison.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

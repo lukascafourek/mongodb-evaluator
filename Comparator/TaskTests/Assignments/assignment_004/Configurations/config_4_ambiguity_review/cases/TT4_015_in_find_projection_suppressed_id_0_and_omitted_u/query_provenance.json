@@ -1,0 +1,11 @@
+{
+  "caseId": "TT4_015",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In find() projection suppressed _id: 0 and omitted unique fields username and email (leaving only department, gpa, contact, examScores)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 15."
+  ]
+}

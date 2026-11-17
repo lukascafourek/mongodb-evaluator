@@ -1,0 +1,11 @@
+{
+  "caseId": "TT4_013",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Solved the task using an equivalent db.students.aggregate([$match, $project, $sort, $skip, $limit]) pipeline and added phone: 1",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 13."
+  ]
+}

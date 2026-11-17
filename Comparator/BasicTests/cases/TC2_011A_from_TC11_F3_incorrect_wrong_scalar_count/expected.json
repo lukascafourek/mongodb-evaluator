@@ -1,0 +1,15 @@
+{
+  "taskId": "F3_T2A",
+  "caseId": "TC2_011A_from_TC11_F3_incorrect_wrong_scalar_count",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_SINGLE_METRIC",
+      "expected": 11,
+      "actual": 10,
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_SINGLE_METRIC: the scalar value differs: expected 11, got 10."
+}

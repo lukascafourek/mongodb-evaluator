@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_ARRAY_MULTIPLICITY",
+  "caseId": "TC3_010_ordered_duplicates_wrong_order",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "ARRAY_ORDER_MISMATCH",
+      "weight": 0.8,
+      "field": "items"
+    }
+  ],
+  "feedback": "The array contains the correct values, but their required order is wrong."
+}

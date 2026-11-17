@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_AMBIGUITY",
+  "caseId": "TC4_045_equivalent_duplicate_row_pairings",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "Indistinguishable duplicate rows admit equivalent pairings without changing the verdict or multiplicity."
+}

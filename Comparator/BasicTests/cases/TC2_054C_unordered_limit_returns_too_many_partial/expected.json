@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_UNORDERED_LIMIT",
+  "caseId": "TC2_054C_unordered_limit_returns_too_many_partial",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_REQUIRED_LIMIT",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but MISSING_REQUIRED_LIMIT."
+}

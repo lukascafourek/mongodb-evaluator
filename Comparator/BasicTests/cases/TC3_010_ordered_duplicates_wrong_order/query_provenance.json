@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_010_ordered_duplicates_wrong_order",
+  "taskId": "RULE_ARRAY_MULTIPLICITY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The array contains the correct values, but their required order is wrong.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

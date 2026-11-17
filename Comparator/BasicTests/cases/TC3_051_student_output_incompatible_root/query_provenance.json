@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_051_student_output_incompatible_root",
+  "taskId": "RULE_OUTPUT",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The student wraps the result array in an unsupported root object.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

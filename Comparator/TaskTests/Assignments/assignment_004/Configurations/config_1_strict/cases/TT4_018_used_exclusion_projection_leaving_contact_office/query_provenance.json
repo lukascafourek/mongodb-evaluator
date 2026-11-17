@@ -1,0 +1,12 @@
+{
+  "caseId": "TT4_018",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Used exclusion projection (leaving contact.office), omitted $slice: -2 on examScores, and omitted .limit(4)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 18.",
+    "Removed examScores:1 from the exclusion projection. The field is retained by exclusion semantics; mixing inclusion and exclusion was invalid. Output is the selected source documents minus the three excluded fields."
+  ]
+}

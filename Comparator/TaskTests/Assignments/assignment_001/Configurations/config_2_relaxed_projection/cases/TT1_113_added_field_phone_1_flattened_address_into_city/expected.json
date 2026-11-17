@@ -1,0 +1,17 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "UNALLOWED_COMPUTED_FIELD_ALIAS",
+      "weight": 0.9
+    }
+  ],
+  "feedback": "Email is missing and averageScore is emitted under the disallowed bodovyPrumer alias. The extra phone field and flattened address are permitted in this profile; the minimum issue weight is 0.5.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_113"
+}

@@ -1,0 +1,15 @@
+{
+  "taskId": "NP8",
+  "caseId": "TC32_NP8_incorrect_extra_document_count",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0,
+      "expectedCount": 5,
+      "actualCount": 16
+    }
+  ],
+  "feedback": "The result contains more rows than expected. Projection is not strict for this task, but the visible result set includes extra rows. Check the filtering conditions."
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "courseCode": "CTU-WEB-150",
+    "title": "Web Application Development"
+  },
+  {
+    "courseCode": "CTU-STA-220",
+    "title": "Statistics for Data Science"
+  },
+  {
+    "courseCode": "CTU-ROB-280",
+    "title": "Robotics Laboratory"
+  },
+  {
+    "courseCode": "CTU-PRG-100",
+    "title": "Programming Fundamentals"
+  },
+  {
+    "courseCode": "CTU-NET-180",
+    "title": "Computer Networks"
+  },
+  {
+    "courseCode": "CTU-ML-310",
+    "title": "Machine Learning"
+  },
+  {
+    "courseCode": "CTU-MDB-201",
+    "title": "MongoDB and Document Databases"
+  },
+  {
+    "courseCode": "CTU-IOT-270",
+    "title": "Internet of Things"
+  },
+  {
+    "courseCode": "CTU-DBS-101",
+    "title": "Database Systems"
+  },
+  {
+    "courseCode": "CTU-CLD-320",
+    "title": "Cloud Computing"
+  }
+]

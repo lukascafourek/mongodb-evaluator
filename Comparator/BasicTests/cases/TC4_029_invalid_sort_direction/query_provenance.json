@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_029_invalid_sort_direction",
+  "taskId": "RULE_CONFIGURATION",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "configuration control",
+  "controlledDifference": "A zero sort direction is invalid for field-based ordering.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

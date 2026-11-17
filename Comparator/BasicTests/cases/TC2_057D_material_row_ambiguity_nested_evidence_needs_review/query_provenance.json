@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_057D_material_row_ambiguity_nested_evidence_needs_review",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "M1 comparator-level fixture for material row-matching ambiguity diagnostics.",
+  "taskId": "GENERIC_MATERIAL_ROW_AMBIGUITY"
+}

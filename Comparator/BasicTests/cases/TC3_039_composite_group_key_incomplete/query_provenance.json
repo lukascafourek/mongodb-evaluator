@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_039_composite_group_key_incomplete",
+  "taskId": "RULE_GROUPING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Omitting semester from the group key merges two required groups.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

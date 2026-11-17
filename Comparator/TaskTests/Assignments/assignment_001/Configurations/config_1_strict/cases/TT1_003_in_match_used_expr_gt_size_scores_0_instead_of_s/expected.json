@@ -1,0 +1,8 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [],
+  "feedback": "Different notation of the non-empty array condition using $expr, results completely match",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_003"
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_064",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Completely omitted $limit stage in the query (returned all 7 remaining active students instead of 5)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 64."
+  ]
+}

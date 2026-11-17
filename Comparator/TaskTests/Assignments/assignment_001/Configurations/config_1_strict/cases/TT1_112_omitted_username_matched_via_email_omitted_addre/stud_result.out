@@ -1,0 +1,32 @@
+[
+  {
+    "email": "lucie.vesela@fel.cvut.cz",
+    "topScores": [
+      78,
+      74,
+      72
+    ],
+    "averageScore": 73.5,
+    "totalCredits": 85
+  },
+  {
+    "email": "karel.cerny@fel.cvut.cz",
+    "topScores": [
+      83,
+      82,
+      80
+    ],
+    "averageScore": 78.33333333333333,
+    "totalCredits": 130
+  },
+  {
+    "email": "martin.dvorak@fel.cvut.cz",
+    "topScores": [
+      88,
+      82,
+      79
+    ],
+    "averageScore": 80.5,
+    "totalCredits": 90
+  }
+]

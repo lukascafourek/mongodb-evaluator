@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_AMBIGUITY",
+  "caseId": "TC4_044_unique_computed_field_candidate",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "weight": 1,
+      "field": "subjectCount"
+    }
+  ],
+  "feedback": "One renamed computed field gives an unambiguous value-based correspondence."
+}

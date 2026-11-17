@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_047B_duplicate_replaces_missing_root_document",
+  "taskId": "GENERIC_GAP_DUPLICATE_ROOT",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level duplicate root document case",
+  "controlledDifference": "A duplicate root document replacing a missing expected document must not be accepted as CORRECT.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

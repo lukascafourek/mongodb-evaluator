@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_NESTED_OBJECT",
+  "caseId": "TC4_031_nested_object_wrapper_correct",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "A singleton object array normalizes to the required profile object."
+}

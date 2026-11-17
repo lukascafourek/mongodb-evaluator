@@ -1,0 +1,8 @@
+{
+  "caseId": "TC2_058N_order_ignored_multi_item_array_conflict_not_wrong_field_value_without_item_matching",
+  "sourceCase": "GENERIC_WRONG_FIELD_VALUE",
+  "studentQueryKind": "result-level unordered multi-item array conflict guard",
+  "controlledDifference": "A same-index primitive differs, but order is ignored and multi-item array item matching is intentionally unsupported.",
+  "taskId": "GENERIC_WRONG_FIELD_VALUE",
+  "resultFilesExpectedToComeFromQueries": false
+}

@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_RESULT_WINDOW",
+  "caseId": "TC3_060_required_skip_beyond_source_empty",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "Skipping beyond the eligible result produces a valid empty window."
+}

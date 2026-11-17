@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_JOIN",
+  "caseId": "TC3_041_joined_record_correspondence_correct",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "Each primary document has the correct joined course; document order is ignored."
+}

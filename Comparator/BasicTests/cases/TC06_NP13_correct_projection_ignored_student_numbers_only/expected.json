@@ -1,0 +1,17 @@
+{
+  "taskId": "NP13",
+  "caseId": "TC06_NP13_correct_projection_ignored_student_numbers_only",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1.0
+    },
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The visible result identifies the same matching students on the common projection. The task does not specify output fields or ordering, so ordinary projection differences and top-level order differences are ignored."
+}

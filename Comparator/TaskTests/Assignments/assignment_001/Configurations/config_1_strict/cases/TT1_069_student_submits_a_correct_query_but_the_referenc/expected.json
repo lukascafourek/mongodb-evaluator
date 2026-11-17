@@ -1,0 +1,13 @@
+{
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_REFERENCE_QUERY",
+      "weight": null
+    }
+  ],
+  "feedback": "The student query is correct, but the reference deliberately contains missing `$` prefixes in its arithmetic expressions.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_069"
+}

@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_UNORDERED_LIMIT",
+  "caseId": "TC2_054B_unordered_limit_doc_outside_full_set_incorrect",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_DOCUMENT_SET."
+}

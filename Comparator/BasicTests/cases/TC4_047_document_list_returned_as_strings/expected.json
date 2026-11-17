@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_OUTPUT_SHAPE",
+  "caseId": "TC4_047_document_list_returned_as_strings",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "RESULT_SHAPE_MISMATCH",
+      "weight": 0
+    }
+  ],
+  "feedback": "A list of identifier strings does not satisfy the required document element shape."
+}

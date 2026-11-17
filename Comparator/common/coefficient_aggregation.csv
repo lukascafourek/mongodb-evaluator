@@ -1,0 +1,4 @@
+aggregation_mode,legacy_alias,formula,empty_issue_weight,example_weight,example_issue_weights,notes
+minimumIssueWeight,MINIMUM,min(c_i),1.0,0.5,0.5 and 0.8,Default for REFERENCE_COMPATIBLE and legacy configurations without a preset. Apply once per independent cause.
+productIssueWeights,MULTIPLICATIVE,product(c_i),1.0,0.4,0.5 and 0.8,Default for teaching presets. Multiply one coefficient per independent cause; round only the final result.
+sumIssuePenalties,ADDITIVE,"max(0, 1 - sum(1 - c_i))",1.0,0.3,0.5 and 0.8,Optional policy. Sum one penalty per independent cause; clamp to zero and round only the final result.

@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_ARRAY_MULTIPLICITY",
+  "caseId": "TC3_007_unordered_duplicate_multiplicity_preserved",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE",
+      "weight": 1,
+      "field": "items"
+    }
+  ],
+  "feedback": "The array contains the same values and duplicate occurrences in a different order."
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC29_NP5_partial_no_return_fields_truncated_nested_array",
+  "taskId": "NP5",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "array projection flaw",
+  "controlledDifference": "The student finds the correct subject but slices one nested assessment array.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,13 @@
+{
+  "taskId": "NP6",
+  "caseId": "TC30_NP6_correct_no_return_field_names_computed_names_differ",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The computed values match the expected result. The computed fields use different names, which is accepted."
+}

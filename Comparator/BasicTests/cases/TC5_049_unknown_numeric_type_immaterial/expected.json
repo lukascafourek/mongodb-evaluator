@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_NUMERIC_EVIDENCE",
+  "caseId": "TC5_049_unknown_numeric_type_immaterial",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "Equal plain-JSON numeric values need no review when no type-dependent policy changes the decision."
+}

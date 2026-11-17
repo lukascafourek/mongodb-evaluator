@@ -1,0 +1,17 @@
+{
+  "taskId": "NP4",
+  "caseId": "TC28_NP4_correct_no_return_fields_practical_subjects_order_projection_ignored",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1.0
+    },
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The visible matching subjects are the same under the non-strict projection and order rules. The task only asks to find the subjects, so output shape and row order are not graded."
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "datasetId": "A",
+    "rows": [
+      {
+        "id": "subj-002"
+      }
+    ]
+  },
+  {
+    "datasetId": "B",
+    "rows": [
+      {
+        "id": "subj-001"
+      }
+    ]
+  }
+]

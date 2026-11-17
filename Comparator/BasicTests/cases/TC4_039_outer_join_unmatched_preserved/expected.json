@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_JOIN",
+  "caseId": "TC4_039_outer_join_unmatched_preserved",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The outer join preserves an unmatched parent with an explicit null joined value."
+}

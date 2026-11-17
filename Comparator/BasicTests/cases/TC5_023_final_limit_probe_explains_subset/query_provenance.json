@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_023_final_limit_probe_explains_subset",
+  "taskId": "RULE_CONTROLLED_PROBES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Removing the final result limit restores the reference on this snapshot. It does not prove equivalence on all possible data.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

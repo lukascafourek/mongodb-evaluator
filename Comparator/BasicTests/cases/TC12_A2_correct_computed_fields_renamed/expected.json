@@ -1,0 +1,17 @@
+{
+  "taskId": "A2",
+  "caseId": "TC12_A2_correct_computed_fields_renamed",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "fields": [
+        "subjectCount",
+        "averageCredits"
+      ],
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The computed field names differ, but their values match, so the result is accepted."
+}

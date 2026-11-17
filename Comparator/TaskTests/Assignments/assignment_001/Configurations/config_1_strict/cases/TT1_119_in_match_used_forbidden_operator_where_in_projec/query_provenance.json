@@ -1,0 +1,18 @@
+{
+  "caseId": "TT1_119",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $match used forbidden operator $where, in $project omitted _id: 0, and in $sort omitted secondary sort by username",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 119.",
+    "MongoDB rejects $where inside aggregation $match. The stored .out is an expected-execution-error marker; it must not be treated as an observed output or used to infer projection/order diagnostics."
+  ],
+  "expectedExecution": {
+    "student": {
+      "status": "runtimeError",
+      "messagePattern": "(?is)(\\$where.*(not allowed|not supported)|not allowed.*\\$where)"
+    }
+  }
+}

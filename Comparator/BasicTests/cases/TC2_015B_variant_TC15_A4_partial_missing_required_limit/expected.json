@@ -1,0 +1,21 @@
+{
+  "taskId": "A4_T2B",
+  "caseId": "TC2_015B_variant_TC15_A4_partial_missing_required_limit",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_REQUIRED_LIMIT",
+      "expectedLimit": 1,
+      "actualCount": 20,
+      "weight": 0.5
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "field": "tests2ExtraField",
+      "path": "$[*].tests2ExtraField",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but MISSING_REQUIRED_LIMIT: the top-1 restriction is missing (20 rows instead of 1); and EXTRA_FIELD: `tests2ExtraField` is present at `$[*].tests2ExtraField`."
+}

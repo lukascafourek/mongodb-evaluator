@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_COMMAND_POLICY",
+  "caseId": "TC5_022_forbidden_operator_in_comment_only",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "Mentions of $where in a comment and a string literal are not executable uses."
+}

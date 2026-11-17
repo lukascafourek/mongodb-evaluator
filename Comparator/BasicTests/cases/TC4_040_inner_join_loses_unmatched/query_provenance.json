@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_040_inner_join_loses_unmatched",
+  "taskId": "RULE_JOIN",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "An inner unwind drops the unmatched parent required by the outer join.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

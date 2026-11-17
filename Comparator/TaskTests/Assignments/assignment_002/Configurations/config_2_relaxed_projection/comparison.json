@@ -1,0 +1,127 @@
+{
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "description": "Completed course enrollments grouped by department and semester — relaxed projection and aliases",
+  "projection": {
+    "mode": "ignore",
+    "paths": {
+      "creditSummary": {
+        "mode": "exactReferenceShape",
+        "requiredFields": [
+          "totalCredits",
+          "maxCourseCredits"
+        ]
+      }
+    },
+    "allowFlattenedNestedObjects": true
+  },
+  "order": {
+    "mode": "byFields",
+    "fields": [
+      {
+        "field": "averageGrade",
+        "direction": 1
+      },
+      {
+        "field": "department",
+        "direction": 1
+      },
+      {
+        "field": "semester",
+        "direction": 1
+      }
+    ]
+  },
+  "computedFields": [
+    {
+      "referenceField": "averageGrade",
+      "role": "avg",
+      "isPrimaryGoal": true,
+      "dataType": "double",
+      "numericTolerance": 0.01,
+      "requireDerivedValue": true,
+      "allowDifferentName": true,
+      "allowedAliases": [
+        "avgGrade",
+        "prumernaZnamka"
+      ]
+    },
+    {
+      "referenceField": "enrollmentCount",
+      "role": "count",
+      "isPrimaryGoal": false,
+      "dataType": "int",
+      "numericTolerance": 0,
+      "requireDerivedValue": true,
+      "allowDifferentName": true,
+      "allowedAliases": [
+        "pocetZapisu"
+      ]
+    }
+  ],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {
+      "uniqueStudents": {
+        "order": "respect",
+        "completeness": "exact",
+        "requireUniqueElements": true
+      }
+    }
+  },
+  "window": {
+    "mode": "required",
+    "limit": 4,
+    "skip": null,
+    "requireLimitOperator": true,
+    "referenceResultIsWindowed": true,
+    "allowUnexpectedLimitAsPartial": true,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [
+      "aggregate",
+      "$match",
+      "$unwind",
+      "$group",
+      "$project"
+    ],
+    "forbiddenCommands": [
+      "$where",
+      "$function"
+    ],
+    "commandDetection": "structural"
+  },
+  "matching": {
+    "documentKeyFields": [
+      "department",
+      "semester"
+    ],
+    "fallback": "commonVisibleFields",
+    "ambiguityPolicy": "reviewMaterialDifferences",
+    "preserveMultiplicity": true
+  },
+  "regularFields": {
+    "department": {
+      "required": true
+    },
+    "semester": {
+      "required": true
+    }
+  },
+  "scoring": {
+    "aggregationMode": "minimumIssueWeight",
+    "roundingDecimals": 3,
+    "suppressDuplicateCauses": true
+  },
+  "output": {
+    "profile": "fixture",
+    "feedbackLanguage": "en"
+  },
+  "analysis": {
+    "fieldLineage": true,
+    "queryLanguage": "mongodb.js",
+    "unsupportedSyntax": "reviewWhenRequired",
+    "coincidentalMatchPolicy": "reviewWithEvidence"
+  }
+}

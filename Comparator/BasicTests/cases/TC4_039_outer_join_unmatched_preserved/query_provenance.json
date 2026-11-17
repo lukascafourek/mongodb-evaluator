@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_039_outer_join_unmatched_preserved",
+  "taskId": "RULE_JOIN",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "identical to reference",
+  "controlledDifference": "The outer join preserves an unmatched parent with an explicit null joined value.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

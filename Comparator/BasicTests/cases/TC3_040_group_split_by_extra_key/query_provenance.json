@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_040_group_split_by_extra_key",
+  "taskId": "RULE_GROUPING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Adding track to the group key splits one required group into two rows.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

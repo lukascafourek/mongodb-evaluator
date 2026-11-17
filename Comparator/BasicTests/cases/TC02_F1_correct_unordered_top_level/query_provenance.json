@@ -1,0 +1,9 @@
+{
+  "caseId": "TC02_F1_correct_unordered_top_level",
+  "taskId": "F1",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Same filter and projection, but reverse sort. Since order is ignored, result is correct.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

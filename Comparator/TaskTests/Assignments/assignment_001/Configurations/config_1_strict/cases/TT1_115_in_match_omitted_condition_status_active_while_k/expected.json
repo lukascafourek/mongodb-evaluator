@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0.0
+    },
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Inactive student (malyp) enters the result and pushes out the last required student (cernyk) due to $limit: 5",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_115"
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The stored result equals the reference. Allowing empty scores does not change this window; there is no demonstrated extra document on these data.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_054"
+}

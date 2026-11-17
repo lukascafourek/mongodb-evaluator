@@ -1,0 +1,68 @@
+{
+  "assignmentId": "assignment_003",
+  "taskSummary": "For subjects with credits >= 5, group by faculty and return faculty, subjectCount, totalCredits sorted by totalCredits descending then faculty ascending.",
+  "referenceQuerySummary": "Aggregates subjects with $match credits $gte 5, groups by faculty, computes count and sum, projects the group key as faculty, and sorts by totalCredits desc plus faculty asc.",
+  "hiddenDatasets": [
+    {
+      "datasetId": "hidden_01_boundary",
+      "path": "Assignments/assignment_003/datasets/hidden_01_boundary/seed.mongodb.js",
+      "purpose": "Credits boundary dataset with 4, 5, 6, null, and missing credits across multiple faculty groups.",
+      "targetErrors": ["$gt instead of $gte", "wrong group key", "removed group stage", "missing computed field", "wrong sort direction"],
+      "targetIssueCodes": ["MISSING_DOCUMENT", "WRONG_DOCUMENT_SET", "MISSING_COMPUTED_FIELD", "ORDER_MISMATCH"],
+      "targetMutants": ["mutant_remove_computed_field", "mutant_remove_group_stage", "mutant_wrong_group_key", "mutant_wrong_sort_direction", "mutant_wrong_threshold"],
+      "collections": ["subjects"],
+      "documentCounts": { "subjects": 6 }
+    },
+    {
+      "datasetId": "hidden_02_null_missing",
+      "path": "Assignments/assignment_003/datasets/hidden_02_null_missing/seed.mongodb.js",
+      "purpose": "Null and missing credits plus duplicate faculty rows that distinguish count from raw rows and sum from average.",
+      "targetErrors": ["wrong threshold", "removed group stage", "sum changed to average", "wrong group key", "missing computed field"],
+      "targetIssueCodes": ["MISSING_DOCUMENT", "WRONG_DOCUMENT_SET", "WRONG_COMPUTED_VALUE", "MISSING_COMPUTED_FIELD", "ORDER_MISMATCH"],
+      "targetMutants": ["mutant_remove_computed_field", "mutant_remove_group_stage", "mutant_sum_to_avg", "mutant_wrong_group_key", "mutant_wrong_sort_direction", "mutant_wrong_threshold"],
+      "collections": ["subjects"],
+      "documentCounts": { "subjects": 5 }
+    },
+    {
+      "datasetId": "hidden_03_projection_sort_or_group",
+      "path": "Assignments/assignment_003/datasets/hidden_03_projection_sort_or_group/seed.mongodb.js",
+      "purpose": "Aggregation/group dataset with duplicate faculty keys, one-document and multi-document groups, sum-vs-average traps, and sort order traps.",
+      "targetErrors": ["wrong group key", "sum changed to average", "removed group stage", "wrong sort direction", "missing computed field", "wrong threshold"],
+      "targetIssueCodes": ["WRONG_DOCUMENT_SET", "WRONG_COMPUTED_VALUE", "MISSING_COMPUTED_FIELD", "ORDER_MISMATCH", "MISSING_DOCUMENT"],
+      "targetMutants": ["mutant_remove_computed_field", "mutant_remove_group_stage", "mutant_sum_to_avg", "mutant_wrong_group_key", "mutant_wrong_sort_direction", "mutant_wrong_threshold"],
+      "collections": ["subjects"],
+      "documentCounts": { "subjects": 5 }
+    }
+  ],
+  "coverage": {
+    "taskRequirements": [
+      {
+        "requirement": "Filter subjects with credits >= 5, including exactly 5.",
+        "coveredByDatasets": ["hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+        "coveredByMutants": ["mutant_wrong_threshold"]
+      },
+      {
+        "requirement": "Group matching subjects by faculty.",
+        "coveredByDatasets": ["hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+        "coveredByMutants": ["mutant_remove_group_stage", "mutant_wrong_group_key"]
+      },
+      {
+        "requirement": "Compute subjectCount as count of matching subjects.",
+        "coveredByDatasets": ["hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+        "coveredByMutants": ["mutant_remove_group_stage"]
+      },
+      {
+        "requirement": "Compute totalCredits as sum of credits, not average.",
+        "coveredByDatasets": ["hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+        "coveredByMutants": ["mutant_sum_to_avg", "mutant_remove_computed_field"]
+      },
+      {
+        "requirement": "Sort by totalCredits descending and faculty ascending.",
+        "coveredByDatasets": ["hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+        "coveredByMutants": ["mutant_wrong_sort_direction"]
+      }
+    ],
+    "issueCodesCovered": ["MISSING_COMPUTED_FIELD", "MISSING_DOCUMENT", "ORDER_MISMATCH", "WRONG_COMPUTED_VALUE", "WRONG_DOCUMENT_SET"],
+    "mutantsCovered": ["mutant_remove_computed_field", "mutant_remove_group_stage", "mutant_sum_to_avg", "mutant_wrong_group_key", "mutant_wrong_sort_direction", "mutant_wrong_threshold"]
+  }
+}

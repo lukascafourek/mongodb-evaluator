@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_010_material_unknown_numeric_type",
+  "taskId": "RULE_BSON_TYPES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Plain JSON lacks actual numeric types. Exact comparison rejects while Double tolerance accepts; required type evidence is unavailable.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

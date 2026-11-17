@@ -1,0 +1,17 @@
+[
+  {
+    "_id": "stu_105",
+    "username": "cernyk",
+    "address": {
+      "city": "Olomouc",
+      "zip": "77900"
+    },
+    "topScores": [
+      83,
+      82,
+      80
+    ],
+    "averageScore": 78.33333333333333,
+    "totalCredits": 140
+  }
+]

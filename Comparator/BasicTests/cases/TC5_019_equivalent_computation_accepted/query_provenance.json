@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_019_equivalent_computation_accepted",
+  "taskId": "RULE_COMPUTED_PROVENANCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Commutative operand order is a correct alternative; AST equality is not required.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

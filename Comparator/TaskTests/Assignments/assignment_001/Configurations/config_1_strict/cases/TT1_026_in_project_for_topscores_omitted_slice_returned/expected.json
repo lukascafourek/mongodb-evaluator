@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_ARRAY_ITEM",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "Array contains extra elements (expectedLength: 3)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_026"
+}

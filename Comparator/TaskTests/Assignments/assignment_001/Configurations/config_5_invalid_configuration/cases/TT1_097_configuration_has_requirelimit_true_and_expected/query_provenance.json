@@ -1,0 +1,13 @@
+{
+  "caseId": "TT1_097",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": false,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Configuration has requireLimit: true and expectedLimit: 5, but the reference query has $limit: 3",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 97.",
+    "The case reference uses `$limit: 3`, but the case configuration requires a five-row window. The local reference result therefore contains three rows.",
+    "Case-local overrides take precedence over the profile/assignment defaults."
+  ]
+}

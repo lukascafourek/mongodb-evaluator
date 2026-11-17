@@ -1,0 +1,14 @@
+{
+  "taskId": "NP5",
+  "caseId": "TC29_NP5_partial_no_return_fields_truncated_nested_array",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "weight": 0.8,
+      "path": "assessment.components"
+    }
+  ],
+  "feedback": "The correct subject is returned, but one nested array contains only part of the expected elements. Return the full visible array unless the task asks for a limited subset."
+}

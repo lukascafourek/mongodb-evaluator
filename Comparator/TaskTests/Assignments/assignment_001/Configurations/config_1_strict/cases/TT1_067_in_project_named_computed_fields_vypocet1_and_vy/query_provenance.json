@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_067",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project named computed fields vypocet1 and vypocet2 for records with identical average and credits values",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 67.",
+    "The pre-window sort now uses the projected vypocet1 key. The stored output therefore selects the same document window as the reference."
+  ]
+}

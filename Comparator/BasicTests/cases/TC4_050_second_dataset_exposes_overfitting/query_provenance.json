@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_050_second_dataset_exposes_overfitting",
+  "taskId": "RULE_MULTI_DATASET",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A score-equals-80 filter agrees with score-at-least-50 in view A, but misses the qualifying 93-point enrollment in view B. Both views must satisfy the task.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

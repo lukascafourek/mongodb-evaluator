@@ -1,0 +1,50 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape"
+  },
+  "order": {
+    "mode": "ignore",
+    "fields": [
+      {
+        "field": "id",
+        "direction": 1
+      }
+    ]
+  },
+  "computedFields": [
+    {
+      "referenceField": "total",
+      "isPrimaryGoal": true,
+      "dataType": "int"
+    }
+  ],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {}
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": true,
+    "allowUnexpectedSkipAsPartial": true
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": []
+  },
+  "analysis": {
+    "sandboxProbing": {
+      "enabled": true,
+      "readOnly": true,
+      "onUnavailable": "needsReview",
+      "allowedTransformations": [
+        "removeFinalLimit",
+        "removeFinalSkip"
+      ],
+      "requireSameSnapshot": true,
+      "requireCompleteResults": true
+    }
+  }
+}

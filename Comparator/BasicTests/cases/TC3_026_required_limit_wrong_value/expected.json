@@ -1,0 +1,15 @@
+{
+  "taskId": "RULE_RESULT_WINDOW",
+  "caseId": "TC3_026_required_limit_wrong_value",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "WRONG_LIMIT_VALUE",
+      "weight": 0.5,
+      "expected": 2,
+      "actual": 3
+    }
+  ],
+  "feedback": "The limit value is too large, returning one additional eligible document."
+}

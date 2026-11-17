@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_014",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Used $unwind: { path: \"$thesis\", preserveNullAndEmptyArrays: true } and omitted filter on thesis.status: \"approved\" (with $limit: 10)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 14."
+  ]
+}

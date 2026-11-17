@@ -1,0 +1,13 @@
+{
+  "caseId": "TT2_009",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $sort specified only { averageGrade: 1 } and omitted tie-breaker sorting by department: 1 and semester: 1",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_2_en scenario 9.",
+    "The output document order is not guaranteed (or contains unresolved sort ties); exact .out comparison is not reproducible."
+  ],
+  "fixtureCheckPolicy": "skipNondeterministic"
+}

@@ -1,0 +1,10 @@
+{
+  "assignmentId": "assignment_007",
+  "studentFacingTerms": {
+    "live in Prague": "address.city equals Prague",
+    "mailing street": "address.street leaf",
+    "house number": "address.house leaf",
+    "exact nesting is not important": "projection.allowFlattenedNestedObjects"
+  },
+  "note": "This mapping is documentation only and must not be used by comparator logic."
+}

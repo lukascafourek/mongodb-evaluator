@@ -1,0 +1,21 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0.0
+    },
+    {
+      "code": "DUPLICATE_ARRAY_ITEM",
+      "weight": 0.8
+    },
+    {
+      "code": "MISSING_REQUIRED_LIMIT",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "Combination of a severe pre-unwind filtering error with two partial errors ($push duplicates and missing limit)",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_024"
+}

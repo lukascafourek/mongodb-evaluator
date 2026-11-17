@@ -1,0 +1,18 @@
+{
+  "taskId": "RULE_VERDICT_PRIORITY",
+  "caseId": "TC5_057_severe_selection_precedes_type_review",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0
+    },
+    {
+      "code": "NUMERIC_TYPE_EVIDENCE_UNAVAILABLE",
+      "weight": null,
+      "field": "value"
+    }
+  ],
+  "feedback": "A proven extra document makes the result INCORRECT even if another matched numeric value has material unknown-type evidence."
+}

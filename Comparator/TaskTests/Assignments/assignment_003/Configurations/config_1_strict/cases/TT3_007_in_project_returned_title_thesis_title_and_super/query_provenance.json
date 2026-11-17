@@ -1,0 +1,12 @@
+{
+  "caseId": "TT3_007",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project returned title: \"$thesis.title\" and supervisor: \"$thesis.supervisor\" as flat root fields instead of nested object thesis",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 7.",
+    "thesis is missing and title/supervisor are extra root fields while flattening is disabled."
+  ]
+}

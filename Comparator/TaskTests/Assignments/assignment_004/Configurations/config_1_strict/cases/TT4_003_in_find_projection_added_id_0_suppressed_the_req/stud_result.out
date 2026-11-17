@@ -1,0 +1,58 @@
+[
+  {
+    "username": "svobodap",
+    "email": "petr.svoboda@fel.cvut.cz",
+    "department": "Computer Science",
+    "gpa": 1.35,
+    "contact": {
+      "city": "Praha",
+      "zip": "16627"
+    },
+    "examScores": [
+      91,
+      89
+    ]
+  },
+  {
+    "username": "horakm",
+    "email": "michal.horak@fel.cvut.cz",
+    "department": "Cybernetics",
+    "gpa": 1.5,
+    "contact": {
+      "city": "Brno",
+      "zip": "60200"
+    },
+    "examScores": [
+      85,
+      90
+    ]
+  },
+  {
+    "username": "novakj",
+    "email": "jan.novak@fel.cvut.cz",
+    "department": "Cybernetics",
+    "gpa": 1.5,
+    "contact": {
+      "city": "Brno",
+      "zip": "60200"
+    },
+    "examScores": [
+      85,
+      90
+    ]
+  },
+  {
+    "username": "dvorakm",
+    "email": "martin.dvorak@fel.cvut.cz",
+    "department": "Software Engineering",
+    "gpa": 1.75,
+    "contact": {
+      "city": "Plzeň",
+      "zip": "30100"
+    },
+    "examScores": [
+      84,
+      86
+    ]
+  }
+]

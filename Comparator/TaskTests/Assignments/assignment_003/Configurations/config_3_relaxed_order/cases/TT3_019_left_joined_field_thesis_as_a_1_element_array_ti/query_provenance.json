@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_019",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Left joined field thesis as a 1-element array [{ title, supervisor }] and omitted $sortArray on reviewScores",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 19."
+  ]
+}

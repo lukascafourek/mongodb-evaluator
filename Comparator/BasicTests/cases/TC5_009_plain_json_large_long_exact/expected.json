@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_BSON_TYPES",
+  "caseId": "TC5_009_plain_json_large_long_exact",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "value"
+    }
+  ],
+  "feedback": "Adjacent integers beyond binary64 exact range stay distinct in lossless JSON parsing."
+}

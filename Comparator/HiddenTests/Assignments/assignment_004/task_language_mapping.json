@@ -1,0 +1,12 @@
+{
+  "assignmentId": "assignment_004",
+  "studentFacingTerms": {
+    "aggregation pipeline": "required command: aggregate",
+    "at least 90 points": "score >= 90",
+    "student's name": "name",
+    "email address": "email",
+    "points earned": "score",
+    "highest number of points to lowest": "sort score descending"
+  },
+  "note": "This mapping is documentation only and must not be used by comparator logic."
+}

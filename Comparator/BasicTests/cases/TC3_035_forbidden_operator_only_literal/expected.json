@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_COMMAND_POLICY",
+  "caseId": "TC3_035_forbidden_operator_only_literal",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The forbidden function operator appears only in a string literal and is not used."
+}

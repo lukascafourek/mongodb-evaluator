@@ -1,0 +1,20 @@
+{
+  "taskId": "F2_T2_ARRAY_ORDER_B",
+  "caseId": "TC2_044B_array_order_mismatch_respected_multi",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "tests2ExtraField",
+      "path": "$.tests2ExtraField",
+      "weight": 0.8
+    },
+    {
+      "code": "ARRAY_ORDER_MISMATCH",
+      "path": "$.assessment.components",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but EXTRA_FIELD: extra field `tests2ExtraField` is present at `$.tests2ExtraField`; and ARRAY_ORDER_MISMATCH: array order differs at `$.assessment.components` where the comparison rule requires order."
+}

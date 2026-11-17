@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_017B_variant_TC17_A5_correct_courses_array_order_ignored",
+  "taskId": "A5_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The student returns the same location groups, but the generated courses array order differs.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC17_A5_correct_courses_array_order_ignored",
+  "sourceTaskId": "A5"
+}

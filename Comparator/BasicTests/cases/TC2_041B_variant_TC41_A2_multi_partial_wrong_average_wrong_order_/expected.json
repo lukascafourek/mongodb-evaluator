@@ -1,0 +1,34 @@
+{
+  "taskId": "A2_T2B",
+  "caseId": "TC2_041B_variant_TC41_A2_multi_partial_wrong_average_wrong_order_",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "field": "averageCredits",
+      "path": "$[faculty='Faculty of Electrical Engineering'].averageCredits",
+      "expected": 4.5,
+      "actual": 4,
+      "weight": 0.3
+    },
+    {
+      "code": "ORDER_MISMATCH",
+      "path": "$",
+      "weight": 0.8
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "field": "_id",
+      "path": "$[*]._id",
+      "weight": 0.8
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "field": "tests2ExtraField",
+      "path": "$[*].tests2ExtraField",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but WRONG_COMPUTED_VALUE: computed field `averageCredits` has value 4 instead of 4.5 at `$[faculty='Faculty of Electrical Engineering'].averageCredits`; ORDER_MISMATCH: top-level row order differs where the comparison rule requires order; EXTRA_FIELD: extra field `_id` is present at `$[*]._id`; and EXTRA_FIELD: extra field `tests2ExtraField` is present at `$[*].tests2ExtraField`."
+}

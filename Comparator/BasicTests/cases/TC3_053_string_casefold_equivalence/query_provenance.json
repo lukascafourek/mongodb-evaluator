@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_053_string_casefold_equivalence",
+  "taskId": "RULE_STRING_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Different letter case is accepted under case-insensitive value comparison.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

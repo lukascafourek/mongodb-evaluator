@@ -1,0 +1,14 @@
+[
+  {
+    "datasetId": "A",
+    "rows": [
+      {
+        "id": "stu-2024-010"
+      }
+    ]
+  },
+  {
+    "datasetId": "B",
+    "rows": []
+  }
+]

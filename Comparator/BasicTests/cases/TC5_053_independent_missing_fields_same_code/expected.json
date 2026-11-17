@@ -1,0 +1,19 @@
+{
+  "taskId": "RULE_SCORING_CAUSES",
+  "caseId": "TC5_053_independent_missing_fields_same_code",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.25,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5,
+      "field": "name"
+    },
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5,
+      "field": "city"
+    }
+  ],
+  "feedback": "Two independently required missing fields share MISSING_FIELD but are distinct causes and both penalties apply."
+}

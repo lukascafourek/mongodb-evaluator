@@ -1,0 +1,17 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    },
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "weight": 1
+    }
+  ],
+  "feedback": "The projected computed fields are correctly renamed to val1 and val2. Both reference metrics remain identifiable across the result; equivalent duplicate Computer Science rows do not create material ambiguity. Omitted semester is permitted by this projection profile.",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_025"
+}

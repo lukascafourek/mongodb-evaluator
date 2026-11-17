@@ -1,0 +1,17 @@
+{
+  "studentQueryKind": "multi-error hard-gate aggregation flaw",
+  "controlledDifferences": [
+    "counts enrolled records as successful completions",
+    "omits the subject name"
+  ],
+  "notes": [
+    "Expected feedback should stop at the core result-set/group mismatch instead of listing projection errors first.",
+    "The variant also forbids the used `aggregate` command; the original query defect remains observable."
+  ],
+  "caseId": "TC2_043B_variant_TC43_A3_multi_incorrect_counts_enrolled_and_miss",
+  "taskId": "A3_T2B",
+  "referenceQuerySolvesTask": true,
+  "resultFilesExpectedToComeFromQueries": true,
+  "sourceCaseId": "TC43_A3_multi_incorrect_counts_enrolled_and_missing_titles",
+  "sourceTaskId": "A3"
+}

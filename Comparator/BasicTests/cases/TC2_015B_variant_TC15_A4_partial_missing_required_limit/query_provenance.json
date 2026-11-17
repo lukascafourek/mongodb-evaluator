@@ -1,0 +1,13 @@
+{
+  "caseId": "TC2_015B_variant_TC15_A4_partial_missing_required_limit",
+  "taskId": "A4_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "limit and projection flaws",
+  "controlledDifference": "The student omits the top-1 limit and adds tests2ExtraField to each returned subject document.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The B variant also adds `tests2ExtraField` to every result document; the selection and sort remain the same as in the A variant."
+  ],
+  "sourceCaseId": "TC15_A4_partial_missing_required_limit",
+  "sourceTaskId": "A4"
+}

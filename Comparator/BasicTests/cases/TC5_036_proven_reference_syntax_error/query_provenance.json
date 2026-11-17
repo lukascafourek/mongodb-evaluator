@@ -1,0 +1,15 @@
+{
+  "caseId": "TC5_036_proven_reference_syntax_error",
+  "taskId": "RULE_QUERY_VALIDITY",
+  "referenceQuerySolvesTask": false,
+  "studentQueryKind": "configuration control",
+  "controlledDifference": "An invalid reference query is a configuration/reference error, never a student penalty.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [],
+  "expectedExecution": {
+    "reference": {
+      "status": "runtimeError",
+      "messagePattern": "(?i)SyntaxError:"
+    }
+  }
+}

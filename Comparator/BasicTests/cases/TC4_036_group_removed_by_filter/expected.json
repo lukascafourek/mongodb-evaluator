@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_GROUPING",
+  "caseId": "TC4_036_group_removed_by_filter",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_GROUPING",
+      "weight": 0
+    }
+  ],
+  "feedback": "Filtering out a department removes an entire required group."
+}

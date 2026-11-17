@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_004_contradictory_effective_commands",
+  "taskId": "RULE_CONFIGURATION",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "configuration control",
+  "controlledDifference": "A structurally valid configuration requires and forbids aggregate. Reject before grading.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

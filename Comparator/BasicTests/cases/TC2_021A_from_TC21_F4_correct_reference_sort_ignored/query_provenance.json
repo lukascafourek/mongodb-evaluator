@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_021A_from_TC21_F4_correct_reference_sort_ignored",
+  "taskId": "F4_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Same filter/projection as reference, but reverse order; the task does not require order.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC21_F4_correct_reference_sort_ignored",
+  "sourceTaskId": "F4"
+}

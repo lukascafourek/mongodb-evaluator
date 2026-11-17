@@ -1,0 +1,205 @@
+{
+  "suite": "TaskTests",
+  "description": "Scenario-based MongoDB query comparison over four assignments and five explicit configurations per assignment.",
+  "layout": "Assignments/assignment_NNN/Configurations/config_N_name/cases/TTN_NNN_slug",
+  "datasetFormat": "dataset.mongodb.js",
+  "configurationPolicy": "Full standalone comparison.json at each configuration; no common presets or templates.",
+  "assignments": [
+    {
+      "assignmentId": "assignment_001",
+      "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+      "caseCount": 130,
+      "configurations": [
+        {
+          "path": "Configurations/config_1_strict",
+          "caseCount": 94
+        },
+        {
+          "path": "Configurations/config_2_relaxed_projection",
+          "caseCount": 12
+        },
+        {
+          "path": "Configurations/config_3_relaxed_order",
+          "caseCount": 12
+        },
+        {
+          "path": "Configurations/config_4_ambiguity_review",
+          "caseCount": 6
+        },
+        {
+          "path": "Configurations/config_5_invalid_configuration",
+          "caseCount": 6
+        }
+      ]
+    },
+    {
+      "assignmentId": "assignment_002",
+      "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+      "caseCount": 25,
+      "configurations": [
+        {
+          "path": "Configurations/config_1_strict",
+          "caseCount": 19
+        },
+        {
+          "path": "Configurations/config_2_relaxed_projection",
+          "caseCount": 2
+        },
+        {
+          "path": "Configurations/config_3_relaxed_order",
+          "caseCount": 1
+        },
+        {
+          "path": "Configurations/config_4_ambiguity_review",
+          "caseCount": 2
+        },
+        {
+          "path": "Configurations/config_5_invalid_configuration",
+          "caseCount": 1
+        }
+      ]
+    },
+    {
+      "assignmentId": "assignment_003",
+      "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+      "caseCount": 25,
+      "configurations": [
+        {
+          "path": "Configurations/config_1_strict",
+          "caseCount": 19
+        },
+        {
+          "path": "Configurations/config_2_relaxed_projection",
+          "caseCount": 2
+        },
+        {
+          "path": "Configurations/config_3_relaxed_order",
+          "caseCount": 1
+        },
+        {
+          "path": "Configurations/config_4_ambiguity_review",
+          "caseCount": 2
+        },
+        {
+          "path": "Configurations/config_5_invalid_configuration",
+          "caseCount": 1
+        }
+      ]
+    },
+    {
+      "assignmentId": "assignment_004",
+      "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+      "caseCount": 20,
+      "configurations": [
+        {
+          "path": "Configurations/config_1_strict",
+          "caseCount": 15
+        },
+        {
+          "path": "Configurations/config_2_relaxed_projection",
+          "caseCount": 1
+        },
+        {
+          "path": "Configurations/config_3_relaxed_order",
+          "caseCount": 1
+        },
+        {
+          "path": "Configurations/config_4_ambiguity_review",
+          "caseCount": 2
+        },
+        {
+          "path": "Configurations/config_5_invalid_configuration",
+          "caseCount": 1
+        }
+      ]
+    }
+  ],
+  "totalCases": 200,
+  "caseFileLayout": {
+    "standardFiles": [
+      "student_query.mongodb.js",
+      "stud_result.out",
+      "expected.json",
+      "query_provenance.json",
+      "case_description.md"
+    ],
+    "exceptions": [
+      {
+        "caseId": "TT1_069",
+        "additionalFiles": [
+          "reference_query.mongodb.js"
+        ],
+        "fileCount": 6
+      },
+      {
+        "caseId": "TT1_070",
+        "additionalFiles": [
+          "comparison.json"
+        ],
+        "fileCount": 6
+      },
+      {
+        "caseId": "TT1_096",
+        "additionalFiles": [
+          "comparison.json",
+          "reference_query.mongodb.js"
+        ],
+        "fileCount": 7
+      },
+      {
+        "caseId": "TT1_097",
+        "additionalFiles": [
+          "comparison.json",
+          "reference_query.mongodb.js",
+          "ref_result.out"
+        ],
+        "fileCount": 8
+      },
+      {
+        "caseId": "TT1_098",
+        "additionalFiles": [
+          "comparison.json"
+        ],
+        "fileCount": 6
+      },
+      {
+        "caseId": "TT1_099",
+        "additionalFiles": [
+          "comparison.json"
+        ],
+        "fileCount": 6
+      },
+      {
+        "caseId": "TT1_100",
+        "additionalFiles": [
+          "comparison.json"
+        ],
+        "fileCount": 6
+      }
+    ],
+    "note": "The seven exceptions are case-local configuration/reference overrides; the empty-scores dataset probe is assignment-level and does not add files to either case folder."
+  },
+  "caseOverrideCaseIds": [
+    "TT1_069",
+    "TT1_070",
+    "TT1_096",
+    "TT1_097",
+    "TT1_098",
+    "TT1_099",
+    "TT1_100"
+  ],
+  "caseOverridePrecedence": "Case-local comparison.json replaces profile configuration; case-local reference_query.mongodb.js replaces assignment reference. Matching ref_result.out is required only for a successful override.",
+  "datasetProbes": [
+    {
+      "assignmentId": "assignment_001",
+      "path": "Assignments/assignment_001/dataset_empty_scores_probe.mongodb.js",
+      "appliesToCaseIds": [
+        "TT1_053",
+        "TT1_054"
+      ],
+      "execution": "automatic_in_standard_batch",
+      "restoration": "reload_base_dataset_before_fixture_check",
+      "baselineResultsUnchanged": true
+    }
+  ]
+}

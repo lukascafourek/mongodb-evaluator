@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_009_unordered_duplicate_occurrence_extra",
+  "taskId": "RULE_ARRAY_MULTIPLICITY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The array contains one extra duplicate occurrence.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "NO_COMMON_VISIBLE_FIELDS",
+      "weight": null
+    }
+  ],
+  "feedback": "When ignoring projection (strictProjection: false), no common visible field exists to match documents",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_091"
+}

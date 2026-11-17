@@ -1,0 +1,14 @@
+{
+  "taskId": "F2",
+  "caseId": "TC07_F2_correct_assessment_components_order_ignored",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE",
+      "path": "$.assessment.components",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The array `assessment.components` contains the same elements. The order is ignored."
+}

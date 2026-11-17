@@ -1,0 +1,13 @@
+{
+  "caseId": "TC2_033B_variant_TC33_NP9_partial_unexpected_limit_with_subset",
+  "taskId": "NP9_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "limit flaw",
+  "controlledDifference": "The student applies an unexpected top-level limit of one, returning a valid one-document subset.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The B variant uses .limit(1) instead of .limit(3); there is no nested-array truncation or client-side slice."
+  ],
+  "sourceCaseId": "TC33_NP9_partial_unexpected_limit_with_subset",
+  "sourceTaskId": "NP9"
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_013_permitted_nonempty_array_subset",
+  "taskId": "RULE_ARRAY_SUBSET",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "A nonempty array subset is accepted by the configured completeness rule.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,8 @@
+{
+  "taskId": "GENERIC_GAP_SCALAR_WRAPPERS",
+  "caseId": "TC2_053A_scalar_single_numeric_field_document_wrapper",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The numeric result matches the expected value."
+}

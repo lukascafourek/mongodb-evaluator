@@ -1,0 +1,13 @@
+{
+  "caseId": "TC2_005B_variant_TC05_F1_incorrect_missing_document_count",
+  "taskId": "F1_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "filter flaw",
+  "controlledDifference": "The student searches for plural database-related terms but forgets the singular word `database`, which misses a valid Prague student.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The variant also forbids the used `find` command; the original query defect remains observable."
+  ],
+  "sourceCaseId": "TC05_F1_incorrect_missing_document_count",
+  "sourceTaskId": "F1"
+}

@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_UNORDERED_LIMIT_PRESENTATION",
+  "caseId": "TC2_056B_unordered_limit_exact_projection_missing_field_partial",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but MISSING_FIELD."
+}

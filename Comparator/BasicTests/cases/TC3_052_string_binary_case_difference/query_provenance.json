@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_052_string_binary_case_difference",
+  "taskId": "RULE_STRING_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Different letter case changes the field value under binary string comparison.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

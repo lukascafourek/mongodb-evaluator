@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_INPUT_VALIDATION",
+  "caseId": "TC5_040_missing_snapshot_invalid_input",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_COMPARATOR_INPUT",
+      "weight": null,
+      "path": "datasets[0].snapshotId"
+    }
+  ],
+  "feedback": "A missing snapshotId makes the comparator input invalid before the student query can be graded."
+}

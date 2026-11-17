@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_012_casefold_no_unicode_normalization",
+  "taskId": "RULE_STRING_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Case folding alone does not make composed and decomposed Unicode sequences equal.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

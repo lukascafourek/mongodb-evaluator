@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_NUMERIC",
+  "caseId": "TC5_006_double_absolute_near_zero",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The absolute Double floor accepts a small difference near zero."
+}

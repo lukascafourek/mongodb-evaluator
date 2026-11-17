@@ -1,0 +1,19 @@
+{
+  "caseId": "TT1_096",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": false,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Reference query contains an error (missing \"$\" before \"$scores\" and \"$completedCredits\"), student query is correct",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 96.",
+    "The case reference fails at runtime because `$avg` and `$add` use field names without `$` prefixes. A valid case-local configuration isolates this reference failure from profile 5's unrelated contradictions.",
+    "Case-local overrides take precedence over the profile/assignment defaults."
+  ],
+  "expectedExecution": {
+    "reference": {
+      "status": "runtimeError",
+      "messagePattern": "(?i)\\$add"
+    }
+  }
+}

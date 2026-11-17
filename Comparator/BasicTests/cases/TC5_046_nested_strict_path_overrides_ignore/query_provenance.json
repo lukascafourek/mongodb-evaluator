@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_046_nested_strict_path_overrides_ignore",
+  "taskId": "RULE_PROJECTION_PATH_PRECEDENCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "controlled query deviation",
+  "controlledDifference": "The strict profile path requires city even when the root projection policy ignores other differences.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

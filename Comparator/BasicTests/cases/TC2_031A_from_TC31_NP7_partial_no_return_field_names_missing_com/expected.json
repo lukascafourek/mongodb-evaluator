@@ -1,0 +1,14 @@
+{
+  "taskId": "NP7_T2A",
+  "caseId": "TC2_031A_from_TC31_NP7_partial_no_return_field_names_missing_com",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "weight": 0.3,
+      "referenceField": "averageCredits"
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but MISSING_COMPUTED_FIELD: configured computed field `averageCredits` is missing."
+}

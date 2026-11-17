@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_PRESET_NULL_EMPTY_OVERRIDES",
+  "preset": "DEFAULT_STRICT",
+  "order": {
+    "evidenceFile": null
+  },
+  "policy": {
+    "forbiddenCommands": []
+  },
+  "scoring": {
+    "weights": {}
+  }
+}

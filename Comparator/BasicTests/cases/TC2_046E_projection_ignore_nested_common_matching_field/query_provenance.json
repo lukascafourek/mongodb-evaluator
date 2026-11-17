@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_046E_projection_ignore_nested_common_matching_field",
+  "taskId": "PROJECTION_IGNORE_EVIDENCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level projection.ignore evidence case",
+  "controlledDifference": "projection.ignore has nested comparable evidence: `profile.id` matches recursively, so ordinary projection differences may be accepted.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_005_unknown_projection_mode",
+  "taskId": "RULE_CONFIGURATION",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "configuration control",
+  "controlledDifference": "An unsupported projection mode is rejected by configuration validation before grading.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

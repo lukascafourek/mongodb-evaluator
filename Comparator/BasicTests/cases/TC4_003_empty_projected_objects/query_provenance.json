@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_003_empty_projected_objects",
+  "taskId": "RULE_VISIBLE_EVIDENCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Empty projected objects preserve row count but provide no evidence of row identity.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

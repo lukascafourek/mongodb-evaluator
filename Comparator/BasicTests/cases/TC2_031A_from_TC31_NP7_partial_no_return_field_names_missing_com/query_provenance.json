@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_031A_from_TC31_NP7_partial_no_return_field_names_missing_com",
+  "taskId": "NP7_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "computed value flaw",
+  "controlledDifference": "The student computes the count but omits the average credit load.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC31_NP7_partial_no_return_field_names_missing_computed_value",
+  "sourceTaskId": "NP7"
+}

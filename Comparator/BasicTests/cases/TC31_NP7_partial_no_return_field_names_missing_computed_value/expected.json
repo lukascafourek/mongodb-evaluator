@@ -1,0 +1,14 @@
+{
+  "taskId": "NP7",
+  "caseId": "TC31_NP7_partial_no_return_field_names_missing_computed_value",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "weight": 0.3,
+      "referenceField": "averageCredits"
+    }
+  ],
+  "feedback": "The grouping rows are present, but one required computed value is missing. Add the missing computation to the result."
+}

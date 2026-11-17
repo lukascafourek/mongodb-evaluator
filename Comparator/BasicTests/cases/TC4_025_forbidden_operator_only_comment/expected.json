@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_FORBIDDEN_COMMAND",
+  "caseId": "TC4_025_forbidden_operator_only_comment",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "A forbidden operator mentioned only in a source-code comment does not violate command policy."
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_019_deep_unique_leaf_flattening",
+  "taskId": "RULE_FLATTENING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Unique leaf names and values allow a deeply nested address to be returned as flat fields.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

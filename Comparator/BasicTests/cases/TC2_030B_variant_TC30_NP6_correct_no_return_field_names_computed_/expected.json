@@ -1,0 +1,13 @@
+{
+  "taskId": "NP6_T2B",
+  "caseId": "TC2_030B_variant_TC30_NP6_correct_no_return_field_names_computed_",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "weight": 1
+    }
+  ],
+  "feedback": "The result is accepted: FIELD_NAME_MISMATCH_ACCEPTED: computed field names differ while the configured computed values match."
+}

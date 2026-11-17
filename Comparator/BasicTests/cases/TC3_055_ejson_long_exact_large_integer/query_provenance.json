@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_055_ejson_long_exact_large_integer",
+  "taskId": "RULE_EJSON",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Equal large integer values retain their exact BSON integer representation.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

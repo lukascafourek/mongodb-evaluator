@@ -1,0 +1,13 @@
+{
+  "taskId": "A4",
+  "caseId": "TC16_A4_incorrect_wrong_top_subject",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result contains a different subject than the expected top subject. Check the maximum-count selection and tie-break rule."
+}

@@ -1,0 +1,20 @@
+{
+  "taskId": "A2_T2B",
+  "caseId": "TC2_014B_variant_TC14_A2_partial_order_mismatch",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "ORDER_MISMATCH",
+      "path": "$",
+      "weight": 0.8
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "field": "tests2ExtraField",
+      "path": "$[*].tests2ExtraField",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but ORDER_MISMATCH: top-level row order differs where the comparison rule requires order; and EXTRA_FIELD: extra field `tests2ExtraField` is present at `$[*].tests2ExtraField`."
+}

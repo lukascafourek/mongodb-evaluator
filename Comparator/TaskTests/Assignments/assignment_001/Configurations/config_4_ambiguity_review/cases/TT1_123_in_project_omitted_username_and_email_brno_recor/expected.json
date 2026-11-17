@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The two Brno rows remain exchangeable, and the flat city explicitly comes from $address.city. The exact nested address path remains required in this profile; its omission is a partial projection error rather than two material matching ambiguities.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_123"
+}

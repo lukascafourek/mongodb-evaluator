@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The query uses the required find command and no computed fields. It returns a permitted partial subset of examScores; document ordering is ignored.",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "caseId": "TT4_014"
+}

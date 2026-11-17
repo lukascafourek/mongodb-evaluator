@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_NESTED_PROJECTION",
+  "caseId": "TC3_018_nested_relaxed_path_extra_leaf",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "The relaxed profile object contains an acceptable extra phone field."
+}

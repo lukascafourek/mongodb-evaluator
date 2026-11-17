@@ -1,0 +1,16 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "fields": [
+        "averageScore"
+      ],
+      "weight": 1
+    }
+  ],
+  "feedback": "FIELD_NAME_MISMATCH_ACCEPTED (informational, weight 1): Primary computed field name differs, but value is correct and alias is allowed (allowDifferentName: true)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_076"
+}

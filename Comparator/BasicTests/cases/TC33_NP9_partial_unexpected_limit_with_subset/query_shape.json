@@ -1,0 +1,10 @@
+{
+  "hasLimit": true,
+  "limitValue": 3,
+  "hasSkip": false,
+  "skipValue": 0,
+  "commands": [
+    "find",
+    "limit"
+  ]
+}

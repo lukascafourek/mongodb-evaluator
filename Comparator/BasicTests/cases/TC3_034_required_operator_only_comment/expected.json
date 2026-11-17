@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_COMMAND_POLICY",
+  "caseId": "TC3_034_required_operator_only_comment",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "weight": 0,
+      "command": "$group"
+    }
+  ],
+  "feedback": "The required group operator appears only in a source-code comment, not as an active pipeline stage."
+}

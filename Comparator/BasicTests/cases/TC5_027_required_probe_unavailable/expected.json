@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_CONTROLLED_PROBES",
+  "caseId": "TC5_027_required_probe_unavailable",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "QUERY_EVIDENCE_UNAVAILABLE",
+      "weight": null
+    }
+  ],
+  "feedback": "Original results are available, but a necessary supplementary probe is unavailable. No independent severe error is established."
+}

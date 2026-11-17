@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_023_nested_ordered_path_permuted",
+  "taskId": "RULE_ARRAY_ORDER",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Reversing the ordered steps violates their path-specific sequence requirement.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

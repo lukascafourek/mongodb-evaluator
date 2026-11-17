@@ -1,0 +1,10 @@
+[
+  {
+    "studentId": "S1",
+    "city": "Prague"
+  },
+  {
+    "studentId": "S2",
+    "city": "Brno"
+  }
+]

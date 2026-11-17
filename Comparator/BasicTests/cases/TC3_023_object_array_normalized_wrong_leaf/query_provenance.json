@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_023_object_array_normalized_wrong_leaf",
+  "taskId": "RULE_OBJECT_WRAPPER",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The array is normalized to an object, but thesis.title has the wrong value.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

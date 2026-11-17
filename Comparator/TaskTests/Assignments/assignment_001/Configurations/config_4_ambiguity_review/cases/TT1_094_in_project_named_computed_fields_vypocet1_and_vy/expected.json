@@ -1,0 +1,13 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "weight": 1
+    }
+  ],
+  "feedback": "The ambiguity-review profile permits unambiguous alternative computed-field names. The correct sort and result values identify vypocet1 as averageScore and vypocet2 as totalCredits; one row where the numbers coincide does not create material ambiguity.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_094"
+}

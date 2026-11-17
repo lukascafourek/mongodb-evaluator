@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_NESTED_OBJECT",
+  "caseId": "TC4_033_normalized_object_missing_field",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5,
+      "field": "profile.district"
+    }
+  ],
+  "feedback": "Normalization does not excuse a missing required nested district field."
+}

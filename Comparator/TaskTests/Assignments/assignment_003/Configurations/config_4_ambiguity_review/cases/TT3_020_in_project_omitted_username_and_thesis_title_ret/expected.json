@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The relaxed top-level projection does not relax the required thesis.title leaf in the exact-shape thesis path. Duplicate visible rows yield the same field penalty under either pairing and are not materially ambiguous.",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_020"
+}

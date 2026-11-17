@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_COMPUTED_ALIAS_POLICY",
+  "caseId": "TC5_060_allowed_computed_alias",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "weight": 1,
+      "field": "total"
+    }
+  ],
+  "feedback": "The total is computed correctly and its alternative output name permittedTotal is explicitly allowed."
+}

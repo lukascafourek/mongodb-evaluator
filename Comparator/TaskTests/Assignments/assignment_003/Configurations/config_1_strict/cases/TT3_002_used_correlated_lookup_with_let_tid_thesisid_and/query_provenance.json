@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_002",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Used correlated $lookup with let: { tid: \"$thesisId\" } and pipeline: [{ $match: { $expr: { $eq: [\"$_id\", \"$$tid\"] }, status: \"approved\" } }]",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 2."
+  ]
+}

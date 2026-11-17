@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0
+    },
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The projected department is explicitly read from the thesis instead of the student, producing a wrong department for at least one row. The required nested thesis.title is also absent. Duplicate otherwise-visible rows do not create material competing pairings.",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_025"
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "COINCIDENTAL_MATCH_SUSPECTED",
+      "weight": null
+    }
+  ],
+  "feedback": "Output documents match on the primary dataset, but AST filter inspection detects hardcoded document selection via primary keys",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_128"
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_074",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project for address object included only city: \"$address.city\" (omitted zip)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 74."
+  ]
+}

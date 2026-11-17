@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "ARRAY_ORDER_MISMATCH",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "Array contains the same elements in a different order (requireElementOrder: true)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_024"
+}

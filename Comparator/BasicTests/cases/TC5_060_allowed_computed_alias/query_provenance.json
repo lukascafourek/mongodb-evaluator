@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_060_allowed_computed_alias",
+  "taskId": "RULE_COMPUTED_ALIAS_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The computed total has the correct value and uses the explicitly permitted alias permittedTotal.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

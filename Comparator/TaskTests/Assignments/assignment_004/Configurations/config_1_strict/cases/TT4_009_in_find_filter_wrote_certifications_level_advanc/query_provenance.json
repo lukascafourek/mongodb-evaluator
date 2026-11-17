@@ -1,0 +1,11 @@
+{
+  "caseId": "TT4_009",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In find() filter wrote \"certifications.level\": \"Advanced\", \"certifications.score\": { $gte: 85 } without $elemMatch",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 9."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "ORDER_MISMATCH",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "Groups are identical, but order differs on primary key ties (expectedSort)",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_009"
+}

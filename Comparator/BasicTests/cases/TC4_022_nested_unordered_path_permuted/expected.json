@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_ARRAY_ORDER",
+  "caseId": "TC4_022_nested_unordered_path_permuted",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE",
+      "weight": 1,
+      "field": "schedule.labels"
+    }
+  ],
+  "feedback": "Permuting the unordered labels leaves the required step sequence intact."
+}

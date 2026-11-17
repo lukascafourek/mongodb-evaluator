@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_088",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project omitted computed field averageScore (isPrimaryGoal set to false)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 88.",
+    "averageScore is secondary in this profile. Its omission also breaks the sort before the window and changes document membership."
+  ]
+}

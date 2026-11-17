@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_020",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project returned flat fields city: \"$address.city\" and zip: \"$address.zip\" instead of address object",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 20.",
+    "With flattening disabled, address is missing and city/zip are extra. The document root remains an object."
+  ]
+}

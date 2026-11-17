@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_122",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Query written via find() instead of aggregate, omitted document sorting, sorted topScores ascending, and truncated it to 2 elements",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 122."
+  ]
+}

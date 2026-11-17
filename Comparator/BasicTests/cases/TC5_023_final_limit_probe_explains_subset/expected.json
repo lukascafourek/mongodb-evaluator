@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_CONTROLLED_PROBES",
+  "caseId": "TC5_023_final_limit_probe_explains_subset",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "UNEXPECTED_LIMIT",
+      "weight": 0.8,
+      "limitValue": 2
+    }
+  ],
+  "feedback": "Removing the final result limit restores the reference on this snapshot. It does not prove equivalence on all possible data."
+}

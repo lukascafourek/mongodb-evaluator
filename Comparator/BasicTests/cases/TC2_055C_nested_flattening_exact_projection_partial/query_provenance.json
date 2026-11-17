@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_055C_nested_flattening_exact_projection_partial",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "Task15 comparator-level fixture with hand-authored result evidence.",
+  "taskId": "GENERIC_NESTED_FLATTENING"
+}

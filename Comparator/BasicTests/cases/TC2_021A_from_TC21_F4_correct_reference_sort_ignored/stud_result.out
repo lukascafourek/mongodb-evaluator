@@ -1,0 +1,953 @@
+[
+  {
+    "studentNumber": "FEE241271",
+    "firstName": "Veronika",
+    "surname": "Kratochvilova",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-LAW-110",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 95
+      },
+      {
+        "courseCode": "CTU-ETH-130",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 90
+      },
+      {
+        "courseCode": "CTU-PM-200",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 83
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241424",
+    "firstName": "Vaclav",
+    "last name": "Capek",
+    "languages": [
+      "Czech",
+      "English",
+      "German"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-DBS-101",
+        "semester": "2022W",
+        "status": "passed",
+        "grade": "A",
+        "points": 98
+      },
+      {
+        "courseCode": "CTU-MDB-201",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 95
+      },
+      {
+        "courseCode": "CTU-CLD-320",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 91
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241258",
+    "firstName": "Tomas",
+    "surname": "Horak",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-MDB-201",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 97
+      },
+      {
+        "courseCode": "CTU-CLD-320",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 86
+      }
+    ]
+  },
+  {
+    "studentNumber": "FIT240118",
+    "firstName": "Tereza",
+    "surname": "Kucerova",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-WEB-150",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 95
+      },
+      {
+        "courseCode": "CTU-UX-170",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "B",
+        "points": 86
+      },
+      {
+        "courseCode": "CTU-SWE-260",
+        "semester": "2024S",
+        "status": "enrolled",
+        "team": "Blue Lynx"
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241382",
+    "firstName": "Sofie",
+    "surname": "Markova",
+    "languages": [
+      "Czech",
+      "English",
+      "French"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-ETH-130",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 95
+      },
+      {
+        "courseCode": "CTU-LAW-110",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 84
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241225",
+    "firstName": "Sarka",
+    "last name": "Jelinkova",
+    "languages": [
+      "Czech",
+      "English",
+      "French"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-NLP-330",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 92
+      },
+      {
+        "courseCode": "CTU-DSG-290",
+        "semester": "2023S",
+        "status": "passed",
+        "grade": "A",
+        "points": 95
+      },
+      {
+        "courseCode": "CTU-LAW-110",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 81
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241349",
+    "firstName": "Samuel",
+    "surname": "Kovac",
+    "languages": [
+      "Slovak",
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-ML-310",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 93
+      },
+      {
+        "courseCode": "CTU-AI-210",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 91
+      },
+      {
+        "courseCode": "CTU-STA-220",
+        "semester": "2023S",
+        "status": "passed",
+        "grade": "B",
+        "points": 80
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241326",
+    "firstName": "Roman",
+    "surname": "Kopecky",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-CYB-240",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 90
+      },
+      {
+        "courseCode": "CTU-NET-180",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "B",
+        "points": 86
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241374",
+    "firstName": "Richard",
+    "surname": "Benes",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-CLD-320",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 89
+      },
+      {
+        "courseCode": "CTU-NET-180",
+        "semester": "2022W",
+        "status": "passed",
+        "grade": "A",
+        "points": 94
+      },
+      {
+        "courseCode": "CTU-MDB-201",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 85
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241239",
+    "firstName": "Radek",
+    "surname": "Fiala",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-STA-220",
+        "semester": "2023S",
+        "status": "passed",
+        "grade": "A",
+        "points": 98
+      },
+      {
+        "courseCode": "CTU-ML-310",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 84
+      },
+      {
+        "courseCode": "CTU-ETH-130",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 78
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241052",
+    "firstName": "Petr",
+    "last name": "Svoboda",
+    "languages": "English",
+    "enrollments": [
+      {
+        "courseCode": "CTU-ROB-280",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 93
+      },
+      {
+        "courseCode": "CTU-AI-210",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "B",
+        "points": 82
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241103",
+    "firstName": "Ondrej",
+    "surname": "Maly",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-NLP-330",
+        "semester": "2024S",
+        "status": "enrolled",
+        "project": {
+          "title": "Czech news summarizer",
+          "repository": "gitlab.cvut.cz/ondrej/news-summary"
+        }
+      },
+      {
+        "courseCode": "CTU-ML-310",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 90
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241182",
+    "firstName": "Nina",
+    "last name": "Blazkova",
+    "languages": [
+      "Czech",
+      "English",
+      "German"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-DSG-290",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 96
+      },
+      {
+        "courseCode": "CTU-ML-310",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "B",
+        "points": 84
+      },
+      {
+        "courseCode": "CTU-ETH-130",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 97
+      }
+    ]
+  },
+  {
+    "studentNumber": "FIT240141",
+    "firstName": "Michaela",
+    "surname": "Fialova",
+    "languages": [
+      "Czech",
+      "English",
+      "French"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-WEB-150",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 85
+      },
+      {
+        "courseCode": "CTU-SWE-260",
+        "semester": "2024S",
+        "status": "enrolled",
+        "team": "Green Heron"
+      },
+      {
+        "courseCode": "CTU-ETH-130",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 96
+      }
+    ]
+  },
+  {
+    "studentNumber": "FIT240289",
+    "firstName": "Matej",
+    "surname": "Kral",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-SWE-260",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 90
+      },
+      {
+        "courseCode": "CTU-PM-200",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 92
+      },
+      {
+        "courseCode": "CTU-DBS-101",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "B",
+        "points": 81
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241079",
+    "firstName": "Martin",
+    "surname": "Prochazka",
+    "languages": [
+      "Slovak",
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-ML-310",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 88
+      },
+      {
+        "courseCode": "CTU-CLD-320",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 75
+      },
+      {
+        "courseCode": "CTU-NET-180",
+        "semester": "2022W",
+        "status": "passed",
+        "grade": "A",
+        "points": 90
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241246",
+    "firstName": "Marie",
+    "surname": "Dolezalova",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-ETH-130",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 94
+      },
+      {
+        "courseCode": "CTU-LAW-110",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 90
+      },
+      {
+        "courseCode": "CTU-PM-200",
+        "semester": "2024S",
+        "status": "enrolled",
+        "team": "Policy Lab"
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241084",
+    "firstName": "Lucie",
+    "last name": "Horakova",
+    "languages": [
+      "Czech",
+      "English",
+      "Spanish"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-DSG-290",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 94
+      },
+      {
+        "courseCode": "CTU-STA-220",
+        "semester": "2023S",
+        "status": "passed",
+        "grade": "B",
+        "points": 83
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241416",
+    "firstName": "Laura",
+    "surname": "Havlickova",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-NLP-330",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 94
+      },
+      {
+        "courseCode": "CTU-ML-310",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 92
+      },
+      {
+        "courseCode": "CTU-ETH-130",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 80
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241319",
+    "firstName": "Krystof",
+    "surname": "Vlcek",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-MDB-201",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 96
+      },
+      {
+        "courseCode": "CTU-CLD-320",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 90
+      },
+      {
+        "courseCode": "CTU-NLP-330",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 82
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241337",
+    "firstName": "Klara",
+    "last name": "Sedlackova",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-STA-220",
+        "semester": "2023S",
+        "status": "passed",
+        "grade": "A",
+        "points": 92
+      },
+      {
+        "courseCode": "CTU-DSG-290",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 85
+      },
+      {
+        "courseCode": "CTU-LAW-110",
+        "semester": "2024S",
+        "status": "enrolled",
+        "attendance": 80
+      }
+    ]
+  },
+  {
+    "studentNumber": "FIT240211",
+    "firstName": "Karel",
+    "surname": "Hruby",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-SWE-260",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 87
+      },
+      {
+        "courseCode": "CTU-PM-200",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 82
+      },
+      {
+        "courseCode": "CTU-WEB-150",
+        "semester": "2023S",
+        "status": "passed",
+        "grade": "A",
+        "points": 93
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241096",
+    "firstName": "Jakub",
+    "surname": "Nemec",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-CYB-240",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 81
+      },
+      {
+        "courseCode": "CTU-NET-180",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 92
+      },
+      {
+        "courseCode": "CTU-LAW-110",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "C",
+        "points": 74
+      }
+    ]
+  },
+  {
+    "studentNumber": "FIT240277",
+    "firstName": "Ivana",
+    "surname": "Ruzickova",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-UX-170",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 93
+      },
+      {
+        "courseCode": "CTU-ROB-280",
+        "semester": "2024S",
+        "status": "enrolled",
+        "attendance": 85
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241176",
+    "firstName": "Filip",
+    "surname": "Toman",
+    "languages": [
+      "Czech",
+      "English",
+      "Polish"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-CLD-320",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 95
+      },
+      {
+        "courseCode": "CTU-MDB-201",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 94
+      },
+      {
+        "courseCode": "CTU-NET-180",
+        "semester": "2022W",
+        "status": "passed",
+        "grade": "B",
+        "points": 79
+      }
+    ]
+  },
+  {
+    "studentNumber": "FIT240264",
+    "firstName": "David",
+    "last name": "Svoboda",
+    "languages": "English",
+    "enrollments": [
+      {
+        "courseCode": "CTU-WEB-150",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 91
+      },
+      {
+        "courseCode": "CTU-SWE-260",
+        "semester": "2024S",
+        "status": "enrolled",
+        "team": "Silver Foxes"
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241391",
+    "firstName": "Daniel",
+    "surname": "Vesely",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-NET-180",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 92
+      },
+      {
+        "courseCode": "CTU-CYB-240",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 83
+      },
+      {
+        "courseCode": "CTU-IOT-270",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 77
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241115",
+    "firstName": "Barbora",
+    "last name": "Simkova",
+    "languages": [
+      "Czech",
+      "English",
+      "Italian"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-DBS-101",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 92
+      },
+      {
+        "courseCode": "CTU-MDB-201",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 86
+      },
+      {
+        "courseCode": "CTU-PM-200",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "A",
+        "points": 91
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241037",
+    "firstName": "Anna",
+    "surname": "Novakova",
+    "languages": [
+      "Czech",
+      "English",
+      "German"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-DBS-101",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "B",
+        "points": 84,
+        "attempts": 1
+      },
+      {
+        "courseCode": "CTU-MDB-201",
+        "semester": "2024S",
+        "status": "enrolled",
+        "attendance": 92
+      },
+      {
+        "courseCode": "CTU-STA-220",
+        "semester": "2023S",
+        "status": "passed",
+        "grade": "A",
+        "points": 91
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241288",
+    "firstName": "Alena",
+    "surname": "Bartosova",
+    "languages": [
+      "Czech",
+      "English",
+      "German"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-MTH-120",
+        "semester": "2022W",
+        "status": "passed",
+        "grade": "A",
+        "points": 97
+      },
+      {
+        "courseCode": "CTU-STA-220",
+        "semester": "2023S",
+        "status": "passed",
+        "grade": "A",
+        "points": 94
+      },
+      {
+        "courseCode": "CTU-ML-310",
+        "semester": "2024W",
+        "status": "enrolled",
+        "attendance": 87
+      }
+    ]
+  },
+  {
+    "studentNumber": "FIT240301",
+    "firstName": "Adela",
+    "last name": "Sykorova",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-UX-170",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 97
+      },
+      {
+        "courseCode": "CTU-WEB-150",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "B",
+        "points": 82
+      }
+    ]
+  },
+  {
+    "studentNumber": "FEE241190",
+    "firstName": "Adam",
+    "surname": "Zelenka",
+    "languages": [
+      "Czech",
+      "English"
+    ],
+    "enrollments": [
+      {
+        "courseCode": "CTU-IOT-270",
+        "semester": "2023W",
+        "status": "passed",
+        "grade": "A",
+        "points": 91
+      },
+      {
+        "courseCode": "CTU-CYB-240",
+        "semester": "2024S",
+        "status": "enrolled",
+        "attendance": 78
+      },
+      {
+        "courseCode": "CTU-PM-200",
+        "semester": "2024S",
+        "status": "passed",
+        "grade": "C",
+        "points": 71
+      }
+    ]
+  }
+]

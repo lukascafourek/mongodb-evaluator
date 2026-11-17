@@ -1,0 +1,14 @@
+{
+  "taskId": "F2_T2_ARRAY_ORDER_A",
+  "caseId": "TC2_044A_array_order_mismatch_respected",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "ARRAY_ORDER_MISMATCH",
+      "path": "$.assessment.components",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but ARRAY_ORDER_MISMATCH: array order differs at `$.assessment.components` where the comparison rule requires order."
+}

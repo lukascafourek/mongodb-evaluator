@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_037_contradictory_command_policy",
+  "taskId": "RULE_CONFIGURATION",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "configuration control",
+  "controlledDifference": "The same group operator is both required and forbidden by the configuration.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

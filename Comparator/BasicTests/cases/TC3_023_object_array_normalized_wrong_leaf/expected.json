@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_OBJECT_WRAPPER",
+  "caseId": "TC3_023_object_array_normalized_wrong_leaf",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "thesis.title"
+    }
+  ],
+  "feedback": "The array is normalized to an object, but thesis.title has the wrong value."
+}

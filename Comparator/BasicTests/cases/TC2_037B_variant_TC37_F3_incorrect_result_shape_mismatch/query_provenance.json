@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_037B_variant_TC37_F3_incorrect_result_shape_mismatch",
+  "taskId": "F3_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result shape flaw",
+  "controlledDifference": "The student returns an example matching subject instead of a numeric count.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC37_F3_incorrect_result_shape_mismatch",
+  "sourceTaskId": "F3"
+}

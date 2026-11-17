@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_113",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Added field phone: 1, flattened address into city/zip, but omitted required field email and named averageScore as bodovyPrumer",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 113.",
+    "The intentionally disallowed bodovyPrumer alias is used for both projection and the pre-window sort. The updated .out reflects that alias."
+  ]
+}

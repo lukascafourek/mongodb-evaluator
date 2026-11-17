@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_JOIN",
+  "caseId": "TC4_041_joined_array_member_missing",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "weight": 0.8,
+      "field": "courses"
+    }
+  ],
+  "feedback": "A limit inside the lookup truncates the required joined array."
+}

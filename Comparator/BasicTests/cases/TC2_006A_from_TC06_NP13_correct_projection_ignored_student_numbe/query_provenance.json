@@ -1,0 +1,13 @@
+{
+  "caseId": "TC2_006A_from_TC06_NP13_correct_projection_ignored_student_numbe",
+  "taskId": "NP13_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The student returns only visible student identifiers for an unprojected task; this is accepted because output fields are not specified.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "This case intentionally uses an unprojected task text so projection.mode=ignore is consistent with the assignment."
+  ],
+  "sourceCaseId": "TC06_NP13_correct_projection_ignored_student_numbers_only",
+  "sourceTaskId": "NP13"
+}

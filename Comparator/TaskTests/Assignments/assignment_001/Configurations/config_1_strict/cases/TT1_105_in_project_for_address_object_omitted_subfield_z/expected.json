@@ -1,0 +1,17 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "weight": 0.3
+    }
+  ],
+  "feedback": "Partially returned nested object combined with a missing secondary computed field",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_105"
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_052A_primary_computed_field_missing",
+  "taskId": "GENERIC_GAP_PRIMARY_COMPUTED",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level primary computed field case",
+  "controlledDifference": "Missing primary computed field is a hard failure.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

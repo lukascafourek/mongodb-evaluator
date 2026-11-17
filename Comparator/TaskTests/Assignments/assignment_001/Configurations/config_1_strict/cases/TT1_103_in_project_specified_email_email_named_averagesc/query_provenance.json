@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_103",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project specified Email: \"$email\", named averageScore as prumer, and named totalCredits as celkemKreditu",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 103.",
+    "Strict aliases are disabled. The primary computation and email are missing under their required names, and sorting before the window uses the missing averageScore."
+  ]
+}

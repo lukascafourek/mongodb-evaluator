@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_GROUPING",
+  "caseId": "TC3_039_composite_group_key_incomplete",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_GROUPING",
+      "weight": 0,
+      "missingKey": "semester"
+    }
+  ],
+  "feedback": "Omitting semester from the group key merges two required groups."
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "username": "veselal",
+    "email": "lucie.vesela@fel.cvut.cz",
+    "address": {
+      "city": "Hradec Králové",
+      "zip": "50002"
+    },
+    "topScores": [
+      78,
+      74,
+      72
+    ],
+    "averageScore": 73.5,
+    "totalCredits": 105
+  },
+  {
+    "username": "cernyk",
+    "email": "karel.cerny@fel.cvut.cz",
+    "address": {
+      "city": "Olomouc",
+      "zip": "77900"
+    },
+    "topScores": [
+      83,
+      82,
+      80
+    ],
+    "averageScore": 78.33333333333333,
+    "totalCredits": 140
+  },
+  {
+    "username": "dvorakm",
+    "email": "martin.dvorak@fel.cvut.cz",
+    "address": {
+      "city": "Plzeň",
+      "zip": "30100"
+    },
+    "topScores": [
+      88,
+      82,
+      79
+    ],
+    "averageScore": 80.5,
+    "totalCredits": 110
+  },
+  {
+    "username": "horakm",
+    "email": "michal.horak@fel.cvut.cz",
+    "address": {
+      "city": "Brno",
+      "zip": "60200"
+    },
+    "topScores": [
+      90,
+      85,
+      80
+    ],
+    "averageScore": 85.0,
+    "totalCredits": 85
+  },
+  {
+    "username": "novakj",
+    "email": "jan.novak@fel.cvut.cz",
+    "address": {
+      "city": "Brno",
+      "zip": "60200"
+    },
+    "topScores": [
+      90,
+      85,
+      80
+    ],
+    "averageScore": 85.0,
+    "totalCredits": 85
+  }
+]

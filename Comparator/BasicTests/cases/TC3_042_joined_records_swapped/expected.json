@@ -1,0 +1,41 @@
+{
+  "taskId": "RULE_JOIN",
+  "caseId": "TC3_042_joined_records_swapped",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "course.code",
+      "path": "$[id=stu-2024-020].course.code",
+      "expected": "CTU-MDB-201",
+      "actual": "CTU-DBS-101"
+    },
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "course.code",
+      "path": "$[id=stu-2024-040].course.code",
+      "expected": "CTU-DBS-101",
+      "actual": "CTU-MDB-201"
+    },
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "course.title",
+      "path": "$[id=stu-2024-020].course.title",
+      "expected": "MongoDB and Document Databases",
+      "actual": "Database Systems"
+    },
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "course.title",
+      "path": "$[id=stu-2024-040].course.title",
+      "expected": "Database Systems",
+      "actual": "MongoDB and Document Databases"
+    }
+  ],
+  "feedback": "The joined courses are attached to the wrong primary documents."
+}

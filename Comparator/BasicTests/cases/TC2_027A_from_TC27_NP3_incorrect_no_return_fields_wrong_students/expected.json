@@ -1,0 +1,13 @@
+{
+  "taskId": "NP3_T2A",
+  "caseId": "TC2_027A_from_TC27_NP3_incorrect_no_return_fields_wrong_students",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_DOCUMENT_SET: the visible top-level row set does not match the expected result."
+}

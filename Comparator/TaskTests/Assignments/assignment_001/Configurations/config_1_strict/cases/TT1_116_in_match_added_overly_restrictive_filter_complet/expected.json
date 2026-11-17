@@ -1,0 +1,21 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0.0
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    },
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "Combination of a severe filtering error (missing documents) and two partial projection errors",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_116"
+}

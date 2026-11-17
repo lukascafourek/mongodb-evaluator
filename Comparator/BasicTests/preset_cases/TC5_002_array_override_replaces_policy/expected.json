@@ -1,0 +1,171 @@
+{
+  "taskId": "RULE_PRESET_ARRAY_REPLACEMENT",
+  "caseId": "TC5_002_array_override_replaces_policy",
+  "schemaValid": true,
+  "semanticValid": true,
+  "resolvedConfig": {
+    "projection": {
+      "mode": "exactReferenceShape",
+      "excludeComputedFields": true,
+      "allowFlattenedNestedObjects": false,
+      "flattenedLeafMatching": "byLeafNameAndValue",
+      "flattenedMapping": {},
+      "paths": {}
+    },
+    "order": {
+      "mode": "matchReferenceOrder",
+      "fields": [],
+      "tiePolicy": "ignoreUnspecifiedTies",
+      "evidenceFile": null
+    },
+    "computedFields": [],
+    "arrays": {
+      "defaultOrder": "respect",
+      "defaultCompleteness": "exact",
+      "paths": {}
+    },
+    "window": {
+      "mode": "none",
+      "limit": null,
+      "skip": null,
+      "allowUnexpectedLimitAsPartial": false,
+      "allowUnexpectedSkipAsPartial": false,
+      "requireLimitOperator": false,
+      "referenceResultIsWindowed": false,
+      "fullReferenceFile": null,
+      "tiePolicy": "allowBoundaryTies"
+    },
+    "policy": {
+      "requiredCommands": [],
+      "forbiddenCommands": [
+        "deleteMany"
+      ],
+      "commandDetection": "structural",
+      "requireEffectiveCommands": false
+    },
+    "scalar": {
+      "acceptSingleNumericFieldDocument": false,
+      "acceptSingleElementArrayWithNumericField": false
+    },
+    "normalization": {
+      "singleElementObjectArrays": []
+    },
+    "fieldTypes": {},
+    "grouping": {
+      "keyFields": []
+    },
+    "strings": {
+      "mode": "binary"
+    },
+    "input": {
+      "format": "auto",
+      "preserveBsonTypes": true,
+      "unknownNumericType": "reviewWhenMaterial",
+      "unsafeIntegerPolicy": "rejectLossyInput"
+    },
+    "scoring": {
+      "aggregationMode": "productIssueWeights",
+      "roundingDecimals": 3,
+      "suppressDuplicateCauses": true,
+      "weights": {}
+    },
+    "matching": {
+      "documentKeyFields": [],
+      "fallback": "commonVisibleFields",
+      "ambiguityPolicy": "reviewMaterialDifferences",
+      "preserveMultiplicity": true
+    },
+    "regularFields": {},
+    "fieldDefaults": {
+      "regularField": {
+        "required": true,
+        "missingWeight": 0.5,
+        "wrongValueSeverity": "SEVERE",
+        "wrongValueWeight": 0
+      },
+      "arrayField": {
+        "order": "respect",
+        "completeness": "exact",
+        "requireUniqueElements": false,
+        "allowEmptySubset": true,
+        "subsetWeight": 0.8,
+        "extraWeight": 0.8
+      },
+      "computedField": {
+        "role": "secondary",
+        "dataType": "auto",
+        "numericTolerance": 0,
+        "roundingTolerance": 0,
+        "allowDifferentName": false,
+        "allowedAliases": [],
+        "missingWeight": 0.3,
+        "wrongValueWeight": 0.3,
+        "requireDerivedValue": false
+      }
+    },
+    "inference": {
+      "enabled": false,
+      "sources": [
+        "referenceResult",
+        "referenceQueryAst"
+      ],
+      "onInsufficientEvidence": "needsReview",
+      "inferWindow": false,
+      "inferOrder": false,
+      "inferComputedFields": false
+    },
+    "analysis": {
+      "fieldLineage": true,
+      "coincidentalMatchPolicy": "reviewWithEvidence",
+      "sandboxProbing": {
+        "enabled": false,
+        "readOnly": true,
+        "timeoutMs": 5000,
+        "maxDocuments": 10000,
+        "onUnavailable": "needsReview",
+        "allowedTransformations": [
+          "removeFinalLimit",
+          "removeFinalSkip"
+        ],
+        "requireSameSnapshot": true,
+        "requireCompleteResults": true
+      },
+      "queryLanguage": "mongodb.js",
+      "unsupportedSyntax": "reviewWhenRequired"
+    },
+    "nondeterminism": {
+      "mode": "manualReview",
+      "operators": [
+        "$sample",
+        "$rand"
+      ]
+    },
+    "evaluation": {
+      "mode": "singleDataset",
+      "datasetField": "datasetId",
+      "resultField": "rows",
+      "datasets": [],
+      "aggregation": "allMustPass"
+    },
+    "output": {
+      "profile": "extended",
+      "includeSummary": true,
+      "includeEvidence": true,
+      "feedbackLanguage": "en",
+      "llmAdvisory": false,
+      "feedbackMode": "issueMessages"
+    },
+    "numeric": {
+      "double": {
+        "absoluteTolerance": 1e-12,
+        "relativeTolerance": 1e-12
+      },
+      "integerTolerance": 0,
+      "decimalMode": "exactUnlessConfigured",
+      "nonFiniteMode": "sameTypedValue"
+    },
+    "taskId": "RULE_PRESET_ARRAY_REPLACEMENT",
+    "preset": "DEFAULT_STRICT"
+  },
+  "feedback": "A task-level forbidden-command list replaces the preset list instead of appending to it."
+}

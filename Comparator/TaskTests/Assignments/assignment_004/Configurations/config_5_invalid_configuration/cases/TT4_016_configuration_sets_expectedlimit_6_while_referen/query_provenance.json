@@ -1,0 +1,12 @@
+{
+  "caseId": "TT4_016",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Configuration sets expectedLimit: 6 (while reference query has .limit(4)), documentKeyFields: [\"personalNumber\"], and find in both mandatory and forbiddenCommands",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 16.",
+    "The shared fifth configuration has missing required reference fields/keys and contradictory command requirements. The reference query itself remains valid. Historical individual configuration/reference faults are retained in the description, not injected into this shared reference."
+  ]
+}

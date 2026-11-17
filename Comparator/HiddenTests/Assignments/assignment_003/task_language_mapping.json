@@ -1,0 +1,12 @@
+{
+  "assignmentId": "assignment_003",
+  "studentFacingTerms": {
+    "subjects worth at least five credits": "credits >= 5",
+    "faculty": "faculty",
+    "number of matching subjects": "subjectCount",
+    "total number of credits": "totalCredits",
+    "highest total number of credits to lowest": "sort totalCredits descending",
+    "alphabetically by faculty name": "sort faculty ascending"
+  },
+  "note": "This mapping is documentation only and must not be used by comparator logic."
+}

@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_NULL_MISSING",
+  "caseId": "TC4_006_nested_null_omitted",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5,
+      "field": "profile.nickname"
+    }
+  ],
+  "feedback": "The student omits a required nested field whose reference value is null."
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_005",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project for topScores used $maxN: { input: \"$scores\", n: 3 } instead of $slice and $sortArray",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 5."
+  ]
+}

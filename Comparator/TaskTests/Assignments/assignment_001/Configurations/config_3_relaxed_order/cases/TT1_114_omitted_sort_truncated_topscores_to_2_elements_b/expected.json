@@ -1,0 +1,21 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.3
+    },
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "weight": 0.3
+    },
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "Both computations are secondary in this profile. The shortened array receives partial credit; document ordering is ignored.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_114"
+}

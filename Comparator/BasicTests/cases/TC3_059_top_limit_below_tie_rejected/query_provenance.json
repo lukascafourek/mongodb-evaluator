@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_059_top_limit_below_tie_rejected",
+  "taskId": "RULE_WINDOW_TIES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A lower-ranked document is not an acceptable substitute for a document at the top-limit boundary.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

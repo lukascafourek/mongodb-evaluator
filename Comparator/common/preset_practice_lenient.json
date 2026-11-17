@@ -1,0 +1,162 @@
+{
+  "presetId": "PRACTICE_LENIENT",
+  "description": "Practice profile with optional projection and unordered output. Nonempty array subsets are accepted, while wrong values, forbidden operations and material ambiguity retain their meaning. Numeric type evidence and automatic Double tolerance apply to every profile.",
+  "projection": {
+    "mode": "ignore",
+    "excludeComputedFields": true,
+    "allowFlattenedNestedObjects": true,
+    "flattenedLeafMatching": "byLeafNameAndValue",
+    "flattenedMapping": {},
+    "paths": {}
+  },
+  "order": {
+    "mode": "ignore",
+    "fields": [],
+    "tiePolicy": "ignoreUnspecifiedTies",
+    "evidenceFile": null
+  },
+  "computedFields": [],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "allowSubset",
+    "paths": {}
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false,
+    "requireLimitOperator": false,
+    "referenceResultIsWindowed": false,
+    "fullReferenceFile": null,
+    "tiePolicy": "allowBoundaryTies"
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": [],
+    "commandDetection": "structural",
+    "requireEffectiveCommands": false
+  },
+  "scalar": {
+    "acceptSingleNumericFieldDocument": false,
+    "acceptSingleElementArrayWithNumericField": false
+  },
+  "normalization": {
+    "singleElementObjectArrays": []
+  },
+  "fieldTypes": {},
+  "grouping": {
+    "keyFields": []
+  },
+  "strings": {
+    "mode": "binary"
+  },
+  "input": {
+    "format": "auto",
+    "preserveBsonTypes": true,
+    "unknownNumericType": "reviewWhenMaterial",
+    "unsafeIntegerPolicy": "rejectLossyInput"
+  },
+  "scoring": {
+    "aggregationMode": "productIssueWeights",
+    "roundingDecimals": 3,
+    "suppressDuplicateCauses": true,
+    "weights": {}
+  },
+  "matching": {
+    "documentKeyFields": [],
+    "fallback": "commonVisibleFields",
+    "ambiguityPolicy": "reviewMaterialDifferences",
+    "preserveMultiplicity": true
+  },
+  "regularFields": {},
+  "fieldDefaults": {
+    "regularField": {
+      "required": true,
+      "missingWeight": 0.5,
+      "wrongValueSeverity": "SEVERE",
+      "wrongValueWeight": 0.0
+    },
+    "arrayField": {
+      "order": "ignore",
+      "completeness": "allowSubset",
+      "requireUniqueElements": false,
+      "allowEmptySubset": false,
+      "subsetWeight": 0.8,
+      "extraWeight": 0.8
+    },
+    "computedField": {
+      "role": "secondary",
+      "dataType": "auto",
+      "numericTolerance": 0,
+      "roundingTolerance": 0,
+      "allowDifferentName": true,
+      "allowedAliases": [],
+      "missingWeight": 0.3,
+      "wrongValueWeight": 0.3,
+      "requireDerivedValue": false
+    }
+  },
+  "inference": {
+    "enabled": false,
+    "sources": [
+      "referenceResult",
+      "referenceQueryAst"
+    ],
+    "onInsufficientEvidence": "needsReview",
+    "inferWindow": false,
+    "inferOrder": false,
+    "inferComputedFields": false
+  },
+  "analysis": {
+    "fieldLineage": true,
+    "coincidentalMatchPolicy": "reviewWithEvidence",
+    "sandboxProbing": {
+      "enabled": false,
+      "readOnly": true,
+      "timeoutMs": 5000,
+      "maxDocuments": 10000,
+      "onUnavailable": "needsReview",
+      "allowedTransformations": [
+        "removeFinalLimit",
+        "removeFinalSkip"
+      ],
+      "requireSameSnapshot": true,
+      "requireCompleteResults": true
+    },
+    "queryLanguage": "mongodb.js",
+    "unsupportedSyntax": "reviewWhenRequired"
+  },
+  "nondeterminism": {
+    "mode": "manualReview",
+    "operators": [
+      "$sample",
+      "$rand"
+    ]
+  },
+  "evaluation": {
+    "mode": "singleDataset",
+    "datasetField": "datasetId",
+    "resultField": "rows",
+    "datasets": [],
+    "aggregation": "allMustPass"
+  },
+  "output": {
+    "profile": "extended",
+    "includeSummary": true,
+    "includeEvidence": true,
+    "feedbackLanguage": "en",
+    "llmAdvisory": false,
+    "feedbackMode": "issueMessages"
+  },
+  "numeric": {
+    "double": {
+      "absoluteTolerance": 1e-12,
+      "relativeTolerance": 1e-12
+    },
+    "integerTolerance": 0,
+    "decimalMode": "exactUnlessConfigured",
+    "nonFiniteMode": "sameTypedValue"
+  }
+}

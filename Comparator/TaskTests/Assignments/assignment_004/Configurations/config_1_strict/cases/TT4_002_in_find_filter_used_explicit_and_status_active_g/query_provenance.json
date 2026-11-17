@@ -1,0 +1,11 @@
+{
+  "caseId": "TT4_002",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In find() filter used explicit $and: [{ status: \"active\" }, { gpa: { $lte: 2.0 } }, { certifications: { $elemMatch: ... } }] and nested projection contact: { city: 1, zip: 1 }",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 2."
+  ]
+}

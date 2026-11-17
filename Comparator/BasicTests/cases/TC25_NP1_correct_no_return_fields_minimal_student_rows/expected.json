@@ -1,0 +1,13 @@
+{
+  "taskId": "NP1",
+  "caseId": "TC25_NP1_correct_no_return_fields_minimal_student_rows",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The visible result matches the expected output under the non-strict projection rule. The task did not specify which details had to be returned, so ordinary projection differences are accepted."
+}

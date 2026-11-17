@@ -1,0 +1,12 @@
+{
+  "caseId": "TT3_024",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Omitted filter \"thesis.status\": \"approved\", left thesis as a 1-element array, and omitted _id: 0 in $project",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 24.",
+    "The omitted approval filter changes membership. thesis has the wrong nested type and _id is extra."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "taskId": "RULE_SCORING",
+  "caseId": "TC3_047_multiple_partial_issues_minimum_weight",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5,
+      "field": "city"
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8,
+      "field": "debug"
+    }
+  ],
+  "feedback": "Missing and extra fields are reported separately; the lower issue weight determines the result."
+}

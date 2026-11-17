@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_GAP_ARRAY_OBJECT_SHAPE",
+  "caseId": "TC2_050A_array_object_missing_subfield",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_DOCUMENT_SET: the visible top-level row set does not match the expected result."
+}

@@ -1,0 +1,14 @@
+{
+  "caseId": "TT3_022",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Left thesis as a 1-element array [{ title, supervisor }], omitted $sortArray on reviewScores, and omitted secondary sort username: 1",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 22.",
+    "thesis has the wrong nested type, reviewScores has the wrong order and document tie ordering differs.",
+    "The output document order is not guaranteed (or contains unresolved sort ties); exact .out comparison is not reproducible."
+  ],
+  "fixtureCheckPolicy": "skipNondeterministic"
+}

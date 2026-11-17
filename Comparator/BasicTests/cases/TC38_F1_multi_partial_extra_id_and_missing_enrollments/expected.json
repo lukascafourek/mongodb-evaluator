@@ -1,0 +1,21 @@
+{
+  "taskId": "F1",
+  "caseId": "TC38_F1_multi_partial_extra_id_and_missing_enrollments",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "_id",
+      "path": "$[*]._id",
+      "weight": 0.8
+    },
+    {
+      "code": "MISSING_FIELD",
+      "field": "enrollments",
+      "path": "$[*].enrollments",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The correct students were returned, but the result has multiple projection issues: it includes the extra field `_id` and omits the course participation records. Remove `_id` and include the required participation records."
+}

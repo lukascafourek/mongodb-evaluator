@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_041_joined_array_member_missing",
+  "taskId": "RULE_JOIN",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A limit inside the lookup truncates the required joined array.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

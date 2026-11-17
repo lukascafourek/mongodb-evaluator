@@ -1,0 +1,28 @@
+{
+  "taskId": "A2",
+  "caseId": "TC41_A2_multi_partial_wrong_average_wrong_order_extra_id",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "field": "averageCredits",
+      "path": "$[faculty='Faculty of Electrical Engineering'].averageCredits",
+      "expected": 4.5,
+      "actual": 4,
+      "weight": 0.3
+    },
+    {
+      "code": "ORDER_MISMATCH",
+      "path": "$",
+      "weight": 0.8
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "field": "_id",
+      "path": "$[*]._id",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The academic-unit rows are correct, but several details are wrong: one computed average is truncated instead of rounded, the rows are not in the required order, and `_id` is included as an extra field. Fix the average calculation, output order, and projection."
+}

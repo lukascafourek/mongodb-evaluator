@@ -1,0 +1,9 @@
+{
+  "caseId": "TC23_A5_correct_reference_sort_ignored",
+  "taskId": "A5",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Same grouping as reference, but result rows sorted in the opposite order; the task does not require order.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

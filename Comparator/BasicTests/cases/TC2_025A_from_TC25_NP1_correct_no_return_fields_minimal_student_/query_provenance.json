@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_025A_from_TC25_NP1_correct_no_return_fields_minimal_student_",
+  "taskId": "NP1_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The student returns a smaller visible shape for the same matching students.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC25_NP1_correct_no_return_fields_minimal_student_rows",
+  "sourceTaskId": "NP1"
+}

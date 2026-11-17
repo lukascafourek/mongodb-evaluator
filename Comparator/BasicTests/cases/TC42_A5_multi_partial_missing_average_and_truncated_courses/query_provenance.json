@@ -1,0 +1,12 @@
+{
+  "studentQueryKind": "multi-error aggregation output flaw",
+  "controlledDifferences": [
+    "omits averageCredits computed field",
+    "slices the generated courses array"
+  ],
+  "caseId": "TC42_A5_multi_partial_missing_average_and_truncated_courses",
+  "taskId": "A5",
+  "referenceQuerySolvesTask": true,
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

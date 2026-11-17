@@ -1,0 +1,14 @@
+{
+  "studentQueryKind": "multi-error projection flaw",
+  "controlledDifferences": [
+    "forgot to exclude _id",
+    "omitted course participation records"
+  ],
+  "caseId": "TC2_038B_variant_TC38_F1_multi_partial_extra_id_and_missing_enrol",
+  "taskId": "F1_T2B",
+  "referenceQuerySolvesTask": true,
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC38_F1_multi_partial_extra_id_and_missing_enrollments",
+  "sourceTaskId": "F1"
+}

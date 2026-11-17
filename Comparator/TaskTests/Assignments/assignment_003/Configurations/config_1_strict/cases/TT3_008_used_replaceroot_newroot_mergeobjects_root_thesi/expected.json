@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Merging primary and joined documents overwrote student's department ('Computer Science' -> 'Cybernetics' for dvorakm, severity: PARTIAL)",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_008"
+}

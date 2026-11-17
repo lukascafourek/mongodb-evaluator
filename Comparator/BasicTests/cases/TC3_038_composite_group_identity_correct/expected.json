@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_GROUPING",
+  "caseId": "TC3_038_composite_group_identity_correct",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "The complete department and semester key preserves the correct groups."
+}

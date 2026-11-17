@@ -1,0 +1,10 @@
+[
+  {
+    "faculty": "Faculty of Electrical Engineering",
+    "subjectCount": 10
+  },
+  {
+    "faculty": "Faculty of Information Technology",
+    "subjectCount": 2
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_043_two_computed_field_candidates",
+  "taskId": "RULE_AMBIGUITY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Two renamed fields have the expected computed value, so the field mapping is ambiguous.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,16 @@
+{
+  "taskId": "NP9_T2_SKIP_B",
+  "caseId": "TC2_045B_unexpected_skip_partial_multi",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "UNEXPECTED_SKIP",
+      "weight": 0.8,
+      "expectedCount": 5,
+      "actualCount": 4,
+      "skipValue": 1
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but UNEXPECTED_SKIP: an unexpected skip removed expected rows (expected 5, got 4) (skip 1)."
+}

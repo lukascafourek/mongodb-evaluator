@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_ARRAY_UNIQUENESS",
+  "caseId": "TC3_011_unique_array_correct",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE",
+      "weight": 1,
+      "field": "items"
+    }
+  ],
+  "feedback": "The array contains each required value once; element order is ignored."
+}

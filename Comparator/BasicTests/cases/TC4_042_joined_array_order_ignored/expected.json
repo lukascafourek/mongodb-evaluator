@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_JOIN",
+  "caseId": "TC4_042_joined_array_order_ignored",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "Reversing the complete joined array is accepted when its element order is ignored."
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_005_integer_count_exact",
+  "taskId": "RULE_NUMERIC",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "identical to reference",
+  "controlledDifference": "The computed count matches the reference with zero numeric tolerance.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

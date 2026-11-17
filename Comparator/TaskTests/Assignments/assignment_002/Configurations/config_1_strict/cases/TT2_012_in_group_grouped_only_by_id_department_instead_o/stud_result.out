@@ -1,0 +1,49 @@
+[
+  {
+    "creditSummary": {
+      "totalCredits": 24,
+      "maxCourseCredits": 6
+    },
+    "uniqueStudents": [
+      "cernyk",
+      "dvorakm"
+    ],
+    "averageGrade": 1.5,
+    "enrollmentCount": 4
+  },
+  {
+    "creditSummary": {
+      "totalCredits": 26,
+      "maxCourseCredits": 6
+    },
+    "uniqueStudents": [
+      "horakm",
+      "novakj",
+      "svobodap"
+    ],
+    "averageGrade": 1.8,
+    "enrollmentCount": 5
+  },
+  {
+    "creditSummary": {
+      "totalCredits": 9,
+      "maxCourseCredits": 5
+    },
+    "uniqueStudents": [
+      "kralj"
+    ],
+    "averageGrade": 2.75,
+    "enrollmentCount": 2
+  },
+  {
+    "creditSummary": {
+      "totalCredits": 5,
+      "maxCourseCredits": 5
+    },
+    "uniqueStudents": [
+      "pokornat"
+    ],
+    "averageGrade": 3.0,
+    "enrollmentCount": 1
+  }
+]

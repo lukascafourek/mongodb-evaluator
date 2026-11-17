@@ -1,0 +1,11 @@
+{
+  "caseId": "TC4_049_random_sample_manual_review",
+  "taskId": "RULE_NONDETERMINISM",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "identical to reference",
+  "controlledDifference": "Independent one-row samples from three eligible students may return different IDs; the configured nondeterminism policy requests manual review.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The result files illustrate possible outcomes of independent random samples."
+  ]
+}

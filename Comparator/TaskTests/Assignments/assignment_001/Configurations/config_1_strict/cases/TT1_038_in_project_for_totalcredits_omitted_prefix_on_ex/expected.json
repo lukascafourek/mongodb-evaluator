@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "INVALID_QUERY",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Computed field has a null value due to an invalid field reference in the expression",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_038"
+}

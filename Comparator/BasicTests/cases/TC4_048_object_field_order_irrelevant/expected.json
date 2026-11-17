@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_OUTPUT_SHAPE",
+  "caseId": "TC4_048_object_field_order_irrelevant",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "Reordering object fields at both levels preserves the required result shape and values."
+}

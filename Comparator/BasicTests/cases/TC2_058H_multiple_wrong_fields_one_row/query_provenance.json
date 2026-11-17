@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_058H_multiple_wrong_fields_one_row",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "M2 comparator-level fixture for deterministic wrong field value diagnostics.",
+  "taskId": "GENERIC_WRONG_FIELD_VALUE"
+}

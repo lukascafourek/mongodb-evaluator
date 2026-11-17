@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_PROJECTION_PATH_PRECEDENCE",
+  "caseId": "TC5_047_nested_relaxed_leaf_overrides_strict",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1,
+      "field": "profile.debug"
+    }
+  ],
+  "feedback": "The explicitly relaxed profile.debug path permits a local extra field under an otherwise strict profile object."
+}

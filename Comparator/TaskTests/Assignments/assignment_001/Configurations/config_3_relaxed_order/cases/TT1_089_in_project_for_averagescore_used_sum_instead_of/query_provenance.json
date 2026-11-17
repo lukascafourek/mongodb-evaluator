@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_089",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project for averageScore used $sum instead of $avg (isPrimaryGoal set to false)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 89.",
+    "averageScore is secondary, but sorting by the incorrect sum changes the selected document set."
+  ]
+}

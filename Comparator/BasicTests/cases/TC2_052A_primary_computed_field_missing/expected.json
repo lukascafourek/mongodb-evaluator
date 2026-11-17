@@ -1,0 +1,15 @@
+{
+  "taskId": "GENERIC_GAP_PRIMARY_COMPUTED",
+  "caseId": "TC2_052A_primary_computed_field_missing",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "field": "totalCredits",
+      "path": "$[faculty='FIT'].totalCredits",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because MISSING_COMPUTED_FIELD: configured computed field `totalCredits` is missing at `$[faculty='FIT'].totalCredits`."
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "courseCode": "CTU-ETH-130",
+    "passedCount": 8
+  },
+  {
+    "courseCode": "CTU-CLD-320",
+    "passedCount": 7
+  },
+  {
+    "courseCode": "CTU-LAW-110",
+    "passedCount": 7
+  },
+  {
+    "courseCode": "CTU-MDB-201",
+    "passedCount": 7
+  },
+  {
+    "courseCode": "CTU-ML-310",
+    "passedCount": 7
+  },
+  {
+    "courseCode": "CTU-NET-180",
+    "passedCount": 7
+  },
+  {
+    "courseCode": "CTU-STA-220",
+    "passedCount": 7
+  },
+  {
+    "courseCode": "CTU-PM-200",
+    "passedCount": 6
+  },
+  {
+    "courseCode": "CTU-CYB-240",
+    "passedCount": 5
+  },
+  {
+    "courseCode": "CTU-DBS-101",
+    "passedCount": 5
+  },
+  {
+    "courseCode": "CTU-SWE-260",
+    "passedCount": 5
+  },
+  {
+    "courseCode": "CTU-WEB-150",
+    "passedCount": 5
+  },
+  {
+    "courseCode": "CTU-DSG-290",
+    "passedCount": 4
+  },
+  {
+    "courseCode": "CTU-IOT-270",
+    "passedCount": 4
+  },
+  {
+    "courseCode": "CTU-MTH-120",
+    "passedCount": 4
+  },
+  {
+    "courseCode": "CTU-NLP-330",
+    "passedCount": 4
+  },
+  {
+    "courseCode": "CTU-AI-210",
+    "passedCount": 3
+  },
+  {
+    "courseCode": "CTU-PRG-100",
+    "passedCount": 3
+  },
+  {
+    "courseCode": "CTU-ROB-280",
+    "passedCount": 3
+  },
+  {
+    "courseCode": "CTU-UX-170",
+    "passedCount": 3
+  }
+]

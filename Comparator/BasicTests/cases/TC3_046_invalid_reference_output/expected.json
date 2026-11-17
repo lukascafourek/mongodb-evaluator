@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_CONFIGURATION",
+  "caseId": "TC3_046_invalid_reference_output",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_REFERENCE_OUTPUT",
+      "weight": null
+    }
+  ],
+  "feedback": "The reference output is truncated and cannot be parsed as a complete result."
+}

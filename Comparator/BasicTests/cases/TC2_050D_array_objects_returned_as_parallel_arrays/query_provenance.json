@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_050D_array_objects_returned_as_parallel_arrays",
+  "taskId": "GENERIC_GAP_ARRAY_OBJECT_SHAPE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level parallel arrays case",
+  "controlledDifference": "Parallel arrays are not equivalent to an array of objects under current config.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

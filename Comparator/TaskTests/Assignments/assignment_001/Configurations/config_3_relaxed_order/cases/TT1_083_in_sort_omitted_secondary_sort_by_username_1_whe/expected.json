@@ -1,0 +1,13 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "ACCEPTABLE_ORDER_DIFFERENCE (informational, weight 1): Documents with tied averages are in a different order, but sorting is not required (requireDocumentOrder: false)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_083"
+}

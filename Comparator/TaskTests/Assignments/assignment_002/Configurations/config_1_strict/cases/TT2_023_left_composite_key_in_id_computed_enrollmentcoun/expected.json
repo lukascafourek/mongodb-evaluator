@@ -1,0 +1,25 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    },
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.3
+    },
+    {
+      "code": "ORDER_MISMATCH",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The group identifiers remain inside _id, the secondary count is wrong and tie ordering differs.",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_023"
+}

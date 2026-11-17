@@ -1,0 +1,15 @@
+{
+  "taskId": "A5",
+  "caseId": "TC18_A5_partial_courses_array_truncated",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "field": "courses",
+      "path": "$[campus='Dejvice'].courses",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The correct location rows were returned, but the `courses` array is incomplete for Dejvice. Include all expected subjects in the list."
+}

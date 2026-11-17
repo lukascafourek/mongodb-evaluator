@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_052B_primary_computed_field_wrong",
+  "taskId": "GENERIC_GAP_PRIMARY_COMPUTED",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level primary computed field case",
+  "controlledDifference": "Wrong primary computed value is a hard failure.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

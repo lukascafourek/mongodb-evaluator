@@ -1,0 +1,8 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [],
+  "feedback": "Documents are identical, only key order inside the JSON object differs (semantically equivalent)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_004"
+}

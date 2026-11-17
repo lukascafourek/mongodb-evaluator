@@ -1,0 +1,12 @@
+[
+  {
+    "id": "stu-2024-001",
+    "profile": {
+      "city": "Prague",
+      "district": "Vinohrady"
+    },
+    "meta": {
+      "label": "Open Informatics"
+    }
+  }
+]

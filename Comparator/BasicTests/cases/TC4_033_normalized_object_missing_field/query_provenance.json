@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_033_normalized_object_missing_field",
+  "taskId": "RULE_NESTED_OBJECT",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Normalization does not excuse a missing required nested district field.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

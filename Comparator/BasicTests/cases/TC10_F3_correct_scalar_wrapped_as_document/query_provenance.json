@@ -1,0 +1,9 @@
+{
+  "caseId": "TC10_F3_correct_scalar_wrapped_as_document",
+  "taskId": "F3",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The student uses aggregation count and returns the numeric value in a single document.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

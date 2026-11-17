@@ -1,0 +1,14 @@
+{
+  "taskId": "NP5_T2A",
+  "caseId": "TC2_029A_from_TC29_NP5_partial_no_return_fields_truncated_nested",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "weight": 0.8,
+      "path": "assessment.components"
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but NESTED_ARRAY_TRUNCATED: array at the reported path contains only part of the expected elements at `assessment.components`."
+}

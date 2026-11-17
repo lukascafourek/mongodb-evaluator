@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_NESTED_FLATTENING",
+  "caseId": "TC2_055F_nested_partial_object_projection_ignore_correct",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "The result is accepted: ACCEPTABLE_PROJECTION_DIFFERENCE."
+}

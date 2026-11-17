@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0.0
+    },
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Incorrect foreignField in $lookup (\"th_01\" vs. \"DP-2026-01\") causes zero join matches",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_012"
+}

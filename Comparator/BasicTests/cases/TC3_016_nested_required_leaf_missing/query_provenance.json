@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_016_nested_required_leaf_missing",
+  "taskId": "RULE_NESTED_PROJECTION",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The required profile.city field is missing despite the relaxed profile projection.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

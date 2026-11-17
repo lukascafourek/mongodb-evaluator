@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_030A_from_TC30_NP6_correct_no_return_field_names_computed_na",
+  "taskId": "NP6_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The student uses different names for computed fields, but values match.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC30_NP6_correct_no_return_field_names_computed_names_differ",
+  "sourceTaskId": "NP6"
+}

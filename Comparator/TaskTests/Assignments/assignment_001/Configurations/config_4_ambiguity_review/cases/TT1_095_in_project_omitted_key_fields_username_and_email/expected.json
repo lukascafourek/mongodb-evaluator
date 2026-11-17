@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0
+    }
+  ],
+  "feedback": "One student's address.city is replaced with an incorrect value while selected students remain unchanged. Missing identifiers do not turn this known projection error into a competing document-set explanation.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_095"
+}

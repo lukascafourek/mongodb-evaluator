@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "RESULT_SHAPE_MISMATCH",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Incompatible result structure",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_059"
+}

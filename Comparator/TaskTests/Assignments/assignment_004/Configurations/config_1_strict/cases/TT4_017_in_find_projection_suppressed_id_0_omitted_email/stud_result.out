@@ -1,0 +1,54 @@
+[
+  {
+    "username": "svobodap",
+    "department": "Computer Science",
+    "gpa": 1.35,
+    "contact": {
+      "city": "Praha",
+      "zip": "16627"
+    },
+    "examScores": [
+      91,
+      89
+    ]
+  },
+  {
+    "username": "novakj",
+    "department": "Cybernetics",
+    "gpa": 1.5,
+    "contact": {
+      "city": "Brno",
+      "zip": "60200"
+    },
+    "examScores": [
+      85,
+      90
+    ]
+  },
+  {
+    "username": "horakm",
+    "department": "Cybernetics",
+    "gpa": 1.5,
+    "contact": {
+      "city": "Brno",
+      "zip": "60200"
+    },
+    "examScores": [
+      85,
+      90
+    ]
+  },
+  {
+    "username": "dvorakm",
+    "department": "Software Engineering",
+    "gpa": 1.75,
+    "contact": {
+      "city": "Plzeň",
+      "zip": "30100"
+    },
+    "examScores": [
+      84,
+      86
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "assignmentId": "assignment_001",
+  "taskSummary": "Find students with score >= 90, return only name, email, score, sorted by score descending.",
+  "referenceQuerySummary": "Aggregates students with $match score $gte 90, exact projection without _id, and descending score sort.",
+  "hiddenDatasets": [
+    {
+      "datasetId": "hidden_01_boundary",
+      "path": "Assignments/assignment_001/datasets/hidden_01_boundary/seed.mongodb.js",
+      "purpose": "Boundary dataset for score >= 90 with just-below, exact-threshold, just-above, higher value, null, and missing score rows; insertion order is different from the required descending score order.",
+      "targetErrors": ["$gt instead of $gte", "removed score filter", "wrong score field", "missing projection", "missing sort"],
+      "targetIssueCodes": ["MISSING_DOCUMENT", "EXTRA_DOCUMENT", "EXTRA_FIELD", "ORDER_MISMATCH"],
+      "targetMutants": ["mutant_gte_to_gt", "mutant_remove_filter", "mutant_remove_projection", "mutant_remove_sort", "mutant_wrong_field"],
+      "collections": ["students"],
+      "documentCounts": { "students": 6 }
+    },
+    {
+      "datasetId": "hidden_02_null_missing",
+      "path": "Assignments/assignment_001/datasets/hidden_02_null_missing/seed.mongodb.js",
+      "purpose": "Null, missing, low, and non-numeric score traps around one valid high-scoring student.",
+      "targetErrors": ["removed score filter", "wrong score field", "missing projection", "incorrect null or missing score handling"],
+      "targetIssueCodes": ["MISSING_DOCUMENT", "EXTRA_DOCUMENT", "EXTRA_FIELD"],
+      "targetMutants": ["mutant_remove_filter", "mutant_remove_projection", "mutant_wrong_field"],
+      "collections": ["students"],
+      "documentCounts": { "students": 5 }
+    },
+    {
+      "datasetId": "hidden_03_projection_sort",
+      "path": "Assignments/assignment_001/datasets/hidden_03_projection_sort/seed.mongodb.js",
+      "purpose": "Projection and sort trap with extra fields phone, address, internalNotes, createdAt, debugOnly and insertion order different from descending score order.",
+      "targetErrors": ["missing projection", "accidental full document output", "missing sort", "$gt instead of $gte on boundary row", "removed score filter"],
+      "targetIssueCodes": ["EXTRA_FIELD", "ORDER_MISMATCH", "MISSING_DOCUMENT", "EXTRA_DOCUMENT"],
+      "targetMutants": ["mutant_gte_to_gt", "mutant_remove_filter", "mutant_remove_projection", "mutant_remove_sort", "mutant_wrong_field"],
+      "collections": ["students"],
+      "documentCounts": { "students": 5 }
+    }
+  ],
+  "coverage": {
+    "taskRequirements": [
+      {
+        "requirement": "Filter students with score >= 90, including score exactly 90.",
+        "coveredByDatasets": ["hidden_01_boundary", "hidden_03_projection_sort"],
+        "coveredByMutants": ["mutant_gte_to_gt", "mutant_remove_filter", "mutant_wrong_field"]
+      },
+      {
+        "requirement": "Exclude rows with score below 90, null score, missing score, or non-numeric score.",
+        "coveredByDatasets": ["hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort"],
+        "coveredByMutants": ["mutant_remove_filter", "mutant_wrong_field"]
+      },
+      {
+        "requirement": "Return exactly name, email, and score.",
+        "coveredByDatasets": ["hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort"],
+        "coveredByMutants": ["mutant_remove_projection"]
+      },
+      {
+        "requirement": "Sort matching rows by score descending.",
+        "coveredByDatasets": ["hidden_01_boundary", "hidden_03_projection_sort"],
+        "coveredByMutants": ["mutant_remove_sort"]
+      }
+    ],
+    "issueCodesCovered": ["EXTRA_DOCUMENT", "EXTRA_FIELD", "MISSING_DOCUMENT", "ORDER_MISMATCH"],
+    "mutantsCovered": ["mutant_gte_to_gt", "mutant_remove_filter", "mutant_remove_projection", "mutant_remove_sort", "mutant_wrong_field"]
+  }
+}

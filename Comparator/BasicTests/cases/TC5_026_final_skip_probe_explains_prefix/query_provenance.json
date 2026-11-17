@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_026_final_skip_probe_explains_prefix",
+  "taskId": "RULE_CONTROLLED_PROBES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Removing a final skip restores the reference on the same snapshot.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,9 @@
+{
+  "taskId": "RULE_PRESET_ARRAY_REPLACEMENT",
+  "preset": "DEFAULT_STRICT",
+  "policy": {
+    "forbiddenCommands": [
+      "deleteMany"
+    ]
+  }
+}

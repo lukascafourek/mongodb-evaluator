@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_BSON_TYPES",
+  "caseId": "TC5_052_decimal_exact_without_tolerance",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "amount"
+    }
+  ],
+  "feedback": "A small Decimal128 difference remains incorrect without an explicit decimal tolerance; the automatic Double floor does not apply."
+}

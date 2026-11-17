@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_REQUIRED_LIMIT",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "Missing required document count restriction using limit operation (requireLimit: true, expectedLimit: 5)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_064"
+}

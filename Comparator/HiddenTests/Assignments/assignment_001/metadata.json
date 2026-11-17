@@ -1,0 +1,7 @@
+{
+  "assignmentId": "assignment_001",
+  "collection": "students",
+  "timeoutMs": 5000,
+  "maxOutputBytes": 100000,
+  "irrelevantMutants": []
+}

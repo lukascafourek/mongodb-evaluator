@@ -1,0 +1,13 @@
+{
+  "taskId": "F5",
+  "caseId": "TC22_F5_correct_reference_sort_ignored",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The expected subjects were returned. The order differs from the reference output, but the task text does not require sorting."
+}

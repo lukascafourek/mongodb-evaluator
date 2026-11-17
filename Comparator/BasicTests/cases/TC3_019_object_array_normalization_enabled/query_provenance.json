@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_019_object_array_normalization_enabled",
+  "taskId": "RULE_OBJECT_WRAPPER",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "A single-element object array is accepted as the expected nested object.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

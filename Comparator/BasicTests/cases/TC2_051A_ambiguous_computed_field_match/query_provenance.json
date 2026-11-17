@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_051A_ambiguous_computed_field_match",
+  "taskId": "GENERIC_GAP_AMBIGUITY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level computed ambiguity case",
+  "controlledDifference": "Two student fields match one configured computed value; comparator must require review instead of silently choosing one.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

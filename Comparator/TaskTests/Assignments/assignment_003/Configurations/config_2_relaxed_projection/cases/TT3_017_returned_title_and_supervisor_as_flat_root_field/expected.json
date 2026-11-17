@@ -1,0 +1,20 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    },
+    {
+      "code": "FIELD_NAME_MISMATCH_ACCEPTED",
+      "fields": [
+        "averageReviewScore"
+      ],
+      "weight": 1
+    }
+  ],
+  "feedback": "ACCEPTABLE_PROJECTION_DIFFERENCE; FIELD_NAME_MISMATCH_ACCEPTED (informational, weight 1): Joined object is flattened and primary computed field is renamed to an allowed alias (allowFlattening: true, allowDifferentName: true)",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_017"
+}

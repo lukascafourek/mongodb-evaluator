@@ -1,0 +1,14 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE",
+      "path": "$.topScores",
+      "weight": 1
+    }
+  ],
+  "feedback": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE (informational, weight 1): Array contains the same elements in a different order, while array element order is not important (requireElementOrder: false)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_084"
+}

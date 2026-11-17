@@ -1,0 +1,19 @@
+{
+  "caseId": "TT1_069",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": false,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Student submits a correct query, but the reference query is missing \"$\" before \"$scores\" and \"$completedCredits\"",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 69.",
+    "The student query is correct, but the reference deliberately contains missing `$` prefixes in its arithmetic expressions.",
+    "Case-local overrides take precedence over the profile/assignment defaults."
+  ],
+  "expectedExecution": {
+    "reference": {
+      "status": "runtimeError",
+      "messagePattern": "(?i)\\$add"
+    }
+  }
+}

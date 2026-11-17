@@ -1,0 +1,8 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [],
+  "feedback": "Different syntactic notation of the filter and nested projection in find(); results completely match",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "caseId": "TT4_002"
+}

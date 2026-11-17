@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_COMMAND_POLICY",
+  "caseId": "TC3_036_forbidden_operator_actual_use",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "weight": 0,
+      "command": "$function"
+    }
+  ],
+  "feedback": "The visible result is correct, but the query uses the forbidden function operator."
+}

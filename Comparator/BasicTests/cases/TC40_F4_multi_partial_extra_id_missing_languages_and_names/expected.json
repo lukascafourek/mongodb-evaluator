@@ -1,0 +1,27 @@
+{
+  "taskId": "F4",
+  "caseId": "TC40_F4_multi_partial_extra_id_missing_languages_and_names",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "_id",
+      "path": "$[*]._id",
+      "weight": 0.8
+    },
+    {
+      "code": "MISSING_FIELD",
+      "field": "languages",
+      "path": "$[*].languages",
+      "weight": 0.5
+    },
+    {
+      "code": "MISSING_FIELD",
+      "field": "surname / last name",
+      "path": "$[*].surname or $[*]['last name']",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The correct students were returned, but the projection is incomplete and too broad: `_id` is included, spoken-language information is missing, and some required personal name fields are missing. Fix the projection to match the required visible result shape."
+}

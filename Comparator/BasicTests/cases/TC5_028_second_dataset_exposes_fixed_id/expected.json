@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_MULTI_DATASET",
+  "caseId": "TC5_028_second_dataset_exposes_fixed_id",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0,
+      "datasetId": "B"
+    }
+  ],
+  "feedback": "A fixed student ID matches the score-at-least-90 filter in view A, but selects the wrong student in view B."
+}

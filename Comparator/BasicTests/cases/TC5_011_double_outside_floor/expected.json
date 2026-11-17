@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_NUMERIC",
+  "caseId": "TC5_011_double_outside_floor",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "value"
+    }
+  ],
+  "feedback": "The absolute difference exceeds both automatic Double bounds."
+}

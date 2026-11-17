@@ -1,0 +1,14 @@
+{
+  "taskId": "F3_T2B",
+  "caseId": "TC2_037B_variant_TC37_F3_incorrect_result_shape_mismatch",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "command": "find",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because FORBIDDEN_COMMAND_USED: forbidden command `find` was used."
+}

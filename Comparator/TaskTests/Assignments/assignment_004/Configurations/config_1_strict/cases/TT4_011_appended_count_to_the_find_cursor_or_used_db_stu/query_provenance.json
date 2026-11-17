@@ -1,0 +1,11 @@
+{
+  "caseId": "TT4_011",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Appended .count() to the find() cursor (or used db.students.countDocuments(...)), returning scalar number 4 instead of documents",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 11."
+  ]
+}

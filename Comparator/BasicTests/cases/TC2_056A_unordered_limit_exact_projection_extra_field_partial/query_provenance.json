@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_056A_unordered_limit_exact_projection_extra_field_partial",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "unorderedLimit presentation-level regression fixture.",
+  "taskId": "GENERIC_UNORDERED_LIMIT_PRESENTATION"
+}

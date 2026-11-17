@@ -1,0 +1,15 @@
+{
+  "taskId": "RULE_RESULT_WINDOW",
+  "caseId": "TC3_025_required_skip_wrong_offset",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_SKIP_VALUE",
+      "weight": 0,
+      "expected": 1,
+      "actual": 2
+    }
+  ],
+  "feedback": "The skip value is too large, shifting the result window by one document."
+}

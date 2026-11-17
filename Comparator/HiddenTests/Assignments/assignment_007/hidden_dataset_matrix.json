@@ -1,0 +1,76 @@
+{
+  "assignmentId": "assignment_007",
+  "taskSummary": "Find Prague students and show mailing street and house number; exact nesting is flexible.",
+  "referenceQuerySummary": "Aggregation filters address.city=Prague and projects nested address.street/address.house.",
+  "hiddenDatasets": [
+    {
+      "datasetId": "hidden_01_null_missing_address",
+      "path": "Assignments/assignment_007/datasets/hidden_01_null_missing_address/seed.mongodb.js",
+      "purpose": "Null/missing nested address fields.",
+      "targetErrors": [
+        "wrong city",
+        "missing city filter",
+        "wrong leaf value",
+        "ambiguous flattening"
+      ],
+      "targetIssueCodes": [
+        "WRONG_DOCUMENT_SET",
+        "AMBIGUOUS_FIELD_MATCH"
+      ],
+      "targetMutants": [
+        "mutant_wrong_city",
+        "mutant_remove_city_filter",
+        "mutant_wrong_leaf_value"
+      ],
+      "collections": [
+        "students"
+      ]
+    },
+    {
+      "datasetId": "hidden_02_wrong_city_trap",
+      "path": "Assignments/assignment_007/datasets/hidden_02_wrong_city_trap/seed.mongodb.js",
+      "purpose": "Same street/house in different cities.",
+      "targetErrors": [
+        "wrong city",
+        "missing city filter",
+        "wrong leaf value",
+        "ambiguous flattening"
+      ],
+      "targetIssueCodes": [
+        "WRONG_DOCUMENT_SET",
+        "AMBIGUOUS_FIELD_MATCH"
+      ],
+      "targetMutants": [
+        "mutant_wrong_city",
+        "mutant_remove_city_filter",
+        "mutant_wrong_leaf_value"
+      ],
+      "collections": [
+        "students"
+      ]
+    },
+    {
+      "datasetId": "hidden_03_ambiguous_flattening",
+      "path": "Assignments/assignment_007/datasets/hidden_03_ambiguous_flattening/seed.mongodb.js",
+      "purpose": "Documents with address and mailingAddress sharing leaf names; ambiguity is primarily covered in Tests2.",
+      "targetErrors": [
+        "wrong city",
+        "missing city filter",
+        "wrong leaf value",
+        "ambiguous flattening"
+      ],
+      "targetIssueCodes": [
+        "WRONG_DOCUMENT_SET",
+        "AMBIGUOUS_FIELD_MATCH"
+      ],
+      "targetMutants": [
+        "mutant_wrong_city",
+        "mutant_remove_city_filter",
+        "mutant_wrong_leaf_value"
+      ],
+      "collections": [
+        "students"
+      ]
+    }
+  ]
+}

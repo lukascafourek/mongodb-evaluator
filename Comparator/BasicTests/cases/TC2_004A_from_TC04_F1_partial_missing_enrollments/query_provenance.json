@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_004A_from_TC04_F1_partial_missing_enrollments",
+  "taskId": "F1_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "projection flaw",
+  "controlledDifference": "The student omits course participation records from the projection.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC04_F1_partial_missing_enrollments",
+  "sourceTaskId": "F1"
+}

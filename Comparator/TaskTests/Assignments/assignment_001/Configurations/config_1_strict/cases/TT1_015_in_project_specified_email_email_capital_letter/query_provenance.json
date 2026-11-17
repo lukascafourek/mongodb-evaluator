@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_015",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project specified Email: \"$email\" (capital letter at the start of field name)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 15.",
+    "The email field is missing and Email is extra; the top-level result is still an array of documents."
+  ]
+}

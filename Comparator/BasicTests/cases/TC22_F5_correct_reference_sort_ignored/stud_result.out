@@ -1,0 +1,214 @@
+[
+  {
+    "courseCode": "CTU-UX-170",
+    "title": "User Experience Design",
+    "instructors": [
+      {
+        "name": "Tereza Hlavackova",
+        "role": "lecturer"
+      }
+    ],
+    "semesterOffered": [
+      "winter"
+    ],
+    "tags": "design"
+  },
+  {
+    "courseCode": "CTU-ROB-280",
+    "title": "Robotics Laboratory",
+    "instructors": [
+      {
+        "name": "Martin Krejci",
+        "role": "lab coordinator"
+      },
+      {
+        "name": "Ivana Ruzickova",
+        "role": "robotics tutor"
+      }
+    ],
+    "semesterOffered": "summer",
+    "prerequisites": [
+      "CTU-PRG-100",
+      "CTU-MTH-120"
+    ],
+    "tags": [
+      "robotics",
+      "sensors",
+      "control"
+    ]
+  },
+  {
+    "courseCode": "CTU-PM-200",
+    "title": "Project Management",
+    "instructors": [
+      {
+        "name": "Lukas Sykora",
+        "role": "lecturer"
+      }
+    ],
+    "semesterOffered": "summer",
+    "tags": [
+      "planning",
+      "risk management",
+      "teamwork"
+    ]
+  },
+  {
+    "courseCode": "CTU-NLP-330",
+    "title": "Natural Language Processing",
+    "instructors": [
+      {
+        "name": "Barbora Simkova",
+        "role": "lecturer"
+      },
+      {
+        "name": "Jan Pospisil",
+        "role": "seminar tutor"
+      }
+    ],
+    "semesterOffered": [
+      "summer"
+    ],
+    "prerequisites": "CTU-ML-310",
+    "tags": [
+      "NLP",
+      "text mining",
+      "language models"
+    ]
+  },
+  {
+    "courseCode": "CTU-NET-180",
+    "title": "Computer Networks",
+    "instructors": [
+      {
+        "name": "Viktor Urban",
+        "role": "lecturer"
+      },
+      {
+        "name": "Lucie Prochazkova",
+        "role": "lab tutor"
+      }
+    ],
+    "semesterOffered": "winter",
+    "prerequisites": [
+      "CTU-PRG-100"
+    ],
+    "tags": [
+      "networks",
+      "TCP/IP",
+      "routing"
+    ]
+  },
+  {
+    "courseCode": "CTU-MTH-120",
+    "title": "Discrete Mathematics",
+    "instructors": {
+      "name": "Alena Bartosova",
+      "role": "lecturer"
+    },
+    "semesterOffered": "winter",
+    "tags": [
+      "logic",
+      "graphs",
+      "combinatorics"
+    ]
+  },
+  {
+    "courseCode": "CTU-ML-310",
+    "title": "Machine Learning",
+    "instructors": {
+      "name": "Pavel Cerny",
+      "role": "lecturer",
+      "email": "pavel.cerny@cvut.cz"
+    },
+    "semesterOffered": "winter",
+    "prerequisites": [
+      "CTU-AI-210",
+      "CTU-STA-220"
+    ],
+    "tags": [
+      "machine learning",
+      "classification",
+      "regression"
+    ]
+  },
+  {
+    "courseCode": "CTU-MDB-201",
+    "title": "MongoDB and Document Databases",
+    "instructors": [
+      {
+        "name": "Tomas Horak",
+        "role": "lecturer",
+        "email": "tomas.horak@cvut.cz"
+      }
+    ],
+    "semesterOffered": "summer",
+    "prerequisites": [
+      "CTU-DBS-101"
+    ],
+    "tags": [
+      "MongoDB",
+      "NoSQL",
+      "aggregation"
+    ]
+  },
+  {
+    "courseCode": "CTU-LAW-110",
+    "title": "Data Protection and IT Law",
+    "instructors": {
+      "name": "Veronika Kratochvilova",
+      "role": "lecturer"
+    },
+    "semesterOffered": [
+      "summer"
+    ],
+    "tags": [
+      "GDPR",
+      "law",
+      "privacy"
+    ]
+  },
+  {
+    "courseCode": "CTU-DSG-290",
+    "title": "Data Visualization",
+    "instructors": {
+      "name": "Sarka Jelinkova",
+      "role": "lecturer"
+    },
+    "semesterOffered": [
+      "summer"
+    ],
+    "prerequisites": [
+      "CTU-STA-220"
+    ],
+    "tags": [
+      "visualization",
+      "dashboards",
+      "D3"
+    ]
+  },
+  {
+    "courseCode": "CTU-CLD-320",
+    "title": "Cloud Computing",
+    "instructors": [
+      {
+        "name": "Filip Toman",
+        "role": "lecturer"
+      },
+      {
+        "name": "Nina Blazkova",
+        "role": "lab tutor"
+      }
+    ],
+    "semesterOffered": "winter",
+    "prerequisites": [
+      "CTU-NET-180",
+      "CTU-SWE-260"
+    ],
+    "tags": [
+      "cloud",
+      "containers",
+      "distributed systems"
+    ]
+  }
+]

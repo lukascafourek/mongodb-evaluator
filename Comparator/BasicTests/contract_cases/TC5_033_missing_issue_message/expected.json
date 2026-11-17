@@ -1,0 +1,10 @@
+{
+  "taskId": "RULE_OUTPUT_CONTRACT",
+  "caseId": "TC5_033_missing_issue_message",
+  "schemaValid": false,
+  "semanticValid": false,
+  "violations": [
+    "missing_issue_message"
+  ],
+  "feedback": "An extended diagnostic without the required issue message violates the output contract."
+}

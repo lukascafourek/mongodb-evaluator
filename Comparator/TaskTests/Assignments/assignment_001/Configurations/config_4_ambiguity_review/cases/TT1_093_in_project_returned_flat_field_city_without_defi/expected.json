@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The relaxed top-level projection still requires address.city and address.zip in the nested address path. A single flat city does not satisfy that required shape, and its explicit $address.city source does not create material mapping ambiguity.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_093"
+}

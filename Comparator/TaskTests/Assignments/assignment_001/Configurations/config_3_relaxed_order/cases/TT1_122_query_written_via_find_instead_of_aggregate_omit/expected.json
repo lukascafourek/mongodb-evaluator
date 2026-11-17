@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "weight": 0.0
+    },
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Combination of 4 deviations in commands, document sorting, and array handling that are all allowed in Config 3",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_122"
+}

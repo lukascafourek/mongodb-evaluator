@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_126",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Query contains // $where or /* db.students.find() */ inside a comment, while the actual executed code uses a valid db.students.aggregate([...]) pipeline",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 126."
+  ]
+}

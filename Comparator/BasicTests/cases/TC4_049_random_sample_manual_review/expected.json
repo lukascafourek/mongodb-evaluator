@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_NONDETERMINISM",
+  "caseId": "TC4_049_random_sample_manual_review",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "NONDETERMINISTIC_RESULT_REQUIRES_REVIEW",
+      "weight": null
+    }
+  ],
+  "feedback": "Independent one-row samples from three eligible students may return different IDs; the configured nondeterminism policy requests manual review."
+}

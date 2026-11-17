@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_015A_from_TC15_A4_partial_missing_required_limit",
+  "taskId": "A4_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "limit flaw",
+  "controlledDifference": "The student computes the correct ordering but forgets the required top-1 limit.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC15_A4_partial_missing_required_limit",
+  "sourceTaskId": "A4"
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_049A_nested_object_missing_subfield",
+  "taskId": "GENERIC_GAP_NESTED_SHAPE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level nested object shape case",
+  "controlledDifference": "Nested object missing subfield should remain non-CORRECT under exact projection.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "taskId": "GENERIC_GAP_NESTED_SHAPE",
+  "caseId": "TC2_049B_nested_object_extra_subfield",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "address.country",
+      "path": "$[*].address.country",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but EXTRA_FIELD: extra field `address.country` is present at `$[*].address.country`."
+}

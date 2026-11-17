@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_058",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Added $count: \"pocetStudentu\" stage at the end of the pipeline",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 58."
+  ]
+}

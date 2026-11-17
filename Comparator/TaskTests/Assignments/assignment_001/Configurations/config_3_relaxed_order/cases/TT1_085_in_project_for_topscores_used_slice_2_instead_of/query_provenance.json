@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_085",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project for topScores used $slice: [..., 2] instead of 3 (returned only 2 highest values)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 85.",
+    "allowSubsetAsPartial accepts a subset with partial credit, not full credit."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "ARRAY_ORDER_MISMATCH",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "Array from joined collection contains the same elements in a different order (requireElementOrder: true)",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_010"
+}

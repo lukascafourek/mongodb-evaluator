@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_EXECUTION_AVAILABILITY",
+  "caseId": "TC5_039_required_execution_unavailable",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "EVALUATION_UNAVAILABLE",
+      "weight": null
+    }
+  ],
+  "feedback": "An infrastructure failure prevents a required student execution, so evaluation is unavailable instead of incorrect."
+}

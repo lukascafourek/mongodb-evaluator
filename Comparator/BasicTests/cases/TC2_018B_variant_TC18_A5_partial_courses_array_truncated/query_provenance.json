@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_018B_variant_TC18_A5_partial_courses_array_truncated",
+  "taskId": "A5_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "array projection flaw",
+  "controlledDifference": "The student computes the groups correctly but slices the generated subject list.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC18_A5_partial_courses_array_truncated",
+  "sourceTaskId": "A5"
+}

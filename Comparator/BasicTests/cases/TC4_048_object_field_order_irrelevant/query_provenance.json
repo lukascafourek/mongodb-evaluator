@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_048_object_field_order_irrelevant",
+  "taskId": "RULE_OUTPUT_SHAPE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Reordering object fields at both levels preserves the required result shape and values.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

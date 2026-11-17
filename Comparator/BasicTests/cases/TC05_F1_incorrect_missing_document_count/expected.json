@@ -1,0 +1,15 @@
+{
+  "taskId": "F1",
+  "caseId": "TC05_F1_incorrect_missing_document_count",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "MISSING_DOCUMENT",
+      "expectedCount": 5,
+      "actualCount": 3,
+      "weight": 0
+    }
+  ],
+  "feedback": "The result contains fewer documents than expected. Check the filtering conditions and return all matching students."
+}

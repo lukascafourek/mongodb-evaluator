@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_057_ejson_objectid_not_plain_string",
+  "taskId": "RULE_EJSON",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A plain string is not equivalent to an ObjectId with the same hexadecimal text.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

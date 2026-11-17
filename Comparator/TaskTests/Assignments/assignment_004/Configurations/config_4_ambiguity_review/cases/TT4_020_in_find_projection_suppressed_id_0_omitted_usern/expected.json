@@ -1,0 +1,13 @@
+{
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "NO_COMMON_VISIBLE_FIELDS",
+      "weight": null
+    }
+  ],
+  "feedback": "No common visible fields exist in the output documents to verify document identity",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "caseId": "TT4_020"
+}

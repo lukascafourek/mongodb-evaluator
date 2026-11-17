@@ -1,0 +1,9 @@
+{
+  "caseId": "TC2_044B_array_order_mismatch_respected_multi",
+  "taskId": "F2_T2_ARRAY_ORDER_B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "multi-error array order/projection flaw",
+  "controlledDifference": "The student query returns the same assessment components in reverse order and adds an extra field.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

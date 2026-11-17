@@ -1,0 +1,8 @@
+{
+  "caseId": "TC2_058M_order_respected_multi_item_array_leaf_conflict_wrong_field_value",
+  "sourceCase": "GENERIC_WRONG_FIELD_VALUE",
+  "studentQueryKind": "result-level deterministic ordered array wrong field value case",
+  "controlledDifference": "A same-index JSON primitive under an order-respected multi-item array differs while independent row and item evidence matches.",
+  "taskId": "GENERIC_WRONG_FIELD_VALUE",
+  "resultFilesExpectedToComeFromQueries": false
+}

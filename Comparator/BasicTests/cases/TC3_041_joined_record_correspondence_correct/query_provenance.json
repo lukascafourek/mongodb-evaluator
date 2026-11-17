@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_041_joined_record_correspondence_correct",
+  "taskId": "RULE_JOIN",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Each primary document has the correct joined course; document order is ignored.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

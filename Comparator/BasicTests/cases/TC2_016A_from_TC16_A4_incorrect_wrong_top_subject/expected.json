@@ -1,0 +1,13 @@
+{
+  "taskId": "A4_T2A",
+  "caseId": "TC2_016A_from_TC16_A4_incorrect_wrong_top_subject",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_DOCUMENT_SET: the visible top-level row set does not match the expected result."
+}

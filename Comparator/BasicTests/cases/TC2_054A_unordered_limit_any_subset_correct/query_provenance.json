@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_054A_unordered_limit_any_subset_correct",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "Task15 comparator-level fixture with hand-authored result evidence.",
+  "taskId": "GENERIC_UNORDERED_LIMIT"
+}

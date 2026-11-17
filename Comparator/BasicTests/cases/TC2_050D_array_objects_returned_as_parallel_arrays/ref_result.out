@@ -1,0 +1,15 @@
+[
+  {
+    "subject": "Databases",
+    "labs": [
+      {
+        "day": "Monday",
+        "room": "A1"
+      },
+      {
+        "day": "Tuesday",
+        "room": "A2"
+      }
+    ]
+  }
+]

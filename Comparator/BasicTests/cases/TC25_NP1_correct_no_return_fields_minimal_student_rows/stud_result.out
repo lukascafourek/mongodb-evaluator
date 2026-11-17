@@ -1,0 +1,22 @@
+[
+  {
+    "studentNumber": "FEE241037",
+    "firstName": "Anna"
+  },
+  {
+    "studentNumber": "FEE241319",
+    "firstName": "Krystof"
+  },
+  {
+    "studentNumber": "FIT240289",
+    "firstName": "Matej"
+  },
+  {
+    "studentNumber": "FEE241258",
+    "firstName": "Tomas"
+  },
+  {
+    "studentNumber": "FEE241424",
+    "firstName": "Vaclav"
+  }
+]

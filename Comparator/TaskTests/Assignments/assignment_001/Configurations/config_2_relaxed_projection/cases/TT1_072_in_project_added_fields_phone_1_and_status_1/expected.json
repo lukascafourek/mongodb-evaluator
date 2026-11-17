@@ -1,0 +1,13 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "ACCEPTABLE_PROJECTION_DIFFERENCE (informational, weight 1): Documents are identical, result contains extra regular fields, but projection is ignored (strictProjection: false)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_072"
+}

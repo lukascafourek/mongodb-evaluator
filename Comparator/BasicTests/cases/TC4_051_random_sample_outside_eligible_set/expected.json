@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_NONDETERMINISM",
+  "caseId": "TC4_051_random_sample_outside_eligible_set",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "The student samples from an enlarged set and returns a student ID outside the task's three eligible records; the proven selection error takes precedence over random-sample uncertainty."
+}

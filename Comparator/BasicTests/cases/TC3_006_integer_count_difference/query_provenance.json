@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_006_integer_count_difference",
+  "taskId": "RULE_NUMERIC",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The computed count is one higher than expected; zero tolerance applies.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

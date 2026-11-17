@@ -1,0 +1,14 @@
+{
+  "commands": [
+    "aggregate"
+  ],
+  "pipelineStages": [
+    "$unwind",
+    "$match",
+    "$group",
+    "$lookup",
+    "$unwind",
+    "$project",
+    "$sort"
+  ]
+}

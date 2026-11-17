@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "EMPTY_ARRAY_INSTEAD_OF_VALUES",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Although array truncation is allowed, returning an empty array instead of a non-empty one is a value error",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_086"
+}

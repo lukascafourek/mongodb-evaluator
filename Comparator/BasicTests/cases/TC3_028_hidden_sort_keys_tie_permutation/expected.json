@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_HIDDEN_SORT_KEYS",
+  "caseId": "TC3_028_hidden_sort_keys_tie_permutation",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "Rows tied on the hidden rank field appear in an acceptable alternative order."
+}

@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_COMMAND_POLICY",
+  "caseId": "TC3_033_required_operator_only_string",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "weight": 0,
+      "command": "$group"
+    }
+  ],
+  "feedback": "The required group operator appears only in a string literal, not as a pipeline stage."
+}

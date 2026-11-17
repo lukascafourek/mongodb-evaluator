@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.3
+    }
+  ],
+  "feedback": "Secondary computed field has an incorrect value (counts unique students instead of course enrollments, isPrimaryGoal: false)",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_008"
+}

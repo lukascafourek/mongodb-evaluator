@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_WRONG_FIELD_VALUE",
+  "caseId": "TC2_058E_clear_wrong_document_set_remains_wrong_document_set",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_DOCUMENT_SET."
+}

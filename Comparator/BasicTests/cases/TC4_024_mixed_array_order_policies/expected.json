@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_ARRAY_ORDER",
+  "caseId": "TC4_024_mixed_array_order_policies",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "ARRAY_ORDER_MISMATCH",
+      "weight": 0.8,
+      "field": "schedule.steps"
+    }
+  ],
+  "feedback": "Only the ordered steps incur a penalty when both nested arrays are reversed."
+}

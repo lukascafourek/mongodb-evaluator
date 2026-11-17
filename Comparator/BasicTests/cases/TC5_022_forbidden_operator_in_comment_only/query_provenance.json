@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_022_forbidden_operator_in_comment_only",
+  "taskId": "RULE_COMMAND_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Mentions of $where in a comment and a string literal are not executable uses.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

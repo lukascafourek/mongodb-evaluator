@@ -1,0 +1,13 @@
+{
+  "taskId": "F1",
+  "caseId": "TC20_F1_incorrect_invalid_output",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "INVALID_OUTPUT",
+      "weight": 0
+    }
+  ],
+  "feedback": "The output could not be parsed as a valid MongoDB/JSON result."
+}

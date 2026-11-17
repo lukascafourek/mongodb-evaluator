@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_GAP_DUPLICATE_ROOT",
+  "caseId": "TC2_047B_duplicate_replaces_missing_root_document",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_DOCUMENT_SET: the visible top-level row set does not match the expected result."
+}

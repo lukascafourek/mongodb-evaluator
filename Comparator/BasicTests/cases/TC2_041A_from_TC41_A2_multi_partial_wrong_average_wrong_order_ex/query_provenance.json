@@ -1,0 +1,15 @@
+{
+  "studentQueryKind": "multi-error aggregation presentation/computation flaw",
+  "controlledDifferences": [
+    "keeps _id",
+    "truncates average instead of rounding",
+    "sorts subject count ascending instead of descending"
+  ],
+  "caseId": "TC2_041A_from_TC41_A2_multi_partial_wrong_average_wrong_order_ex",
+  "taskId": "A2_T2A",
+  "referenceQuerySolvesTask": true,
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC41_A2_multi_partial_wrong_average_wrong_order_extra_id",
+  "sourceTaskId": "A2"
+}

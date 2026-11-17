@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_009_null_replaced_by_string",
+  "taskId": "RULE_NULL_MISSING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The string null is distinct from a BSON null value.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

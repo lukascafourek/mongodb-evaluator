@@ -1,0 +1,13 @@
+{
+  "caseId": "TT1_078",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project named computed field with an unknown name bodovyPrumer outside allowedAliases",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 78.",
+    "The sort key now follows the computed alias before skip/limit. Stored output was derived from the unchanged reference rows and this explicit projection; confirm with the MongoDB runner.",
+    "bodovyPrumer is outside allowedAliases; the primary computed field is missing."
+  ]
+}

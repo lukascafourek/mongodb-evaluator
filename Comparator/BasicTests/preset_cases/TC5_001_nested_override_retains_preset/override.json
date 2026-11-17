@@ -1,0 +1,15 @@
+{
+  "taskId": "RULE_PRESET_NESTED_OVERRIDE",
+  "preset": "DEFAULT_STRICT",
+  "projection": {
+    "mode": "ignore"
+  },
+  "order": {
+    "mode": "ignore"
+  },
+  "scoring": {
+    "weights": {
+      "EXTRA_FIELD": 0.9
+    }
+  }
+}

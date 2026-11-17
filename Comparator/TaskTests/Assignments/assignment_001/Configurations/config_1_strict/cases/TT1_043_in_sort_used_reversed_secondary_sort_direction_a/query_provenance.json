@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_043",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $sort used reversed secondary sort direction ({ averageScore: -1, username: -1 }) when averages are tied",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 43."
+  ]
+}

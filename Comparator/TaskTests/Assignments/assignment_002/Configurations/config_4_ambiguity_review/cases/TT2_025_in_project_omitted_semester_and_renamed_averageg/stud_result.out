@@ -1,0 +1,54 @@
+[
+  {
+    "val1": 1.5,
+    "val2": 2,
+    "department": "Computer Science",
+    "creditSummary": {
+      "totalCredits": 12,
+      "maxCourseCredits": 6
+    },
+    "uniqueStudents": [
+      "cernyk",
+      "dvorakm"
+    ]
+  },
+  {
+    "val1": 1.5,
+    "val2": 2,
+    "department": "Computer Science",
+    "creditSummary": {
+      "totalCredits": 12,
+      "maxCourseCredits": 6
+    },
+    "uniqueStudents": [
+      "cernyk",
+      "dvorakm"
+    ]
+  },
+  {
+    "val1": 1.6666666666666667,
+    "val2": 3,
+    "department": "Cybernetics",
+    "creditSummary": {
+      "totalCredits": 16,
+      "maxCourseCredits": 6
+    },
+    "uniqueStudents": [
+      "novakj",
+      "svobodap"
+    ]
+  },
+  {
+    "val1": 2.0,
+    "val2": 2,
+    "department": "Cybernetics",
+    "creditSummary": {
+      "totalCredits": 10,
+      "maxCourseCredits": 5
+    },
+    "uniqueStudents": [
+      "horakm",
+      "svobodap"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "caseId": "TC5_035_proven_student_syntax_error",
+  "taskId": "RULE_QUERY_VALIDITY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A trusted supported parser proves a missing closing brace in the student query.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [],
+  "expectedExecution": {
+    "student": {
+      "status": "runtimeError",
+      "messagePattern": "(?i)SyntaxError:"
+    }
+  }
+}

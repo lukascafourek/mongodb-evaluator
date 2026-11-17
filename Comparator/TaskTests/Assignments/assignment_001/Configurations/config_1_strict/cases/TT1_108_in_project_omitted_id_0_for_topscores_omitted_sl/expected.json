@@ -1,0 +1,21 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    },
+    {
+      "code": "EXTRA_ARRAY_ITEM",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The query returns only three of the required five documents, adds _id and keeps extra score elements.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_108"
+}

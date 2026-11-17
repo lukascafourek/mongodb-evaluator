@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_QUERY_VALIDITY",
+  "caseId": "TC5_038_unsupported_irrelevant_analysis",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The same helper syntax is unsupported, but no query policy or derived-value requirement depends on it. Exact visible output suffices."
+}

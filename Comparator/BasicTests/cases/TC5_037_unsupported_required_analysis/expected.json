@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_QUERY_VALIDITY",
+  "caseId": "TC5_037_unsupported_required_analysis",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "QUERY_EVIDENCE_UNAVAILABLE",
+      "weight": null
+    }
+  ],
+  "feedback": "Both executions succeed, but a valid helper-based computation cannot be analyzed by the supported parser. Required lineage is unavailable, not syntactically invalid."
+}

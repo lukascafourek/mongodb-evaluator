@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_047",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $limit specified value 10 instead of 5 ({ $limit: 10 })",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 47.",
+    "The query exceeds the required five-row window."
+  ]
+}

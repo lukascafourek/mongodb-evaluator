@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_OUTPUT_CONTRACT",
+  "caseId": "TC5_032_valid_issue_diagnostics",
+  "schemaValid": true,
+  "semanticValid": true,
+  "violations": [],
+  "feedback": "One missing-field cause affects three documents, but produces one consistent issue and a single 0.5 coefficient."
+}

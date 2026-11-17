@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_022",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project inside address renamed key city to mesto: \"$address.city\"",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 22.",
+    "address.city is missing and address.mesto is extra under the nested projection policy."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "Array is truncated / only partially returned array (allowTruncatedArray: false, expectedLength: 3)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_025"
+}

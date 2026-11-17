@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_028_second_dataset_exposes_fixed_id",
+  "taskId": "RULE_MULTI_DATASET",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A fixed student ID matches the score-at-least-90 filter in view A, but selects the wrong student in view B.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

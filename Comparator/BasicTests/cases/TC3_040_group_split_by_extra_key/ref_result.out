@@ -1,0 +1,12 @@
+[
+  {
+    "department": "Department of Computer Science",
+    "semester": "summer",
+    "count": 2
+  },
+  {
+    "department": "Department of Computer Science",
+    "semester": "winter",
+    "count": 2
+  }
+]

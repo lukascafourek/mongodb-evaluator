@@ -1,0 +1,19 @@
+{
+  "taskId": "RULE_VERDICT_PRIORITY",
+  "caseId": "TC5_063_required_command_precedes_unavailable",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "weight": 0,
+      "command": "$group"
+    },
+    {
+      "code": "EVALUATION_UNAVAILABLE",
+      "weight": null
+    }
+  ],
+  "executionStatus": "unavailable",
+  "feedback": "The student query is missing a mandatory $group stage that can be proven directly from source. Infrastructure prevents its execution but the independent command violation makes the verdict INCORRECT."
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "DUPLICATE_ARRAY_ITEM",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "Aggregated array contains duplicate elements because $push was used instead of $addToSet (novakj appears twice in Cybernetics | Winter)",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_004"
+}

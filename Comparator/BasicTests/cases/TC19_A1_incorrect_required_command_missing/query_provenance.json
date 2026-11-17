@@ -1,0 +1,9 @@
+{
+  "caseId": "TC19_A1_incorrect_required_command_missing",
+  "taskId": "A1",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "policy flaw",
+  "controlledDifference": "The student computes the correct count without using aggregation, while the policy requires aggregation.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

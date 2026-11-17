@@ -1,0 +1,9 @@
+{
+  "caseId": "TC2_045B_unexpected_skip_partial_multi",
+  "taskId": "NP9_T2_SKIP_B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "aggregation skip flaw",
+  "controlledDifference": "The student query uses aggregation with an unexpected $skip stage and returns only a valid suffix subset.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

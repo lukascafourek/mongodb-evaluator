@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_024A_from_TC24_A3_correct_reference_tie_breaker_ignored",
+  "taskId": "A3_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The task requires most frequent subjects first, but does not specify the tie-breaker.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC24_A3_correct_reference_tie_breaker_ignored",
+  "sourceTaskId": "A3"
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_005_explicit_null_preserved",
+  "taskId": "RULE_NULL_MISSING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "identical to reference",
+  "controlledDifference": "An explicit nested null is preserved by an equivalent projection.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

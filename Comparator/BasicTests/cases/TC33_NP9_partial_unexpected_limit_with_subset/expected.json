@@ -1,0 +1,16 @@
+{
+  "taskId": "NP9",
+  "caseId": "TC33_NP9_partial_unexpected_limit_with_subset",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "UNEXPECTED_LIMIT",
+      "weight": 0.8,
+      "expectedCount": 5,
+      "actualCount": 3,
+      "limitValue": 3
+    }
+  ],
+  "feedback": "The returned rows are part of the correct result, but the result is artificially limited. Remove the unexpected limit to return all matching rows."
+}

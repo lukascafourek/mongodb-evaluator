@@ -1,0 +1,13 @@
+{
+  "taskId": "A3_T2B",
+  "caseId": "TC2_024B_variant_TC24_A3_correct_reference_tie_breaker_ignored",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "The result is accepted: ACCEPTABLE_ORDER_DIFFERENCE: rows satisfy the configured order by passedCount descending; order inside unspecified ties is accepted."
+}

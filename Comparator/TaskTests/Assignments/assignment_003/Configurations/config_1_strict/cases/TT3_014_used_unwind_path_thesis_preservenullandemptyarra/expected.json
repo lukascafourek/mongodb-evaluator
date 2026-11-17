@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0.0
+    },
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Left outer join preserved unmatched student urbanece (with null thesis fields) and unapproved thesis of pokornat",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_014"
+}

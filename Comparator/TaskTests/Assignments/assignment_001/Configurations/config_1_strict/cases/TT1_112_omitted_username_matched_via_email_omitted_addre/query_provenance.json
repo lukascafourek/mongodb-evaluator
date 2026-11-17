@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_112",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Omitted username (matched via email), omitted address object, used $subtract for totalCredits, reversed $sort, and omitted $limit",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 112.",
+    "The reversed sort and shorter window select different students. Missing ordinary fields and the secondary credit calculation are additional findings."
+  ]
+}

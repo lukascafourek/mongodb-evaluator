@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_014",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project mapped username: \"$_id\" (incorrect value of field username)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 14."
+  ]
+}

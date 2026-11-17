@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_NUMERIC",
+  "caseId": "TC3_003_numeric_at_tolerance",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The computed average differs by exactly the configured numeric tolerance."
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_011_casefold_accented_letter",
+  "taskId": "RULE_STRING_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Unicode case folding accepts letter-case differences in accented names.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [],
+  "feedback": "Omission of $project is accepted because mandatoryCommands requires only aggregate",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_079"
+}

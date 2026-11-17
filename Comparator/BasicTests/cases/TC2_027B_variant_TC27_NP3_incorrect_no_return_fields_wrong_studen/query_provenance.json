@@ -1,0 +1,13 @@
+{
+  "caseId": "TC2_027B_variant_TC27_NP3_incorrect_no_return_fields_wrong_studen",
+  "taskId": "NP3_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "filter flaw",
+  "controlledDifference": "The student uses Prague instead of Brno, so the visible rows are wrong even though the count is the same.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The variant also forbids the used `find` command; the original query defect remains observable."
+  ],
+  "sourceCaseId": "TC27_NP3_incorrect_no_return_fields_wrong_students_same_count",
+  "sourceTaskId": "NP3"
+}

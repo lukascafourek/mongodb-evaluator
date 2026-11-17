@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_123",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project omitted username and email (Brno records collision) and simultaneously returned flat field city without flattenedMapping",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 123."
+  ]
+}

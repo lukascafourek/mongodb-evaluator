@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "weight": 0.0
+    },
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Solution using find() instead of aggregate is accepted because mandatoryCommands is empty []",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_087"
+}

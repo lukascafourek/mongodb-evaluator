@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_003_numeric_at_tolerance",
+  "taskId": "RULE_NUMERIC",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The computed average differs by exactly the configured numeric tolerance.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

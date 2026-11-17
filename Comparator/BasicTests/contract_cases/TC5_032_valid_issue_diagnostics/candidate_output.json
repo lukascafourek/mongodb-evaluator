@@ -1,0 +1,47 @@
+{
+  "taskId": "RULE_OUTPUT_CONTRACT",
+  "caseId": "TC5_032_valid_issue_diagnostics",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5,
+      "field": "name",
+      "occurrenceCount": 3,
+      "affectedDocuments": [
+        "stu-2024-001",
+        "stu-2024-002",
+        "stu-2024-003"
+      ],
+      "ruleScope": "GENERAL",
+      "category": "PROJECTION",
+      "severity": "PARTIAL",
+      "message": "Missing field: name",
+      "targetPath": "/name",
+      "causeId": "projection:omit:name"
+    }
+  ],
+  "schemaVersion": "2.1",
+  "outputProfile": "extended",
+  "aggregationMode": "productIssueWeights",
+  "executionStatus": "completed",
+  "configurationProvenance": {
+    "preset": "REFERENCE_COMPATIBLE",
+    "resolvedConfigHash": "aaccab73d41c0451206b39a87308651e67d166e133a1b0dffcb8c2e05b8393b6"
+  },
+  "summary": {
+    "referenceDocumentCount": 3,
+    "studentDocumentCount": 3,
+    "matchedDocumentCount": 3,
+    "missingDocumentCount": 0,
+    "extraDocumentCount": 0,
+    "totalIssuesCount": 1,
+    "severeIssuesCount": 0,
+    "partialIssuesCount": 1,
+    "informationalIssuesCount": 0,
+    "reviewIssuesCount": 0,
+    "configurationIssuesCount": 0,
+    "orderMatched": null
+  }
+}

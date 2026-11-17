@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_045_negative_numeric_tolerance_config",
+  "taskId": "RULE_CONFIGURATION",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "configuration control",
+  "controlledDifference": "A negative numeric tolerance makes the comparison configuration invalid.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

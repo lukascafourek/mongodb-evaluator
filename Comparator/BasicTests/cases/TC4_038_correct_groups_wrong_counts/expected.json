@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_GROUPING",
+  "caseId": "TC4_038_correct_groups_wrong_counts",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.3,
+      "field": "count"
+    }
+  ],
+  "feedback": "Complete group keys are correct, but summing two per source row doubles each count."
+}

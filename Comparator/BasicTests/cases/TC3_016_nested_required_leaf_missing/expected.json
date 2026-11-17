@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_NESTED_PROJECTION",
+  "caseId": "TC3_016_nested_required_leaf_missing",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5,
+      "field": "profile.city"
+    }
+  ],
+  "feedback": "The required profile.city field is missing despite the relaxed profile projection."
+}

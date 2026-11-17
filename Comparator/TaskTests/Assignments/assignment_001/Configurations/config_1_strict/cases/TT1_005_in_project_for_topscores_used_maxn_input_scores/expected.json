@@ -1,0 +1,8 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [],
+  "feedback": "Different way of computing the topScores array (MongoDB 5.2+), results completely match",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_005"
+}

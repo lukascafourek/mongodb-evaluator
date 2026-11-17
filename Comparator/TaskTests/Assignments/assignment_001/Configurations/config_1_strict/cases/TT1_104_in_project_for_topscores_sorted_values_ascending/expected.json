@@ -1,0 +1,17 @@
+{
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "ARRAY_ORDER_MISMATCH",
+      "weight": 0.8
+    },
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "Array topScores is simultaneously truncated to 2 elements and sorted in reversed order",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_104"
+}

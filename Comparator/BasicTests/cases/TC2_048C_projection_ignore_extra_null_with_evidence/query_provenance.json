@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_048C_projection_ignore_extra_null_with_evidence",
+  "taskId": "GENERIC_GAP_NULL_MISSING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level projection.ignore null case",
+  "controlledDifference": "projection.ignore may accept an extra null field when a shared visible field proves row identity.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

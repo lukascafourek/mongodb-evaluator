@@ -1,0 +1,12 @@
+[
+  {
+    "faculty": "Faculty of Electrical Engineering",
+    "subjectCount": 10,
+    "averageCredits": 4.0
+  },
+  {
+    "faculty": "Faculty of Information Technology",
+    "subjectCount": 2,
+    "averageCredits": 5.0
+  }
+]

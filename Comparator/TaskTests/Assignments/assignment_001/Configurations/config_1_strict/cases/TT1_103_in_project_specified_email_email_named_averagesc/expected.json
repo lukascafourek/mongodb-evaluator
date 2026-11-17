@@ -1,0 +1,25 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    },
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "weight": 0
+    },
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "Strict aliases are disabled. The primary computation and email are missing under their required names, and sorting before the window uses the missing averageScore.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_103"
+}

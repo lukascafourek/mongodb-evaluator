@@ -1,0 +1,9 @@
+{
+  "caseId": "TC09_F2_partial_missing_nested_field",
+  "taskId": "F2",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "nested projection flaw",
+  "controlledDifference": "The student omits the nested exam flag from the returned evaluation information.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

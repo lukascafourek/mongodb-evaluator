@@ -1,0 +1,27 @@
+{
+  "taskId": "F2_T2A",
+  "caseId": "TC2_039A_from_TC39_F2_multi_partial_extra_id_missing_exam_trunca",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "_id",
+      "path": "$._id",
+      "weight": 0.8
+    },
+    {
+      "code": "MISSING_FIELD",
+      "field": "assessment.exam",
+      "path": "$.assessment.exam",
+      "weight": 0.5
+    },
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "field": "assessment.components",
+      "path": "$.assessment.components",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but EXTRA_FIELD: extra field `_id` is present at `$._id`; MISSING_FIELD: required field `assessment.exam` is missing at `$.assessment.exam`; and NESTED_ARRAY_TRUNCATED: array `assessment.components` contains only part of the expected elements at `$.assessment.components`."
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_014B_variant_TC14_A2_partial_order_mismatch",
+  "taskId": "A2_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "sort flaw",
+  "controlledDifference": "The student sorts by the computed count in ascending order instead of descending.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC14_A2_partial_order_mismatch",
+  "sourceTaskId": "A2"
+}

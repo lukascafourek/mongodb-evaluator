@@ -1,0 +1,12 @@
+{
+  "caseId": "TT2_022",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $group used $push instead of $addToSet for uniqueStudents, in $project flattened creditSummary, and omitted $limit: 4",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_2_en scenario 22.",
+    "Duplicate student names, flattened creditSummary and an omitted required limit are separate partial findings."
+  ]
+}

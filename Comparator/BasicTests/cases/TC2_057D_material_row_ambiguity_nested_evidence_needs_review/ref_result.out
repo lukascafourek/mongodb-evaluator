@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Anna",
+    "address": {
+      "city": "Prague",
+      "street": "Main"
+    }
+  },
+  {
+    "name": "Anna",
+    "address": {
+      "city": "Brno",
+      "street": "Main"
+    }
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_028_hidden_sort_keys_tie_permutation",
+  "taskId": "RULE_HIDDEN_SORT_KEYS",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Rows tied on the hidden rank field appear in an acceptable alternative order.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

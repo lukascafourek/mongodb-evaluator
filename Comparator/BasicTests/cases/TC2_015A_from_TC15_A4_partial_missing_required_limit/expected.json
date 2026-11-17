@@ -1,0 +1,15 @@
+{
+  "taskId": "A4_T2A",
+  "caseId": "TC2_015A_from_TC15_A4_partial_missing_required_limit",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_REQUIRED_LIMIT",
+      "expectedLimit": 1,
+      "actualCount": 20,
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but MISSING_REQUIRED_LIMIT: the required result window is not enforced (got 20, expected limit 1)."
+}

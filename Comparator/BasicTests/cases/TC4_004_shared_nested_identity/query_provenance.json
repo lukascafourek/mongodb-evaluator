@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_004_shared_nested_identity",
+  "taskId": "RULE_VISIBLE_EVIDENCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "A shared nested identifier establishes correspondence despite omitted optional fields.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

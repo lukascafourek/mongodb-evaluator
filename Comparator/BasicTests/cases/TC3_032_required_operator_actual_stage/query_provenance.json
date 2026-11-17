@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_032_required_operator_actual_stage",
+  "taskId": "RULE_COMMAND_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "identical to reference",
+  "controlledDifference": "The query uses the required group stage and returns the correct totals.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

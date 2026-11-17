@@ -1,0 +1,15 @@
+{
+  "studentQueryKind": "multi-error projection flaw",
+  "controlledDifferences": [
+    "forgot to exclude _id",
+    "omitted spoken-language information",
+    "omitted family-name fields"
+  ],
+  "caseId": "TC2_040A_from_TC40_F4_multi_partial_extra_id_missing_languages_a",
+  "taskId": "F4_T2A",
+  "referenceQuerySolvesTask": true,
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC40_F4_multi_partial_extra_id_missing_languages_and_names",
+  "sourceTaskId": "F4"
+}

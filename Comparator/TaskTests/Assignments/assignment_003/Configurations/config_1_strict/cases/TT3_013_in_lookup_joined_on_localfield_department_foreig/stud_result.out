@@ -1,0 +1,77 @@
+[
+  {
+    "username": "kralj",
+    "department": "Computer Science",
+    "thesis": {
+      "title": "Distributed Consensus in Edge Computing",
+      "supervisor": "prof. Ing. Pavel Kuchar, DrSc."
+    },
+    "reviewScores": [
+      98,
+      96,
+      94
+    ],
+    "averageReviewScore": 96.0,
+    "totalPoints": 100
+  },
+  {
+    "username": "pokornat",
+    "department": "Computer Science",
+    "thesis": {
+      "title": "Distributed Consensus in Edge Computing",
+      "supervisor": "prof. Ing. Pavel Kuchar, DrSc."
+    },
+    "reviewScores": [
+      98,
+      96,
+      94
+    ],
+    "averageReviewScore": 96.0,
+    "totalPoints": 104
+  },
+  {
+    "username": "svobodap",
+    "department": "Computer Science",
+    "thesis": {
+      "title": "Distributed Consensus in Edge Computing",
+      "supervisor": "prof. Ing. Pavel Kuchar, DrSc."
+    },
+    "reviewScores": [
+      98,
+      96,
+      94
+    ],
+    "averageReviewScore": 96.0,
+    "totalPoints": 102
+  },
+  {
+    "username": "dvorakm",
+    "department": "Computer Science",
+    "thesis": {
+      "title": "High-Performance Graph Databases",
+      "supervisor": "prof. Ing. Pavel Kuchar, DrSc."
+    },
+    "reviewScores": [
+      95,
+      93,
+      91
+    ],
+    "averageReviewScore": 93.0,
+    "totalPoints": 93
+  },
+  {
+    "username": "kralj",
+    "department": "Computer Science",
+    "thesis": {
+      "title": "High-Performance Graph Databases",
+      "supervisor": "prof. Ing. Pavel Kuchar, DrSc."
+    },
+    "reviewScores": [
+      95,
+      93,
+      91
+    ],
+    "averageReviewScore": 93.0,
+    "totalPoints": 95
+  }
+]

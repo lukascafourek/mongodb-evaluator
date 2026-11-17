@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "weight": 0
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The strict profile does not allow computed-field renaming. The student returns vypocet1/vypocet2 instead of required averageScore/totalCredits, including the primary computed field; numeric equality for one row cannot establish a material alternative field mapping.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_067"
+}

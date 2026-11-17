@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_014_same_errors_productIssueWeights",
+  "taskId": "RULE_SCORING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The same two independent projection mistakes are aggregated under the selected mode; issue weights are retained-score coefficients.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

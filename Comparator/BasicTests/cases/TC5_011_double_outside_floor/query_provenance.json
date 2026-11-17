@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_011_double_outside_floor",
+  "taskId": "RULE_NUMERIC",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The absolute difference exceeds both automatic Double bounds.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

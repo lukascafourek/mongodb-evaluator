@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_026_forbidden_nested_group",
+  "taskId": "RULE_FORBIDDEN_COMMAND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "policy flaw",
+  "controlledDifference": "A forbidden group stage inside a lookup pipeline violates command policy despite the correct total.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

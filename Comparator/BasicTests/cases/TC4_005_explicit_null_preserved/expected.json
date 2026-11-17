@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_NULL_MISSING",
+  "caseId": "TC4_005_explicit_null_preserved",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "An explicit nested null is preserved by an equivalent projection."
+}

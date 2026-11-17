@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_039",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project named primary computed field prumer instead of averageScore",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 39.",
+    "The strict profile does not accept prumer as averageScore. Sorting on the missing averageScore also selects different students."
+  ]
+}

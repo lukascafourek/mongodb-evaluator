@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_018",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project specified address: 1 (also returns extra nested field address.street)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 18."
+  ]
+}

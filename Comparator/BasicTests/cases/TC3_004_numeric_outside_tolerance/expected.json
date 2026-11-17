@@ -1,0 +1,16 @@
+{
+  "taskId": "RULE_NUMERIC",
+  "caseId": "TC3_004_numeric_outside_tolerance",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0.3,
+      "field": "average",
+      "expected": 50,
+      "actual": 50.25
+    }
+  ],
+  "feedback": "The computed average differs by more than the configured numeric tolerance."
+}

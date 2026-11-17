@@ -1,0 +1,8 @@
+{
+  "commands": [
+    "find",
+    "limit"
+  ],
+  "hasLimit": true,
+  "limitValue": 2
+}

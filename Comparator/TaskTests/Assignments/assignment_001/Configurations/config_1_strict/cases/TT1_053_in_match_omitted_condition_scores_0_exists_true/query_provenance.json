@@ -1,0 +1,13 @@
+{
+  "caseId": "TT1_053",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $match omitted condition \"scores.0\": { $exists: true }",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 53.",
+    "The stored result equals the reference. The omitted nonempty-array predicate is not exposed by this window; an additional dataset is needed to test that logical difference.",
+    "The standard TaskTests runner automatically applies dataset_empty_scores_probe.mongodb.js for this case, checks the counterexample, then restores the original dataset before checking the stored output."
+  ]
+}

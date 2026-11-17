@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_FORBIDDEN_COMMAND",
+  "caseId": "TC4_026_forbidden_nested_group",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "weight": 0
+    }
+  ],
+  "feedback": "A forbidden group stage inside a lookup pipeline violates command policy despite the correct total."
+}

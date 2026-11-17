@@ -1,0 +1,27 @@
+{
+  "taskId": "A5_T2B",
+  "caseId": "TC2_042B_variant_TC42_A5_multi_partial_missing_average_and_trunca",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.3,
+  "issues": [
+    {
+      "code": "MISSING_COMPUTED_FIELD",
+      "field": "averageCredits",
+      "path": "$[*].averageCredits",
+      "weight": 0.3
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "field": "tests2ExtraField",
+      "path": "$[*].tests2ExtraField",
+      "weight": 0.8
+    },
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "field": "courses",
+      "path": "$[*].courses",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but MISSING_COMPUTED_FIELD: configured computed field `averageCredits` is missing at `$[*].averageCredits`; EXTRA_FIELD: extra field `tests2ExtraField` is present at `$[*].tests2ExtraField`; and NESTED_ARRAY_TRUNCATED: array `courses` contains only part of the expected elements at `$[*].courses`."
+}

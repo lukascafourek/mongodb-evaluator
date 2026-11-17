@@ -1,0 +1,9 @@
+{
+  "caseId": "TC35_NP11_partial_extra_nested_array_item",
+  "taskId": "NP11",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "array projection flaw",
+  "controlledDifference": "The student duplicates one nested assessment component while projecting the document.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

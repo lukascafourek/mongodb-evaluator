@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_001_numeric_exact",
+  "taskId": "RULE_NUMERIC",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "identical to reference",
+  "controlledDifference": "The computed average matches the reference value exactly.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

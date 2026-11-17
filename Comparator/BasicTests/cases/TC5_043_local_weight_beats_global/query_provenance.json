@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_043_local_weight_beats_global",
+  "taskId": "RULE_WEIGHT_PRECEDENCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "controlled query deviation",
+  "controlledDifference": "An explicit regularFields.name.missingWeight overrides both scoring.weights and the regular-field default.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

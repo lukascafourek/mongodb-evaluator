@@ -1,0 +1,14 @@
+{
+  "taskId": "A5",
+  "caseId": "TC17_A5_correct_courses_array_order_ignored",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE",
+      "field": "courses",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The courses array contains the same subjects. The array order is ignored."
+}

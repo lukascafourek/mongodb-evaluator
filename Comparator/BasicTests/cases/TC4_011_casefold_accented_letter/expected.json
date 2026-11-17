@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_STRING_POLICY",
+  "caseId": "TC4_011_casefold_accented_letter",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "Unicode case folding accepts letter-case differences in accented names."
+}

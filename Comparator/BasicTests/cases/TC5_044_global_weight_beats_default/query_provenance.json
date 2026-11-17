@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_044_global_weight_beats_default",
+  "taskId": "RULE_WEIGHT_PRECEDENCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "controlled query deviation",
+  "controlledDifference": "A global scoring weight takes precedence over fieldDefaults for the same missing regular field.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

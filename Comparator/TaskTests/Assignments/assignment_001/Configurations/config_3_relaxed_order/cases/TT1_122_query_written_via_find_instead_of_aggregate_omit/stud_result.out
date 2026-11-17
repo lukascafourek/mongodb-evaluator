@@ -1,0 +1,47 @@
+[
+  {
+    "_id": "stu_101",
+    "username": "svobodap",
+    "email": "petr.svoboda@fel.cvut.cz",
+    "address": {
+      "city": "Praha",
+      "zip": "16627"
+    }
+  },
+  {
+    "_id": "stu_102",
+    "username": "novakj",
+    "email": "jan.novak@fel.cvut.cz",
+    "address": {
+      "city": "Brno",
+      "zip": "60200"
+    }
+  },
+  {
+    "_id": "stu_103",
+    "username": "horakm",
+    "email": "michal.horak@fel.cvut.cz",
+    "address": {
+      "city": "Brno",
+      "zip": "60200"
+    }
+  },
+  {
+    "_id": "stu_104",
+    "username": "dvorakm",
+    "email": "martin.dvorak@fel.cvut.cz",
+    "address": {
+      "city": "Plzeň",
+      "zip": "30100"
+    }
+  },
+  {
+    "_id": "stu_105",
+    "username": "cernyk",
+    "email": "karel.cerny@fel.cvut.cz",
+    "address": {
+      "city": "Olomouc",
+      "zip": "77900"
+    }
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The stored result equals the reference. The omitted nonempty-array predicate is not exposed by this window; an additional dataset is needed to test that logical difference.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_053"
+}

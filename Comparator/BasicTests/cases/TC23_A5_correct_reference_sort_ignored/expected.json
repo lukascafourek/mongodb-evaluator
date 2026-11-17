@@ -1,0 +1,13 @@
+{
+  "taskId": "A5",
+  "caseId": "TC23_A5_correct_reference_sort_ignored",
+  "verdict": "CORRECT",
+  "weight": 1.0,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ORDER_DIFFERENCE",
+      "weight": 1.0
+    }
+  ],
+  "feedback": "The expected teaching-location rows were returned. The order differs from the reference output, but the task text does not require sorting."
+}

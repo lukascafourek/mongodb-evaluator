@@ -1,0 +1,15 @@
+{
+  "taskId": "GENERIC_GAP_AMBIGUITY",
+  "caseId": "TC2_051A_ambiguous_computed_field_match",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "AMBIGUOUS_FIELD_MATCH",
+      "referenceField": "subjectCount",
+      "path": "$[faculty='FIT'].subjectCount",
+      "weight": null
+    }
+  ],
+  "feedback": "The result needs manual review because AMBIGUOUS_FIELD_MATCH: field matching is ambiguous at `$[faculty='FIT'].subjectCount`."
+}

@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_NUMERIC_TOLERANCE",
+  "caseId": "TC5_050_double_exact_absolute_boundary",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "A Double difference exactly at the configured absolute boundary is accepted."
+}

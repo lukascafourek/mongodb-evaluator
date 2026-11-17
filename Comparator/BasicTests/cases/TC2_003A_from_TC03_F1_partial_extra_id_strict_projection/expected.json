@@ -1,0 +1,15 @@
+{
+  "taskId": "F1_T2A",
+  "caseId": "TC2_003A_from_TC03_F1_partial_extra_id_strict_projection",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "_id",
+      "path": "$[*]._id",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but EXTRA_FIELD: extra field `_id` is present at `$[*]._id`."
+}

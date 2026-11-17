@@ -1,0 +1,14 @@
+{
+  "taskId": "A5_T2A",
+  "caseId": "TC2_017A_from_TC17_A5_correct_courses_array_order_ignored",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_ARRAY_ORDER_DIFFERENCE",
+      "field": "courses",
+      "weight": 1
+    }
+  ],
+  "feedback": "The result is accepted: ACCEPTABLE_ARRAY_ORDER_DIFFERENCE: array order differs, which is accepted by the comparison rule."
+}

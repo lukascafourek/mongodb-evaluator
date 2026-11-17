@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Use of a forbidden command ($where in forbiddenCommands)",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_060"
+}

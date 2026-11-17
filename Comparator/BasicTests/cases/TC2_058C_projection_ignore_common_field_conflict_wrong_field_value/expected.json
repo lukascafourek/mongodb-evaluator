@@ -1,0 +1,17 @@
+{
+  "taskId": "GENERIC_WRONG_FIELD_VALUE",
+  "caseId": "TC2_058C_projection_ignore_common_field_conflict_wrong_field_value",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "field": "city",
+      "path": "$[studentId='S1'].city",
+      "expected": "Prague",
+      "actual": "Brno",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_FIELD_VALUE."
+}

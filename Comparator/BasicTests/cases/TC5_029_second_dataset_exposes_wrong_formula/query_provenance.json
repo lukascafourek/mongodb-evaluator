@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_029_second_dataset_exposes_wrong_formula",
+  "taskId": "RULE_MULTI_DATASET",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Addition and multiplication agree for source factors 2 and 2, but disagree for 3 and 2.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

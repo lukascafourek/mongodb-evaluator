@@ -1,0 +1,13 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "The relaxed projection allows omitting _id, username and email. Both identical Cybernetics rows are equivalent for grading, so their alternative pairings do not warrant AMBIGUOUS_ROW_MATCH.",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "caseId": "TT4_015"
+}

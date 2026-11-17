@@ -1,0 +1,12 @@
+{
+  "caseId": "TT4_010",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In find() projection used examScores: { $slice: 2 } (positive 2) instead of { $slice: -2 } (returned first 2 exam scores instead of last 2)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 10.",
+    "The student documents match, but examScores contains the first rather than last two values."
+  ]
+}

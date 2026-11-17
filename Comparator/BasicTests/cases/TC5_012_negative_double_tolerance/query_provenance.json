@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_012_negative_double_tolerance",
+  "taskId": "RULE_NUMERIC",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "configuration control",
+  "controlledDifference": "A negative automatic tolerance is a configuration error.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

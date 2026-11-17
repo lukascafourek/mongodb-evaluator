@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "Praha",
+    "count": 1
+  },
+  {
+    "_id": "Brno",
+    "count": 2
+  },
+  {
+    "_id": "Plzeň",
+    "count": 1
+  },
+  {
+    "_id": "Olomouc",
+    "count": 1
+  }
+]

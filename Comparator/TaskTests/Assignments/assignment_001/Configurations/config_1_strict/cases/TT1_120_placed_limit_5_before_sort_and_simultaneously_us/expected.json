@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0.0
+    },
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Combination of wrong pipeline stage order (truncating before sorting) and omission of mandatory $project stage",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_120"
+}

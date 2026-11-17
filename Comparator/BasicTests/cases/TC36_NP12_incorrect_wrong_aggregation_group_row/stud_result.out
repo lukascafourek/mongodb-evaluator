@@ -1,0 +1,42 @@
+[
+  {
+    "faculty": "Department of Computer Science",
+    "subjectCount": 3,
+    "averageCredits": 5.33
+  },
+  {
+    "faculty": "Department of Humanities",
+    "subjectCount": 2,
+    "averageCredits": 3.0
+  },
+  {
+    "faculty": "Department of Software Engineering",
+    "subjectCount": 2,
+    "averageCredits": 5.0
+  },
+  {
+    "faculty": "Department of Computer Graphics",
+    "subjectCount": 1,
+    "averageCredits": 4.0
+  },
+  {
+    "faculty": "Department of Control Engineering",
+    "subjectCount": 1,
+    "averageCredits": 5.0
+  },
+  {
+    "faculty": "Department of Economics and Management",
+    "subjectCount": 1,
+    "averageCredits": 4.0
+  },
+  {
+    "faculty": "Department of Mathematics",
+    "subjectCount": 1,
+    "averageCredits": 5.0
+  },
+  {
+    "faculty": "Department of Telecommunications",
+    "subjectCount": 1,
+    "averageCredits": 5.0
+  }
+]

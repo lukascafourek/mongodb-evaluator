@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_003",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $match used $expr: { $gt: [{ $size: \"$scores\" }, 0] } instead of \"scores.0\": { $exists: true }",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 3."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_HIDDEN_SORT_KEYS",
+  "caseId": "TC3_030_hidden_sort_evidence_missing",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "ORDER_EVIDENCE_UNAVAILABLE",
+      "weight": null
+    }
+  ],
+  "feedback": "The configuration refers to a missing file containing required sort-key values."
+}

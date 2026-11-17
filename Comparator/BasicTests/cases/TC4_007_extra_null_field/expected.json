@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_NULL_MISSING",
+  "caseId": "TC4_007_extra_null_field",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8,
+      "field": "nickname"
+    }
+  ],
+  "feedback": "Adding a null field is an extra-field difference, not an absent value."
+}

@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_GROUPING",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Grouped by only a subset of the required composite grouping key, merging Winter and Summer semesters",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_012"
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_048_severe_issue_dominates_partial",
+  "taskId": "RULE_SCORING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "An incorrect field value makes the result incorrect despite a separate partial projection error.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

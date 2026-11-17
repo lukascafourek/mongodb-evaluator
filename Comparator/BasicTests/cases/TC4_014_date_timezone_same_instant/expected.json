@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_BSON_TYPES",
+  "caseId": "TC4_014_date_timezone_same_instant",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "An offset date string parsed to BSON Date denotes the same instant as the UTC reference."
+}

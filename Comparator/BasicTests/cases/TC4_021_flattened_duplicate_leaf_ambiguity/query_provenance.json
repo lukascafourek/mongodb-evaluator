@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_021_flattened_duplicate_leaf_ambiguity",
+  "taskId": "RULE_FLATTENING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "A flat city value has two equally valid reference paths and requires review.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,21 @@
+{
+  "projection": { "mode": "exactReferenceShape" },
+  "order": { "mode": "matchReferenceOrder" },
+  "computedFields": [],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {}
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": ["aggregate"],
+    "forbiddenCommands": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC33_NP9_partial_unexpected_limit_with_subset",
+  "taskId": "NP9",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "limit flaw",
+  "controlledDifference": "The student applies an unexpected limit, returning only a valid subset.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

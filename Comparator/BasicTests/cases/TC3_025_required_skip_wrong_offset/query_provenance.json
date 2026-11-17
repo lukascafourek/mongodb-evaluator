@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_025_required_skip_wrong_offset",
+  "taskId": "RULE_RESULT_WINDOW",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The skip value is too large, shifting the result window by one document.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

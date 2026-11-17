@@ -1,0 +1,20 @@
+[
+  {
+    "id": "stu-2024-001",
+    "course": null
+  },
+  {
+    "id": "stu-2024-020",
+    "course": {
+      "code": "CTU-MDB-201",
+      "title": "MongoDB and Document Databases"
+    }
+  },
+  {
+    "id": "stu-2024-040",
+    "course": {
+      "code": "CTU-DBS-101",
+      "title": "Database Systems"
+    }
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "taskId": "GENERIC_WRONG_FIELD_VALUE",
+  "caseId": "TC2_058I_deterministic_array_object_leaf_conflict_wrong_field_value",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "field": "scores[0].score",
+      "path": "$[studentId='S1'].scores[0].score",
+      "expected": 90,
+      "actual": 80,
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_FIELD_VALUE."
+}

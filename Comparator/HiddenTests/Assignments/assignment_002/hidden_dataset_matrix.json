@@ -1,0 +1,68 @@
+{
+  "assignmentId": "assignment_002",
+  "taskSummary": "Find subjects that include lab teaching, return only courseCode, title, credits, and the full schedule.labs array as labs, sorted by courseCode ascending.",
+  "referenceQuerySummary": "Aggregates subjects with schedule.labs.0 existence, projects labs from schedule.labs, and sorts by courseCode ascending.",
+  "hiddenDatasets": [
+    {
+      "datasetId": "hidden_01_boundary",
+      "path": "Assignments/assignment_002/datasets/hidden_01_boundary/seed.mongodb.js",
+      "purpose": "Array-existence boundary dataset with empty labs, one lab, many labs, null labs, and missing schedule.",
+      "targetErrors": ["removed nested condition", "wrong nested path", "truncated labs array", "reversed labs array", "missing projection"],
+      "targetIssueCodes": ["EXTRA_DOCUMENT", "MISSING_DOCUMENT", "NESTED_ARRAY_TRUNCATED", "ARRAY_ORDER_MISMATCH", "EXTRA_FIELD", "MISSING_FIELD"],
+      "targetMutants": ["mutant_remove_nested_condition", "mutant_remove_projection", "mutant_truncate_array", "mutant_wrong_array_order", "mutant_wrong_nested_field"],
+      "collections": ["subjects"],
+      "documentCounts": { "subjects": 5 }
+    },
+    {
+      "datasetId": "hidden_02_null_missing",
+      "path": "Assignments/assignment_002/datasets/hidden_02_null_missing/seed.mongodb.js",
+      "purpose": "Null and missing nested schedule/labs dataset with one valid lab subject and explicit empty array trap.",
+      "targetErrors": ["removed nested condition", "wrong nested field", "missing projection", "incorrect null or missing nested handling"],
+      "targetIssueCodes": ["EXTRA_DOCUMENT", "MISSING_DOCUMENT", "EXTRA_FIELD", "MISSING_FIELD"],
+      "targetMutants": ["mutant_remove_nested_condition", "mutant_remove_projection", "mutant_wrong_nested_field"],
+      "collections": ["subjects"],
+      "documentCounts": { "subjects": 5 }
+    },
+    {
+      "datasetId": "hidden_03_projection_sort_or_group",
+      "path": "Assignments/assignment_002/datasets/hidden_03_projection_sort_or_group/seed.mongodb.js",
+      "purpose": "Projection, sort, and array completeness dataset with multiple matching lab subjects inserted out of courseCode order and extra non-reference fields.",
+      "targetErrors": ["missing courseCode sort", "missing projection", "truncated labs array", "reversed labs array", "removed nested condition", "wrong nested path"],
+      "targetIssueCodes": ["ORDER_MISMATCH", "EXTRA_FIELD", "MISSING_FIELD", "NESTED_ARRAY_TRUNCATED", "ARRAY_ORDER_MISMATCH", "EXTRA_DOCUMENT", "MISSING_DOCUMENT"],
+      "targetMutants": ["mutant_remove_nested_condition", "mutant_remove_projection", "mutant_remove_sort", "mutant_truncate_array", "mutant_wrong_array_order", "mutant_wrong_nested_field"],
+      "collections": ["subjects"],
+      "documentCounts": { "subjects": 5 }
+    }
+  ],
+  "coverage": {
+    "taskRequirements": [
+      {
+        "requirement": "Return only subjects with at least one schedule.labs item.",
+        "coveredByDatasets": ["hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+        "coveredByMutants": ["mutant_remove_nested_condition", "mutant_wrong_nested_field"]
+      },
+      {
+        "requirement": "Return exactly courseCode, title, credits, and labs.",
+        "coveredByDatasets": ["hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+        "coveredByMutants": ["mutant_remove_projection"]
+      },
+      {
+        "requirement": "The labs field must contain the full schedule.labs array.",
+        "coveredByDatasets": ["hidden_01_boundary", "hidden_03_projection_sort_or_group"],
+        "coveredByMutants": ["mutant_truncate_array"]
+      },
+      {
+        "requirement": "The labs array order must be preserved.",
+        "coveredByDatasets": ["hidden_01_boundary", "hidden_03_projection_sort_or_group"],
+        "coveredByMutants": ["mutant_wrong_array_order"]
+      },
+      {
+        "requirement": "Sort matching subjects by courseCode ascending.",
+        "coveredByDatasets": ["hidden_03_projection_sort_or_group"],
+        "coveredByMutants": ["mutant_remove_sort"]
+      }
+    ],
+    "issueCodesCovered": ["ARRAY_ORDER_MISMATCH", "EXTRA_DOCUMENT", "EXTRA_FIELD", "MISSING_DOCUMENT", "MISSING_FIELD", "NESTED_ARRAY_TRUNCATED", "ORDER_MISMATCH"],
+    "mutantsCovered": ["mutant_remove_nested_condition", "mutant_remove_projection", "mutant_remove_sort", "mutant_truncate_array", "mutant_wrong_array_order", "mutant_wrong_nested_field"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_003",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Filtered non-empty joined array via $match: { \"thesis.status\": \"approved\" } and unwrapped in $project using $first: \"$thesis\" (or $arrayElemAt) instead of $unwind",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 3."
+  ]
+}

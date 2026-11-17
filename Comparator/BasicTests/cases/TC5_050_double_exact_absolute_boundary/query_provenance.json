@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_050_double_exact_absolute_boundary",
+  "taskId": "RULE_NUMERIC_TOLERANCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "controlled query deviation",
+  "controlledDifference": "A Double difference exactly at the configured absolute boundary is accepted.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

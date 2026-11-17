@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_045_equivalent_duplicate_row_pairings",
+  "taskId": "RULE_AMBIGUITY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Indistinguishable duplicate rows admit equivalent pairings without changing the verdict or multiplicity.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

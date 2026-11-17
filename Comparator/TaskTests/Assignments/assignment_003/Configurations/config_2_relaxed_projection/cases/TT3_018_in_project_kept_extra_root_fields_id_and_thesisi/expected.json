@@ -1,0 +1,13 @@
+{
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "ACCEPTABLE_PROJECTION_DIFFERENCE (informational, weight 1): Extra fields in root and inside joined object are ignored under relaxed projection (strictProjection: false, strictNestedProjection: false)",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_018"
+}

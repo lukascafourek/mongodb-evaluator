@@ -1,0 +1,13 @@
+{
+  "taskId": "NP3",
+  "caseId": "TC27_NP3_incorrect_no_return_fields_wrong_students_same_count",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result contains the same number of rows as expected, but the visible returned rows are different from the expected result. Check the filtering conditions."
+}

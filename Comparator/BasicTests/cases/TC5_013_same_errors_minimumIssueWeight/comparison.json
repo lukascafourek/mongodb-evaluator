@@ -1,0 +1,33 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape"
+  },
+  "order": {
+    "mode": "ignore"
+  },
+  "computedFields": [],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {}
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": []
+  },
+  "scoring": {
+    "aggregationMode": "minimumIssueWeight",
+    "weights": {
+      "MISSING_FIELD": 0.5,
+      "EXTRA_FIELD": 0.8
+    },
+    "suppressDuplicateCauses": true
+  }
+}

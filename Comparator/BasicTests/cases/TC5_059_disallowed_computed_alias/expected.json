@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_COMPUTED_ALIAS_POLICY",
+  "caseId": "TC5_059_disallowed_computed_alias",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.9,
+  "issues": [
+    {
+      "code": "UNALLOWED_COMPUTED_FIELD_ALIAS",
+      "weight": 0.9,
+      "field": "total"
+    }
+  ],
+  "feedback": "The computed total equals the reference value, but the alternative field name otherTotal is not among the permitted aliases."
+}

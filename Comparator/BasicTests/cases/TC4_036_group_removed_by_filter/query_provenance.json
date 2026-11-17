@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_036_group_removed_by_filter",
+  "taskId": "RULE_GROUPING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Filtering out a department removes an entire required group.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,17 @@
+{
+  "taskId": "RULE_MULTI_DATASET",
+  "caseId": "TC4_050_second_dataset_exposes_overfitting",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0,
+      "datasetId": "B",
+      "expected": {
+        "id": "stu-2024-010"
+      }
+    }
+  ],
+  "feedback": "A score-equals-80 filter agrees with score-at-least-50 in view A, but misses the qualifying 93-point enrollment in view B. Both views must satisfy the task."
+}

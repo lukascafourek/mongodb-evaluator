@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Result contains extra groups (including a null semester group from jelinkovaa with empty enrollments: [])",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_015"
+}

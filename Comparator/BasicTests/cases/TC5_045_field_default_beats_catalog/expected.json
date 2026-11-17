@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_WEIGHT_PRECEDENCE",
+  "caseId": "TC5_045_field_default_beats_catalog",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.6,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.6,
+      "field": "name"
+    }
+  ],
+  "feedback": "Without a local or global weight, the regular-field default overrides the issue-code catalog coefficient."
+}

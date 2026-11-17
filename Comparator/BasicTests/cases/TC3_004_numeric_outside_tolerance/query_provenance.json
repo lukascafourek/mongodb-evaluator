@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_004_numeric_outside_tolerance",
+  "taskId": "RULE_NUMERIC",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "The computed average differs by more than the configured numeric tolerance.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

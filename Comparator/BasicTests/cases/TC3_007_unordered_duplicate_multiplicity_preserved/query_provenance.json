@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_007_unordered_duplicate_multiplicity_preserved",
+  "taskId": "RULE_ARRAY_MULTIPLICITY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The array contains the same values and duplicate occurrences in a different order.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

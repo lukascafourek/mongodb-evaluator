@@ -1,0 +1,14 @@
+{
+  "taskId": "A1_T2B",
+  "caseId": "TC2_019B_variant_TC19_A1_incorrect_required_command_missing",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "command": "countDocuments",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because FORBIDDEN_COMMAND_USED: forbidden command `countDocuments` was used."
+}

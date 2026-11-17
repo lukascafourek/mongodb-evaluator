@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_RESULT_WINDOW",
+  "caseId": "TC3_024_required_skip_limit_correct",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The result uses the required sort, skip and limit and returns the correct window."
+}

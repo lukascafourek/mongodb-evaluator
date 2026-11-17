@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_055",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $match changed condition to status: \"inactive\"",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 55.",
+    "The inactive filter returns no documents instead of the required students."
+  ]
+}

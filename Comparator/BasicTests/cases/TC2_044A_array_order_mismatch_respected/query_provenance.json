@@ -1,0 +1,9 @@
+{
+  "caseId": "TC2_044A_array_order_mismatch_respected",
+  "taskId": "F2_T2_ARRAY_ORDER_A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "array order flaw",
+  "controlledDifference": "The student query returns the same assessment components in reverse order while array order is configured as significant.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

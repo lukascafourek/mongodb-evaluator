@@ -1,0 +1,14 @@
+{
+  "taskId": "NP11_T2A",
+  "caseId": "TC2_035A_from_TC35_NP11_partial_extra_nested_array_item",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_ARRAY_ITEM",
+      "weight": 0.8,
+      "path": "assessment.components"
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but EXTRA_ARRAY_ITEM: array at the reported path contains an extra item at `assessment.components`."
+}

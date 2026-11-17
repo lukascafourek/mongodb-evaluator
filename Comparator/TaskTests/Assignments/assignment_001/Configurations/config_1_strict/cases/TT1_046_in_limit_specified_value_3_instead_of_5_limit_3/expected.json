@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0
+    }
+  ],
+  "feedback": "The required five-row window contains only three rows. This is a required-window mismatch, not a top-level shape change.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_046"
+}

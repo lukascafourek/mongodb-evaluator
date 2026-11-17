@@ -1,0 +1,18 @@
+{
+  "caseId": "TT1_060",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $match used forbidden operator $where: \"this.scores.length > 0\" (result is otherwise identical)",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 60.",
+    "$where is not permitted inside aggregation $match. The stored identical result was produced by a local interpreter, not MongoDB. See https://www.mongodb.com/docs/manual/reference/operator/aggregation/match/#restrictions"
+  ],
+  "expectedExecution": {
+    "student": {
+      "status": "runtimeError",
+      "messagePattern": "(?is)(\\$where.*(not allowed|not supported)|not allowed.*\\$where)"
+    }
+  }
+}

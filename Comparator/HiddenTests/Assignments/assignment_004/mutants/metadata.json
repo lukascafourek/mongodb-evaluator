@@ -1,0 +1,45 @@
+{
+  "assignmentId": "assignment_004",
+  "mutants": [
+    {
+      "mutantId": "mutant_gte_to_gt",
+      "file": "Assignments/assignment_004/mutants/mutant_gte_to_gt.mongodb.js",
+      "mutationType": "boundary_operator_gte_to_gt",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["hidden_01_boundary", "hidden_03_projection_sort"],
+      "reason": "The task includes score exactly 90; datasets with a score 90 row expose the missing boundary result."
+    },
+    {
+      "mutantId": "mutant_remove_filter",
+      "file": "Assignments/assignment_004/mutants/mutant_remove_filter.mongodb.js",
+      "mutationType": "remove_match_filter",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort"],
+      "reason": "All datasets contain non-matching students that become extra rows if the score filter is removed."
+    },
+    {
+      "mutantId": "mutant_remove_projection",
+      "file": "Assignments/assignment_004/mutants/mutant_remove_projection.mongodb.js",
+      "mutationType": "remove_projection",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort"],
+      "reason": "The comparison requires the exact reference shape; unprojected _id and diagnostic extra fields are reported."
+    },
+    {
+      "mutantId": "mutant_remove_sort",
+      "file": "Assignments/assignment_004/mutants/mutant_remove_sort.mongodb.js",
+      "mutationType": "remove_sort",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["hidden_01_boundary", "hidden_03_projection_sort"],
+      "reason": "The hidden sort datasets insert matching students in a different order than score descending."
+    },
+    {
+      "mutantId": "mutant_wrong_field",
+      "file": "Assignments/assignment_004/mutants/mutant_wrong_field.mongodb.js",
+      "mutationType": "wrong_match_field",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort"],
+      "reason": "Filtering on points instead of score returns the wrong document set."
+    }
+  ]
+}

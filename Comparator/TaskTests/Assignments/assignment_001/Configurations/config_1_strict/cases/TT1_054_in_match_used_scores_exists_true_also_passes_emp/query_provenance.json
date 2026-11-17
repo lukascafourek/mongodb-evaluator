@@ -1,0 +1,13 @@
+{
+  "caseId": "TT1_054",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $match used scores: { $exists: true } (also passes empty array scores: [])",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 54.",
+    "The stored result equals the reference. Allowing empty scores does not change this window; there is no demonstrated extra document on these data.",
+    "The standard TaskTests runner automatically applies dataset_empty_scores_probe.mongodb.js for this case, checks the counterexample, then restores the original dataset before checking the stored output."
+  ]
+}

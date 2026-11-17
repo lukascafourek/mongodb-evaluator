@@ -1,0 +1,82 @@
+[
+  {
+    "username": "kralj",
+    "email": "jakub.kral@fel.cvut.cz",
+    "address": {
+      "city": "Praha",
+      "zip": "16000"
+    },
+    "topScores": [
+      93,
+      94,
+      98
+    ],
+    "averageScore": 376,
+    "totalCredits": 160,
+    "phone": "+420601111000"
+  },
+  {
+    "username": "svobodap",
+    "email": "petr.svoboda@fel.cvut.cz",
+    "address": {
+      "city": "Praha",
+      "zip": "16627"
+    },
+    "topScores": [
+      85,
+      90,
+      95
+    ],
+    "averageScore": 345,
+    "totalCredits": 135,
+    "phone": "+420602222111"
+  },
+  {
+    "username": "dvorakm",
+    "email": "martin.dvorak@fel.cvut.cz",
+    "address": {
+      "city": "Plzeň",
+      "zip": "30100"
+    },
+    "topScores": [
+      79,
+      82,
+      88
+    ],
+    "averageScore": 322,
+    "totalCredits": 110,
+    "phone": "+420605555444"
+  },
+  {
+    "username": "veselal",
+    "email": "lucie.vesela@fel.cvut.cz",
+    "address": {
+      "city": "Hradec Králové",
+      "zip": "50002"
+    },
+    "topScores": [
+      72,
+      74,
+      78
+    ],
+    "averageScore": 294,
+    "totalCredits": 105,
+    "phone": "+420607777666"
+  },
+  {
+    "username": "pokornat",
+    "email": "tereza.pokorna@fel.cvut.cz",
+    "address": {
+      "city": "Ústí nad Labem",
+      "zip": "40001"
+    },
+    "topScores": [
+      68,
+      69,
+      72
+    ],
+    "averageScore": 274,
+    "totalCredits": 65,
+    "phone": "+420608888777"
+  }
+]

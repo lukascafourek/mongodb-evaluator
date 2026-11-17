@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "2.1",
+  "taskId": "RULE_EXECUTION_AVAILABILITY",
+  "caseId": "TC5_062_reference_error_precedes_unavailable",
+  "referenceQuery": {
+    "language": "mongodb.js",
+    "source": "db.students.aggregate([{ \"$match\": { \"_id\": \"stu-2024-001\" } }"
+  },
+  "studentQuery": {
+    "language": "mongodb.js",
+    "source": "// Query against the shared BasicTests dataset.\ndb.students.aggregate([\n  {\n    \"$match\": {\n      \"_id\": \"stu-2024-001\"\n    }\n  },\n  {\n    \"$project\": {\n      \"_id\": 0,\n      \"id\": \"$_id\",\n      \"value\": \"$study.year\"\n    }\n  }\n]);\n"
+  },
+  "configuration": {
+    "projection": {
+      "mode": "exactReferenceShape"
+    },
+    "order": {
+      "mode": "ignore"
+    },
+    "computedFields": [],
+    "arrays": {
+      "defaultOrder": "ignore",
+      "defaultCompleteness": "exact",
+      "paths": {}
+    },
+    "window": {
+      "mode": "none",
+      "limit": null,
+      "skip": null,
+      "allowUnexpectedLimitAsPartial": false,
+      "allowUnexpectedSkipAsPartial": false
+    },
+    "policy": {
+      "requiredCommands": [],
+      "forbiddenCommands": []
+    },
+    "output": {
+      "profile": "extended"
+    }
+  },
+  "datasets": [
+    {
+      "datasetId": "A",
+      "snapshotId": "TC5_062_reference_error_precedes_unavailable-A",
+      "reference": {
+        "execution": {
+          "status": "syntaxError",
+          "source": "parser",
+          "errorCode": "UNEXPECTED_END_OF_QUERY",
+          "message": "Reference query has a missing closing bracket."
+        }
+      },
+      "student": {
+        "execution": {
+          "status": "infrastructureError",
+          "source": "runner",
+          "errorCode": "DATABASE_UNAVAILABLE",
+          "message": "Database connection unavailable."
+        }
+      }
+    }
+  ]
+}

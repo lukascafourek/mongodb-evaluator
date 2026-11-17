@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_017_one_cause_multiple_documents",
+  "taskId": "RULE_SCORING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "One projection omission affects three documents. Apply a single 0.5 coefficient, not 0.5 cubed.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

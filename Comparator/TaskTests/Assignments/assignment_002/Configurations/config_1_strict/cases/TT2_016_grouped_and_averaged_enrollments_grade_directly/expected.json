@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Omission of mandatory $unwind stage (in MongoDB, $avg on an array inside $group does not unwind elements across documents)",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_016"
+}

@@ -1,0 +1,16 @@
+{
+  "taskId": "NP9_T2A",
+  "caseId": "TC2_033A_from_TC33_NP9_partial_unexpected_limit_with_subset",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "UNEXPECTED_LIMIT",
+      "weight": 0.8,
+      "expectedCount": 5,
+      "actualCount": 3,
+      "limitValue": 3
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but UNEXPECTED_LIMIT: an unexpected limit removed expected rows (expected 5, got 3) (limit 3)."
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_093",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project returned flat field city without defined flattenedMapping (data contains both address.city and temporaryAddress.city)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 93."
+  ]
+}

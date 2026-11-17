@@ -1,0 +1,11 @@
+{
+  "caseId": "TT4_008",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Omitted cursor modifier .limit(4) (returns 5 matching students including cernyk instead of 4)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 8."
+  ]
+}

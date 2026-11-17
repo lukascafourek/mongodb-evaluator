@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_036A_from_TC36_NP12_incorrect_wrong_aggregation_group_row",
+  "taskId": "NP12_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "grouping flaw",
+  "controlledDifference": "The student groups by department instead of academic unit, producing different group rows.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC36_NP12_incorrect_wrong_aggregation_group_row",
+  "sourceTaskId": "NP12"
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_051_double_just_outside_boundary",
+  "taskId": "RULE_NUMERIC_TOLERANCE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "controlled query deviation",
+  "controlledDifference": "A Double difference just above the absolute boundary is not tolerated.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

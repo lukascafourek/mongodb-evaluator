@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_054_partial_score_rounds_to_one",
+  "taskId": "RULE_SCORING_ROUNDING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "controlled query deviation",
+  "controlledDifference": "Rounding a partial score of 0.9996 to 1.000 does not change PARTIALLY_CORRECT into CORRECT.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

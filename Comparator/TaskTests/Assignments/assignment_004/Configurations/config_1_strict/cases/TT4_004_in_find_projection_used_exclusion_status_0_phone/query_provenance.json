@@ -1,0 +1,11 @@
+{
+  "caseId": "TT4_004",
+  "taskId": "TASK04_ADVANCED_CERTIFICATION_FIND",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In find() projection used exclusion { status: 0, phone: 0, certifications: 0 } instead of explicit inclusion (leaving contact.office in output)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_4_en scenario 4."
+  ]
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "username": "svobodap",
+    "department": "Computer Science",
+    "reviewScores": [
+      94,
+      91,
+      88
+    ],
+    "averageReviewScore": 91.0,
+    "totalPoints": 97,
+    "title": "Automated Evaluation of NoSQL Queries",
+    "supervisor": "Ing. Jan Marek, Ph.D."
+  },
+  {
+    "username": "horakm",
+    "department": "Cybernetics",
+    "reviewScores": [
+      90,
+      85,
+      80
+    ],
+    "averageReviewScore": 85.0,
+    "totalPoints": 85,
+    "title": "Deep Reinforcement Learning for Drone Control",
+    "supervisor": "doc. Ing. Tomas Vacek, Ph.D."
+  },
+  {
+    "username": "novakj",
+    "department": "Cybernetics",
+    "reviewScores": [
+      90,
+      85,
+      80
+    ],
+    "averageReviewScore": 85.0,
+    "totalPoints": 85,
+    "title": "Robotic Path Planning in Dynamic Environments",
+    "supervisor": "doc. Ing. Tomas Vacek, Ph.D."
+  },
+  {
+    "username": "dvorakm",
+    "department": "Computer Science",
+    "reviewScores": [
+      86,
+      82,
+      78
+    ],
+    "averageReviewScore": 82.0,
+    "totalPoints": 88,
+    "title": "Neural Network Hardware Accelerators on FPGA",
+    "supervisor": "Ing. Marie Prochazkova, Ph.D."
+  },
+  {
+    "username": "cernyk",
+    "department": "Software Engineering",
+    "reviewScores": [
+      81,
+      77,
+      77
+    ],
+    "averageReviewScore": 78.33333333333333,
+    "totalPoints": 85,
+    "title": "Microservice Observability and Distributed Tracing",
+    "supervisor": "Ing. Jan Marek, Ph.D."
+  }
+]

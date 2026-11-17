@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_125",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Configuration has non-existent key studentId, required field birthDate missing in ref. result, and $project in both mandatory and forbiddenCommands",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 125.",
+    "The shared fifth configuration has missing required reference fields/keys and contradictory command requirements. The reference query itself remains valid. Historical individual configuration/reference faults are retained in the description, not injected into this shared reference."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_038_unsupported_irrelevant_analysis",
+  "taskId": "RULE_QUERY_VALIDITY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The same helper syntax is unsupported, but no query policy or derived-value requirement depends on it. Exact visible output suffices.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

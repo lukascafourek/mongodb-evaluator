@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_120",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Placed $limit: 5 before $sort and simultaneously used a combination of $addFields and $unset instead of mandatory $project",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 120."
+  ]
+}

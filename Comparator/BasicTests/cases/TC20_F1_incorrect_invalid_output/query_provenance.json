@@ -1,0 +1,17 @@
+{
+  "caseId": "TC20_F1_incorrect_invalid_output",
+  "taskId": "F1",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "invalid query",
+  "controlledDifference": "The student submission is syntactically invalid and cannot produce a valid MongoDB result.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "The student query is intentionally invalid; stud_result.out is intentionally invalid output."
+  ],
+  "expectedExecution": {
+    "student": {
+      "status": "runtimeError",
+      "messagePattern": "(?i)SyntaxError:"
+    }
+  }
+}

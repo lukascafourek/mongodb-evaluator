@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Query returns an empty set of documents due to a filter error",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_056"
+}

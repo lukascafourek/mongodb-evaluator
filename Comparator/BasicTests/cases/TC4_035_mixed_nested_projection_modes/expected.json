@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_NESTED_OBJECT",
+  "caseId": "TC4_035_mixed_nested_projection_modes",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "An optional profile field may be omitted while the contact object retains its exact shape."
+}

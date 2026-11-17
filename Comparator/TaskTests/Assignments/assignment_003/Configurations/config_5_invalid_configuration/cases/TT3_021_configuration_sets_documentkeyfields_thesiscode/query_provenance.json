@@ -1,0 +1,12 @@
+{
+  "caseId": "TT3_021",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Configuration sets documentKeyFields: [\"thesisCode\"], requires field opponentName, and lists $lookup in both mandatory and forbiddenCommands",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 21.",
+    "The shared fifth configuration has missing required reference fields/keys and contradictory command requirements. The reference query itself remains valid. Historical individual configuration/reference faults are retained in the description, not injected into this shared reference."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_VERDICT_PRIORITY",
+  "caseId": "TC5_056_config_error_precedes_wrong_document",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_COMPARISON_CONFIG",
+      "weight": null
+    }
+  ],
+  "feedback": "An invalid projection mode causes CONFIG_ERROR before a separately incorrect student selection can be graded."
+}

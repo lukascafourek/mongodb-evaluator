@@ -1,0 +1,6 @@
+{
+  "caseId": "TC2_054C_unordered_limit_returns_too_many_partial",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": "Task15 comparator-level fixture with hand-authored result evidence.",
+  "taskId": "GENERIC_UNORDERED_LIMIT"
+}

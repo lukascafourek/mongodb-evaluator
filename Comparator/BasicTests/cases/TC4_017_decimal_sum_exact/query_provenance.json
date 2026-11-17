@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_017_decimal_sum_exact",
+  "taskId": "RULE_BSON_TYPES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Decimal128 addition preserves the exact course-credit-derived decimal sum.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

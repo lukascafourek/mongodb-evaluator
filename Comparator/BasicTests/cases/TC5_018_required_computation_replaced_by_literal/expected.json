@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_COMPUTED_PROVENANCE",
+  "caseId": "TC5_018_required_computation_replaced_by_literal",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "COMPUTATION_REQUIREMENT_NOT_MET",
+      "weight": 0,
+      "field": "total"
+    }
+  ],
+  "feedback": "The correct total 15 is calculated from course credits times tag count, but the student replaces the required computation with a constant."
+}

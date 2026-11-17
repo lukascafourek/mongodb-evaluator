@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_033_required_operator_only_string",
+  "taskId": "RULE_COMMAND_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "policy flaw",
+  "controlledDifference": "The required group operator appears only in a string literal, not as a pipeline stage.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

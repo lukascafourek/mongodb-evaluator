@@ -1,0 +1,21 @@
+{
+  "taskId": "RULE_SCORING",
+  "caseId": "TC3_048_severe_issue_dominates_partial",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0,
+      "field": "score",
+      "expected": 91,
+      "actual": 88
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8,
+      "field": "debug"
+    }
+  ],
+  "feedback": "An incorrect field value makes the result incorrect despite a separate partial projection error."
+}

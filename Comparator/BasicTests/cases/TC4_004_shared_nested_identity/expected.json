@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_VISIBLE_EVIDENCE",
+  "caseId": "TC4_004_shared_nested_identity",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [
+    {
+      "code": "ACCEPTABLE_PROJECTION_DIFFERENCE",
+      "weight": 1
+    }
+  ],
+  "feedback": "A shared nested identifier establishes correspondence despite omitted optional fields."
+}

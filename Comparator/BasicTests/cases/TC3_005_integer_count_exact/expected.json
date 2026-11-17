@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_NUMERIC",
+  "caseId": "TC3_005_integer_count_exact",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "The computed count matches the reference with zero numeric tolerance."
+}

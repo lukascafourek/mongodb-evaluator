@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0.0
+    },
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Student pokornat with a draft thesis (averageReviewScore: 92.0) enters 1st place and pushes out cernyk due to $limit: 5",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_015"
+}

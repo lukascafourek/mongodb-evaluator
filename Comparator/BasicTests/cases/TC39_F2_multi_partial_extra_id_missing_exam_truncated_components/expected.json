@@ -1,0 +1,27 @@
+{
+  "taskId": "F2",
+  "caseId": "TC39_F2_multi_partial_extra_id_missing_exam_truncated_components",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "_id",
+      "path": "$._id",
+      "weight": 0.8
+    },
+    {
+      "code": "MISSING_FIELD",
+      "field": "assessment.exam",
+      "path": "$.assessment.exam",
+      "weight": 0.5
+    },
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "field": "assessment.components",
+      "path": "$.assessment.components",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The correct subject was returned, but the result has several structural issues: it includes `_id`, omits the nested evaluation flag, and returns only part of the evaluation component list. Remove `_id` and return the complete evaluation information."
+}

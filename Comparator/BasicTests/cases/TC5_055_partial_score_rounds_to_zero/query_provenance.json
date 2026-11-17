@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_055_partial_score_rounds_to_zero",
+  "taskId": "RULE_SCORING_ROUNDING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "controlled query deviation",
+  "controlledDifference": "Rounding a partial score of 0.0004 to 0.000 does not change PARTIALLY_CORRECT into INCORRECT.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

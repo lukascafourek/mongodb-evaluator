@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_001B_variant_TC01_F1_correct_exact_reference_shape",
+  "taskId": "F1_T2B",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "Same as the reference query.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC01_F1_correct_exact_reference_shape",
+  "sourceTaskId": "F1"
+}

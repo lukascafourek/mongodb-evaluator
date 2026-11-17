@@ -1,0 +1,56 @@
+[
+  {
+    "department": "Electronics",
+    "semester": "Winter",
+    "creditSummary": {
+      "totalCredits": 5,
+      "maxCourseCredits": 5
+    },
+    "uniqueStudents": [
+      "pokornat"
+    ],
+    "averageGrade": 3.0,
+    "enrollmentCount": 1
+  },
+  {
+    "department": "Software Engineering",
+    "semester": "Winter",
+    "creditSummary": {
+      "totalCredits": 9,
+      "maxCourseCredits": 5
+    },
+    "uniqueStudents": [
+      "kralj"
+    ],
+    "averageGrade": 2.75,
+    "enrollmentCount": 2
+  },
+  {
+    "department": "Cybernetics",
+    "semester": "Summer",
+    "creditSummary": {
+      "totalCredits": 10,
+      "maxCourseCredits": 5
+    },
+    "uniqueStudents": [
+      "svobodap",
+      "horakm"
+    ],
+    "averageGrade": 2.0,
+    "enrollmentCount": 2
+  },
+  {
+    "department": "Cybernetics",
+    "semester": "Winter",
+    "creditSummary": {
+      "totalCredits": 16,
+      "maxCourseCredits": 6
+    },
+    "uniqueStudents": [
+      "novakj",
+      "svobodap"
+    ],
+    "averageGrade": 1.6666666666666667,
+    "enrollmentCount": 3
+  }
+]

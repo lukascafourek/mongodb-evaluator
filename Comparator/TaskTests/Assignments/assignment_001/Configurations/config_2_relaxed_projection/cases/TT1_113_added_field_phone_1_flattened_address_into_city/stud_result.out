@@ -1,0 +1,67 @@
+[
+  {
+    "username": "svobodap",
+    "topScores": [
+      95,
+      90,
+      85
+    ],
+    "totalCredits": 135,
+    "bodovyPrumer": 86.25,
+    "city": "Praha",
+    "zip": "16627",
+    "phone": "+420602222111"
+  },
+  {
+    "username": "horakm",
+    "topScores": [
+      90,
+      85,
+      80
+    ],
+    "totalCredits": 85,
+    "bodovyPrumer": 85.0,
+    "city": "Brno",
+    "zip": "60200",
+    "phone": "+420604444333"
+  },
+  {
+    "username": "novakj",
+    "topScores": [
+      90,
+      85,
+      80
+    ],
+    "totalCredits": 85,
+    "bodovyPrumer": 85.0,
+    "city": "Brno",
+    "zip": "60200",
+    "phone": "+420603333222"
+  },
+  {
+    "username": "dvorakm",
+    "topScores": [
+      88,
+      82,
+      79
+    ],
+    "totalCredits": 110,
+    "bodovyPrumer": 80.5,
+    "city": "Plzeň",
+    "zip": "30100",
+    "phone": "+420605555444"
+  },
+  {
+    "username": "cernyk",
+    "topScores": [
+      83,
+      82,
+      80
+    ],
+    "totalCredits": 140,
+    "bodovyPrumer": 78.33333333333333,
+    "city": "Olomouc",
+    "zip": "77900",
+    "phone": "+420606666555"
+  }
+]

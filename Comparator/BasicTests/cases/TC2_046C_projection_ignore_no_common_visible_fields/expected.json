@@ -1,0 +1,13 @@
+{
+  "taskId": "PROJECTION_IGNORE_EVIDENCE",
+  "caseId": "TC2_046C_projection_ignore_no_common_visible_fields",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "NO_COMMON_VISIBLE_FIELDS",
+      "weight": null
+    }
+  ],
+  "feedback": "The result needs manual review because NO_COMMON_VISIBLE_FIELDS: no common visible field value proves that the compared rows refer to the same document under projection.ignore."
+}

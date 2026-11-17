@@ -1,0 +1,905 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ComparatorEvaluationResult",
+  "description": "Version 2.1 design contract. Fixture outputs remain accepted. Extended output requires per-issue messages, scoring provenance and execution status. Arithmetic, evidence validity and decision consistency require semantic validation.",
+  "$ref": "#/$defs/result",
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": [
+        "taskId",
+        "verdict",
+        "weight",
+        "issues"
+      ],
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caseId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict": {
+          "enum": [
+            "CORRECT",
+            "PARTIALLY_CORRECT",
+            "INCORRECT",
+            "NEEDS_REVIEW",
+            "CONFIG_ERROR"
+          ]
+        },
+        "weight": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "feedback": {
+          "type": "string",
+          "deprecated": true,
+          "description": "Optional legacy fixture text. Production feedback is issues[].message; no generated deterministic narrative."
+        },
+        "schemaVersion": {
+          "const": "2.1"
+        },
+        "outputProfile": {
+          "enum": [
+            "fixture",
+            "extended"
+          ],
+          "default": "fixture"
+        },
+        "aggregationMode": {
+          "enum": [
+            "minimumIssueWeight",
+            "productIssueWeights",
+            "sumIssuePenalties"
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/summary"
+        },
+        "datasetId": {
+          "type": "string"
+        },
+        "datasetResults": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/result"
+              },
+              {
+                "required": [
+                  "datasetId"
+                ]
+              }
+            ]
+          }
+        },
+        "evaluation": {
+          "type": "object",
+          "required": [
+            "mode",
+            "aggregation"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "singleDataset",
+                "perDataset"
+              ]
+            },
+            "aggregation": {
+              "const": "allMustPass"
+            },
+            "datasetIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "advisory": {
+          "type": "object",
+          "description": "Optional support-layer output. Never changes the deterministic verdict or weight.",
+          "required": [
+            "source",
+            "message",
+            "affectsVerdict"
+          ],
+          "properties": {
+            "source": {
+              "enum": [
+                "LLM",
+                "HEURISTIC",
+                "HUMAN"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "affectsVerdict": {
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "executionStatus": {
+          "enum": [
+            "completed",
+            "unavailable"
+          ]
+        },
+        "configurationProvenance": {
+          "type": "object",
+          "properties": {
+            "preset": {
+              "enum": [
+                "RELAXED_PROJECTION",
+                "RELAXED_ORDER",
+                "REFERENCE_COMPATIBLE",
+                "PRACTICE_LENIENT",
+                "DEFAULT_STRICT"
+              ]
+            },
+            "resolvedConfigHash": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "preset",
+            "resolvedConfigHash"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CORRECT"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "weight": {
+                "const": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "INCORRECT"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "weight": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "NEEDS_REVIEW",
+                  "CONFIG_ERROR"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "weight": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "PARTIALLY_CORRECT"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "outputProfile"
+            ],
+            "properties": {
+              "outputProfile": {
+                "const": "extended"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "schemaVersion",
+              "aggregationMode",
+              "summary",
+              "executionStatus",
+              "configurationProvenance"
+            ],
+            "properties": {
+              "issues": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/extendedIssue"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "executionStatus"
+            ],
+            "properties": {
+              "executionStatus": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "NEEDS_REVIEW",
+                  "INCORRECT",
+                  "CONFIG_ERROR"
+                ]
+              },
+              "issues": {
+                "contains": {
+                  "properties": {
+                    "code": {
+                      "const": "EVALUATION_UNAVAILABLE"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "outputProfile",
+              "evaluation"
+            ],
+            "properties": {
+              "outputProfile": {
+                "const": "extended"
+              },
+              "evaluation": {
+                "required": [
+                  "mode"
+                ],
+                "properties": {
+                  "mode": {
+                    "const": "perDataset"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "datasetResults"
+            ],
+            "properties": {
+              "evaluation": {
+                "required": [
+                  "datasetIds"
+                ],
+                "properties": {
+                  "datasetIds": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "datasetResults": {
+                "minItems": 1,
+                "items": {
+                  "required": [
+                    "outputProfile"
+                  ],
+                  "properties": {
+                    "outputProfile": {
+                      "const": "extended"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "issue": {
+      "type": "object",
+      "required": [
+        "code",
+        "weight"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "weight": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "field": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "referenceField": {
+          "type": "string"
+        },
+        "command": {
+          "type": "string"
+        },
+        "datasetId": {
+          "type": "string"
+        },
+        "documentKey": {},
+        "groupKey": {},
+        "missingKey": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected": {},
+        "actual": {},
+        "value": {},
+        "expectedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actualCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limitValue": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipValue": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expectedLimit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ruleScope": {
+          "enum": [
+            "GENERAL",
+            "MONGODB_SPECIFIC"
+          ]
+        },
+        "category": {
+          "enum": [
+            "DOCUMENT_SET",
+            "ORDERING",
+            "PROJECTION",
+            "FIELD_VALUE",
+            "COMPUTED_FIELD",
+            "NESTED_STRUCTURE",
+            "ARRAY",
+            "LIMIT_SKIP",
+            "QUERY_COMMAND",
+            "AMBIGUITY",
+            "CONFIGURATION",
+            "STRUCTURE_GROUPING",
+            "OUTPUT_FORMAT",
+            "BSON_TYPE",
+            "NONDETERMINISM",
+            "DATASET_EVALUATION",
+            "INPUT_PROTOCOL",
+            "EXECUTION",
+            "NUMERIC_EVIDENCE"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "INFO",
+            "PARTIAL",
+            "SEVERE",
+            "REVIEW",
+            "CONFIG"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetPath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "affectedDocuments": {
+          "type": "array",
+          "items": {}
+        },
+        "penalty": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "causeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrenceCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "severity"
+            ],
+            "properties": {
+              "severity": {
+                "const": "INFO"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "weight": {
+                "const": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "severity"
+            ],
+            "properties": {
+              "severity": {
+                "const": "SEVERE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "weight": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "severity"
+            ],
+            "properties": {
+              "severity": {
+                "const": "PARTIAL"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "severity"
+            ],
+            "properties": {
+              "severity": {
+                "const": "REVIEW"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "weight": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "severity"
+            ],
+            "properties": {
+              "severity": {
+                "const": "CONFIG"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "weight": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "extendedIssue": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/issue"
+        },
+        {
+          "required": [
+            "ruleScope",
+            "category",
+            "severity",
+            "message",
+            "targetPath",
+            "affectedDocuments",
+            "causeId"
+          ]
+        }
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "referenceDocumentCount",
+        "studentDocumentCount",
+        "matchedDocumentCount",
+        "missingDocumentCount",
+        "extraDocumentCount",
+        "totalIssuesCount",
+        "severeIssuesCount",
+        "partialIssuesCount",
+        "informationalIssuesCount",
+        "reviewIssuesCount",
+        "configurationIssuesCount",
+        "orderMatched"
+      ],
+      "properties": {
+        "referenceDocumentCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "studentDocumentCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "matchedDocumentCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "missingDocumentCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "extraDocumentCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "totalIssuesCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "severeIssuesCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "partialIssuesCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "informationalIssuesCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reviewIssuesCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "configurationIssuesCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "orderMatched": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "kind",
+        "description"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "QUERY_AST",
+            "FIELD_LINEAGE",
+            "REFERENCE_RESULT",
+            "FULL_REFERENCE",
+            "SORT_KEYS",
+            "DATASET",
+            "SANDBOX_PROBE",
+            "NONDETERMINISM",
+            "TYPE_METADATA",
+            "EXECUTION_STATUS",
+            "CONFIGURATION"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "datasetId": {
+          "type": "string"
+        },
+        "queryHash": {
+          "type": "string"
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "SANDBOX_PROBE"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "datasetId",
+              "details"
+            ],
+            "properties": {
+              "details": {
+                "type": "object",
+                "properties": {
+                  "transformation": {
+                    "enum": [
+                      "removeFinalLimit",
+                      "removeFinalSkip"
+                    ]
+                  },
+                  "astNodePath": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "snapshotId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "originalQueryHash": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "modifiedQueryHash": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "status": {
+                    "enum": [
+                      "success",
+                      "unavailable"
+                    ]
+                  },
+                  "complete": {
+                    "type": "boolean"
+                  },
+                  "matchesReference": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "transformation",
+                  "astNodePath",
+                  "snapshotId",
+                  "originalQueryHash",
+                  "modifiedQueryHash",
+                  "status",
+                  "complete",
+                  "matchesReference"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "status": {
+                          "const": "success"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "complete": {
+                          "const": true
+                        },
+                        "matchesReference": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "else": {
+                      "required": [
+                        "reason"
+                      ],
+                      "properties": {
+                        "matchesReference": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

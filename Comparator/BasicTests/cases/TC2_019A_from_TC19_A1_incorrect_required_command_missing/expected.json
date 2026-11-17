@@ -1,0 +1,14 @@
+{
+  "taskId": "A1_T2A",
+  "caseId": "TC2_019A_from_TC19_A1_incorrect_required_command_missing",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "REQUIRED_COMMAND_MISSING",
+      "command": "aggregate",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because REQUIRED_COMMAND_MISSING: required command `aggregate` was not used."
+}

@@ -1,0 +1,64 @@
+db.students.aggregate([
+  {
+    "$match": {
+      "status": "active"
+    }
+  },
+  {
+    "$lookup": {
+      "from": "theses",
+      "localField": "thesisId",
+      "foreignField": "_id",
+      "as": "thesis"
+    }
+  },
+  {
+    "$project": {
+      "username": 1,
+      "department": 1,
+      "thesis": [
+        {
+          "title": {
+            "$first": "$thesis.title"
+          },
+          "supervisor": {
+            "$first": "$thesis.supervisor"
+          }
+        }
+      ],
+      "reviewScores": {
+        "$sortArray": {
+          "input": {
+            "$first": "$thesis.reviewScores"
+          },
+          "sortBy": -1
+        }
+      },
+      "averageReviewScore": {
+        "$avg": {
+          "$first": "$thesis.reviewScores"
+        }
+      },
+      "totalPoints": {
+        "$add": [
+          {
+            "$first": "$thesis.basePoints"
+          },
+          "$bonusPoints"
+        ]
+      }
+    }
+  },
+  {
+    "$sort": {
+      "averageReviewScore": -1,
+      "username": 1
+    }
+  },
+  {
+    "$skip": 1
+  },
+  {
+    "$limit": 5
+  }
+]);

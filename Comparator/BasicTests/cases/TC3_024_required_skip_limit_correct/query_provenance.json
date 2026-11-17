@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_024_required_skip_limit_correct",
+  "taskId": "RULE_RESULT_WINDOW",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "identical to reference",
+  "controlledDifference": "The result uses the required sort, skip and limit and returns the correct window.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

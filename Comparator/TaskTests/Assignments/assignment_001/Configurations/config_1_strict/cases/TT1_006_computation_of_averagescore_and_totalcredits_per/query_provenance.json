@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_006",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Computation of averageScore and totalCredits performed in a preceding $addFields stage and fields only selected in $project",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 6."
+  ]
+}

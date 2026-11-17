@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_VISIBLE_EVIDENCE",
+  "caseId": "TC4_001_disjoint_visible_fields",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "NO_COMMON_VISIBLE_FIELDS",
+      "weight": null
+    }
+  ],
+  "feedback": "Disjoint visible fields do not establish document correspondence when projection is optional."
+}

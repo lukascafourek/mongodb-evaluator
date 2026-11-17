@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_CONFIGURATION",
+  "caseId": "TC3_045_negative_numeric_tolerance_config",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "INVALID_NUMERIC_TOLERANCE",
+      "weight": null,
+      "field": "average"
+    }
+  ],
+  "feedback": "A negative numeric tolerance makes the comparison configuration invalid."
+}

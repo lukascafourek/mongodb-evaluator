@@ -1,0 +1,29 @@
+{
+  "courseCode": "CTU-MDB-201",
+  "title": "MongoDB and Document Databases",
+  "credits": 5,
+  "language": "English",
+  "instructors": [
+    {
+      "name": "Tomas Horak",
+      "role": "lecturer",
+      "email": "tomas.horak@cvut.cz"
+    }
+  ],
+  "assessment": {
+    "components": [
+      {
+        "type": "query assignment",
+        "weight": 40
+      },
+      {
+        "type": "oral exam",
+        "weight": 20
+      },
+      {
+        "type": "final test",
+        "weight": 40
+      }
+    ]
+  }
+}

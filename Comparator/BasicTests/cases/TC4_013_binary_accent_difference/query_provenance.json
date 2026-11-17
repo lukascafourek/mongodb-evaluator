@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_013_binary_accent_difference",
+  "taskId": "RULE_STRING_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Binary string comparison preserves accent differences.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,7 @@
+{
+  "commands": [
+    "mapReduce"
+  ],
+  "hasLimit": false,
+  "hasSkip": false
+}

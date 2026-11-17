@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_BSON_TYPES",
+  "caseId": "TC4_017_decimal_sum_exact",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "Decimal128 addition preserves the exact course-credit-derived decimal sum."
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_024_mixed_array_order_policies",
+  "taskId": "RULE_ARRAY_ORDER",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Only the ordered steps incur a penalty when both nested arrays are reversed.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

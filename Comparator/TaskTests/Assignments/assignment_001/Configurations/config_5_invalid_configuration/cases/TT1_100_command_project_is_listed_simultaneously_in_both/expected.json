@@ -1,0 +1,13 @@
+{
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "CONFIG_CONTRADICTORY_COMMANDS",
+      "weight": null
+    }
+  ],
+  "feedback": "The case configuration requires and forbids `$project` simultaneously. The shared reference is not changed.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_100"
+}

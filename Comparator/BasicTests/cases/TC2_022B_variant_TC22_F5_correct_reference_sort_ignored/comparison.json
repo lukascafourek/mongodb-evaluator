@@ -1,0 +1,44 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape"
+  },
+  "order": {
+    "mode": "ignore"
+  },
+  "computedFields": [],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "allowSubsetAsPartial",
+    "paths": {
+      "instructors": {
+        "order": "ignore",
+        "completeness": "allowSubsetAsPartial"
+      },
+      "semesterOffered": {
+        "order": "ignore",
+        "completeness": "allowSubsetAsPartial"
+      },
+      "prerequisites": {
+        "order": "ignore",
+        "completeness": "allowSubsetAsPartial"
+      },
+      "tags": {
+        "order": "ignore",
+        "completeness": "allowSubsetAsPartial"
+      }
+    }
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [
+      "find"
+    ],
+    "forbiddenCommands": []
+  }
+}

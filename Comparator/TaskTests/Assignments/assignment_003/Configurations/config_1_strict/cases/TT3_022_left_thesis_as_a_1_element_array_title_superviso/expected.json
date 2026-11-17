@@ -1,0 +1,21 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_VALUE",
+      "weight": 0
+    },
+    {
+      "code": "ARRAY_ORDER_MISMATCH",
+      "weight": 0.8
+    },
+    {
+      "code": "ORDER_MISMATCH",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "thesis has the wrong nested type, reviewScores has the wrong order and document tie ordering differs.",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "caseId": "TT3_022"
+}

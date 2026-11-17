@@ -1,0 +1,15 @@
+{
+  "studentQueryKind": "multi-error nested projection flaw",
+  "controlledDifferences": [
+    "forgot to exclude _id in aggregation projection",
+    "omitted assessment.exam",
+    "sliced assessment.components"
+  ],
+  "caseId": "TC2_039A_from_TC39_F2_multi_partial_extra_id_missing_exam_trunca",
+  "taskId": "F2_T2A",
+  "referenceQuerySolvesTask": true,
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC39_F2_multi_partial_extra_id_missing_exam_truncated_components",
+  "sourceTaskId": "F2"
+}

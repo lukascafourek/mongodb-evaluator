@@ -1,0 +1,17 @@
+[
+  {
+    "department": "Department of Computer Science",
+    "level": "Bachelor",
+    "count": 2
+  },
+  {
+    "department": "Department of Computer Science",
+    "level": "Master",
+    "count": 2
+  },
+  {
+    "department": "Department of Mathematics",
+    "level": "Bachelor",
+    "count": 2
+  }
+]

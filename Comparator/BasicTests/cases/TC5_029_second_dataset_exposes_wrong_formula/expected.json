@@ -1,0 +1,15 @@
+{
+  "taskId": "RULE_MULTI_DATASET",
+  "caseId": "TC5_029_second_dataset_exposes_wrong_formula",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0,
+      "referenceField": "total",
+      "datasetId": "B"
+    }
+  ],
+  "feedback": "Addition and multiplication agree for source factors 2 and 2, but disagree for 3 and 2."
+}

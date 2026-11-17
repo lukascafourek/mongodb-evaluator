@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_034_normalized_object_extra_field",
+  "taskId": "RULE_NESTED_OBJECT",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "An extra nested field remains an extra-field difference after normalization.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

@@ -1,0 +1,13 @@
+{
+  "taskId": "PROJECTION_IGNORE_EVIDENCE",
+  "caseId": "TC2_046D_projection_ignore_common_field_conflict",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because WRONG_DOCUMENT_SET: the visible top-level row set does not match the expected result."
+}

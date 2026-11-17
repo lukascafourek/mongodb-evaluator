@@ -1,0 +1,41 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape"
+  },
+  "order": {
+    "mode": "ignore"
+  },
+  "computedFields": [],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {}
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": []
+  },
+  "scoring": {
+    "aggregationMode": "productIssueWeights",
+    "roundingDecimals": 3,
+    "suppressDuplicateCauses": true,
+    "weights": {}
+  },
+  "input": {
+    "format": "json",
+    "unknownNumericType": "reviewWhenMaterial"
+  },
+  "numeric": {
+    "double": {
+      "absoluteTolerance": 1e-12,
+      "relativeTolerance": 1e-12
+    }
+  }
+}

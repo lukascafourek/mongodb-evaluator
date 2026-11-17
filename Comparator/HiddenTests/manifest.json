@@ -1,0 +1,18 @@
+{
+  "purpose": "Teacher-supplied examples of alternative / hidden datasets for extending the MongoDB comparator",
+  "source_archive": "MongoComparator-accepted-baseline-m2-wrong-field-value-2026-07-04(1) (1).zip",
+  "original_fixtures_modified": false,
+  "assignment_count": 7,
+  "visible_dataset_count": 7,
+  "hidden_dataset_count": 21,
+  "query_mutant_count": 38,
+  "historical_mutant_classifications": {
+    "non_equivalent": 36,
+    "equivalent_under_config": 2
+  },
+  "automatic_hidden_dataset_generator_included": false,
+  "policy_variants": [
+    "assignment_004",
+    "assignment_005"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "caseId": "TT3_004",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Omitted $unwind: \"$thesis\" (and used $first only for scalar calculations), leaving thesis as a 1-element array [{ title, supervisor }]",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 4.",
+    "thesis has array type instead of the required object; this profile does not enable single-element object-array normalization."
+  ]
+}

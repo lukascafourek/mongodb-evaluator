@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_NESTED_OBJECT",
+  "caseId": "TC4_032_scalar_array_not_object",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_TYPE",
+      "weight": 0.8,
+      "field": "profile"
+    }
+  ],
+  "feedback": "A singleton scalar array cannot normalize to the required profile object."
+}

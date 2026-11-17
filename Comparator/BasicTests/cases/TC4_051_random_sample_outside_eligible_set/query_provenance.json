@@ -1,0 +1,11 @@
+{
+  "caseId": "TC4_051_random_sample_outside_eligible_set",
+  "taskId": "RULE_NONDETERMINISM",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "sample restricted to an ineligible record",
+  "controlledDifference": "The student samples only an ineligible student, so the selection error is certain despite the $sample operator and takes precedence over nondeterminism.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The reference result is one possible sample; the student result is deterministic."
+  ]
+}

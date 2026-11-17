@@ -1,0 +1,17 @@
+[
+  {
+    "username": "cernyk",
+    "email": "karel.cerny@fel.cvut.cz",
+    "address": {
+      "city": "Olomouc",
+      "zip": "77900"
+    },
+    "topScores": [
+      83,
+      82,
+      80
+    ],
+    "averageScore": 78.33333333333333,
+    "totalCredits": 140
+  }
+]

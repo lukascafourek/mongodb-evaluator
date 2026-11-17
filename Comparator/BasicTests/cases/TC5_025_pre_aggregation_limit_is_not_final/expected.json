@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_CONTROLLED_PROBES",
+  "caseId": "TC5_025_pre_aggregation_limit_is_not_final",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "WRONG_COMPUTED_VALUE",
+      "weight": 0,
+      "referenceField": "total"
+    }
+  ],
+  "feedback": "A limit before summing changes the computed input. It is not an eligible final-window probe and the wrong primary sum is independently established."
+}

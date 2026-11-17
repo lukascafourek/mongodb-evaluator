@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_018_decimal_sum_wrong_value",
+  "taskId": "RULE_BSON_TYPES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Using the wrong Decimal128 operand changes the course-credit-derived decimal sum by one hundredth.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

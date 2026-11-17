@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_ARRAY_SUBSET",
+  "caseId": "TC3_014_empty_array_subset_disallowed",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "EMPTY_ARRAY_INSTEAD_OF_VALUES",
+      "weight": 0,
+      "field": "items"
+    }
+  ],
+  "feedback": "An empty array violates the requirement for a nonempty subset."
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "TC5_053_independent_missing_fields_same_code",
+  "taskId": "RULE_SCORING_CAUSES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "controlled query deviation",
+  "controlledDifference": "Two independently required missing fields share MISSING_FIELD but are distinct causes and both penalties apply.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

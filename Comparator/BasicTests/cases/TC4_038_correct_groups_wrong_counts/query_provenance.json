@@ -1,0 +1,9 @@
+{
+  "caseId": "TC4_038_correct_groups_wrong_counts",
+  "taskId": "RULE_GROUPING",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "Complete group keys are correct, but summing two per source row doubles each count.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

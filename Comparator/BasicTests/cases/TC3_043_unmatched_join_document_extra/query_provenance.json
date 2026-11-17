@@ -1,0 +1,9 @@
+{
+  "caseId": "TC3_043_unmatched_join_document_extra",
+  "taskId": "RULE_JOIN",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result flaw",
+  "controlledDifference": "An unmatched primary document is retained although the task requires an inner join.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": []
+}

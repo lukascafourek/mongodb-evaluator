@@ -1,0 +1,10 @@
+{
+  "commands": [
+    "aggregate"
+  ],
+  "pipelineStages": [
+    "$match",
+    "$project",
+    "$limit"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "taskId": "GENERIC_GAP_NESTED_SHAPE",
+  "caseId": "TC2_049A_nested_object_missing_subfield",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "field": "address.country",
+      "path": "$[*].address.country",
+      "weight": 0.5
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but MISSING_FIELD: required field `address.country` is missing at `$[*].address.country`."
+}

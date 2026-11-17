@@ -1,0 +1,21 @@
+{
+  "taskId": "A5_T2B",
+  "caseId": "TC2_018B_variant_TC18_A5_partial_courses_array_truncated",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "EXTRA_FIELD",
+      "field": "tests2ExtraField",
+      "path": "$[*].tests2ExtraField",
+      "weight": 0.8
+    },
+    {
+      "code": "NESTED_ARRAY_TRUNCATED",
+      "field": "courses",
+      "path": "$[campus='Dejvice'].courses",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but EXTRA_FIELD: extra field `tests2ExtraField` is present at `$[*].tests2ExtraField`; and NESTED_ARRAY_TRUNCATED: array `courses` contains only part of the expected elements at `$[campus='Dejvice'].courses`."
+}

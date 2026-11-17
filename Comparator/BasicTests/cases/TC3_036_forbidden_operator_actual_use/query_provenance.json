@@ -1,0 +1,11 @@
+{
+  "caseId": "TC3_036_forbidden_operator_actual_use",
+  "taskId": "RULE_COMMAND_POLICY",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "policy flaw",
+  "controlledDifference": "The visible result is correct, but the query uses the forbidden function operator.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The function expression requires server-side JavaScript."
+  ]
+}

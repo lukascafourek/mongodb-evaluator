@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_FLATTENING",
+  "caseId": "TC4_021_flattened_duplicate_leaf_ambiguity",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "AMBIGUOUS_FIELD_MATCH",
+      "weight": null,
+      "field": "city"
+    }
+  ],
+  "feedback": "A flat city value has two equally valid reference paths and requires review."
+}

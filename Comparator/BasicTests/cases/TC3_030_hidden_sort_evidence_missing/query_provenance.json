@@ -1,0 +1,11 @@
+{
+  "caseId": "TC3_030_hidden_sort_evidence_missing",
+  "taskId": "RULE_HIDDEN_SORT_KEYS",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "configuration control",
+  "controlledDifference": "The configuration refers to a missing file containing required sort-key values.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "The required order_evidence.json file is deliberately absent."
+  ]
+}

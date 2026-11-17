@@ -1,0 +1,13 @@
+{
+  "taskId": "GENERIC_NESTED_FLATTENING",
+  "caseId": "TC2_055D_nested_flattening_ambiguous_needs_review",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "AMBIGUOUS_FIELD_MATCH",
+      "weight": null
+    }
+  ],
+  "feedback": "The result needs manual review because AMBIGUOUS_FIELD_MATCH."
+}

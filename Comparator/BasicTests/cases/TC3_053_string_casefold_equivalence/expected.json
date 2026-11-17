@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_STRING_POLICY",
+  "caseId": "TC3_053_string_casefold_equivalence",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "Different letter case is accepted under case-insensitive value comparison."
+}

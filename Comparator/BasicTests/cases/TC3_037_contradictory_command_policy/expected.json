@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_CONFIGURATION",
+  "caseId": "TC3_037_contradictory_command_policy",
+  "verdict": "CONFIG_ERROR",
+  "weight": null,
+  "issues": [
+    {
+      "code": "CONFIG_CONTRADICTORY_COMMANDS",
+      "weight": null,
+      "command": "$group"
+    }
+  ],
+  "feedback": "The same group operator is both required and forbidden by the configuration."
+}

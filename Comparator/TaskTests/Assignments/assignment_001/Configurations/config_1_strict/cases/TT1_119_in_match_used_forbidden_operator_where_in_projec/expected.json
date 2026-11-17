@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "weight": 0
+    }
+  ],
+  "feedback": "The forbidden $where is structurally present and the MongoDB query fails before returning documents. Projection and ordering differences observable only in the synthetic stored output are not reported as runtime result mismatches.",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "caseId": "TT1_119"
+}

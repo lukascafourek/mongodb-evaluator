@@ -1,0 +1,21 @@
+{
+  "taskId": "GENERIC_NESTED_FLATTENING",
+  "caseId": "TC2_055C_nested_flattening_exact_projection_partial",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.5,
+  "issues": [
+    {
+      "code": "MISSING_FIELD",
+      "weight": 0.5
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    },
+    {
+      "code": "EXTRA_FIELD",
+      "weight": 0.8
+    }
+  ],
+  "feedback": "The main visible result is partially correct, but MISSING_FIELD; EXTRA_FIELD; EXTRA_FIELD."
+}

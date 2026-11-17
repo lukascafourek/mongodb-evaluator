@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_025",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project omitted username and thesis.title, and returned flat field department without flattenedMapping (collides between students and theses)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 25."
+  ]
+}

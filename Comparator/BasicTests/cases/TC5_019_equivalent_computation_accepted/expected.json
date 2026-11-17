@@ -1,0 +1,8 @@
+{
+  "taskId": "RULE_COMPUTED_PROVENANCE",
+  "caseId": "TC5_019_equivalent_computation_accepted",
+  "verdict": "CORRECT",
+  "weight": 1,
+  "issues": [],
+  "feedback": "Commutative operand order is a correct alternative; AST equality is not required."
+}

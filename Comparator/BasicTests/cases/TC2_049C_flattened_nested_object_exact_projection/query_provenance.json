@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_049C_flattened_nested_object_exact_projection",
+  "taskId": "GENERIC_GAP_NESTED_SHAPE",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "result-level flattened nested object case",
+  "controlledDifference": "Flattened nested object is not equivalent under exactReferenceShape.",
+  "resultFilesExpectedToComeFromQueries": false,
+  "notes": [
+    "Result files are hand-authored to isolate comparator behavior."
+  ]
+}

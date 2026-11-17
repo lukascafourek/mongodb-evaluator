@@ -1,0 +1,13 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Both array element order and document order differ, which is allowed in Config 3 (requireElementOrder: false, requireDocumentOrder: false)",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_019"
+}

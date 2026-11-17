@@ -1,0 +1,38 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape"
+  },
+  "order": {
+    "mode": "ignore"
+  },
+  "computedFields": [],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "allowSubsetAsPartial",
+    "paths": {
+      "interests": {
+        "order": "ignore",
+        "completeness": "allowSubsetAsPartial"
+      },
+      "completedCourseCodes": {
+        "order": "ignore",
+        "completeness": "allowSubsetAsPartial"
+      },
+      "enrollments": {
+        "order": "ignore",
+        "completeness": "allowSubsetAsPartial"
+      }
+    }
+  },
+  "window": {
+    "mode": "none",
+    "limit": null,
+    "skip": null,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": []
+  }
+}

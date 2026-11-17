@@ -1,0 +1,19 @@
+{
+  "taskId": "A3_T2B",
+  "caseId": "TC2_043B_variant_TC43_A3_multi_incorrect_counts_enrolled_and_miss",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "FORBIDDEN_COMMAND_USED",
+      "command": "aggregate",
+      "weight": 0
+    },
+    {
+      "code": "WRONG_DOCUMENT_SET",
+      "path": "$",
+      "weight": 0
+    }
+  ],
+  "feedback": "The result is incorrect because FORBIDDEN_COMMAND_USED: forbidden command `aggregate` was used; the original result defect remains (WRONG_DOCUMENT_SET)."
+}

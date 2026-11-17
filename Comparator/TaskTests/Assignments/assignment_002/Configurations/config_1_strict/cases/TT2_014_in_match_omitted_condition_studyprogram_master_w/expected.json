@@ -1,0 +1,17 @@
+{
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "EXTRA_DOCUMENT",
+      "weight": 0.0
+    },
+    {
+      "code": "MISSING_DOCUMENT",
+      "weight": 0.0
+    }
+  ],
+  "feedback": "Extra group (Robotics | Winter from Bachelor student malyp) enters 1st place and pushes out Cybernetics | Summer due to $limit: 4",
+  "taskId": "TASK02_COMPLETED_ENROLLMENT_GROUPS",
+  "caseId": "TT2_014"
+}

@@ -1,0 +1,12 @@
+{
+  "caseId": "TT1_106",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project for averageScore used integer rounding $round: [..., 0] and converted result to string via $toString",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 106.",
+    "The primary computed numeric value is rounded outside tolerance and serialized as a string."
+  ]
+}

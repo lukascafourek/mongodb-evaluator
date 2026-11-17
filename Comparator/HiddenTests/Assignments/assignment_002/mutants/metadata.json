@@ -1,0 +1,53 @@
+{
+  "assignmentId": "assignment_002",
+  "mutants": [
+    {
+      "mutantId": "mutant_remove_nested_condition",
+      "file": "Assignments/assignment_002/mutants/mutant_remove_nested_condition.mongodb.js",
+      "mutationType": "remove_match_filter",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+      "reason": "Datasets include subjects without labs that become extra rows when the nested lab condition is removed."
+    },
+    {
+      "mutantId": "mutant_remove_projection",
+      "file": "Assignments/assignment_002/mutants/mutant_remove_projection.mongodb.js",
+      "mutationType": "remove_projection",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+      "reason": "Exact projection is required and unprojected documents omit the top-level labs alias while exposing extra fields."
+    },
+    {
+      "mutantId": "mutant_remove_sort",
+      "file": "Assignments/assignment_002/mutants/mutant_remove_sort.mongodb.js",
+      "mutationType": "remove_sort",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["hidden_03_projection_sort_or_group"],
+      "reason": "The projection/sort hidden dataset inserts matching course codes out of ascending order."
+    },
+    {
+      "mutantId": "mutant_truncate_array",
+      "file": "Assignments/assignment_002/mutants/mutant_truncate_array.mongodb.js",
+      "mutationType": "truncate_nested_array",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["hidden_01_boundary", "hidden_03_projection_sort_or_group"],
+      "reason": "Datasets include matching subjects with two labs; slicing to one lab loses required array elements."
+    },
+    {
+      "mutantId": "mutant_wrong_array_order",
+      "file": "Assignments/assignment_002/mutants/mutant_wrong_array_order.mongodb.js",
+      "mutationType": "reverse_nested_array_order",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["hidden_01_boundary", "hidden_03_projection_sort_or_group"],
+      "reason": "The assignment requires the full labs array and comparison respects order at the labs path."
+    },
+    {
+      "mutantId": "mutant_wrong_nested_field",
+      "file": "Assignments/assignment_002/mutants/mutant_wrong_nested_field.mongodb.js",
+      "mutationType": "wrong_match_field",
+      "status": "non_equivalent",
+      "expectedToBeKilledBy": ["visible", "hidden_01_boundary", "hidden_02_null_missing", "hidden_03_projection_sort_or_group"],
+      "reason": "Matching on lectures instead of labs returns the wrong document set."
+    }
+  ]
+}

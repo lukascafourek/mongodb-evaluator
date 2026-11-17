@@ -1,0 +1,11 @@
+{
+  "caseId": "TT1_115",
+  "taskId": "TASK01_ACTIVE_STUDENT_SCORES",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $match omitted condition status: \"active\" while keeping $limit: 5 (Example 3B from comparator_output_examples.json)",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_1_en scenario 115."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TC2_012A_from_TC12_A2_correct_computed_fields_renamed",
+  "taskId": "A2_T2A",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "correct alternative",
+  "controlledDifference": "The computed field names differ, but the grouped values are correct.",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [],
+  "sourceCaseId": "TC12_A2_correct_computed_fields_renamed",
+  "sourceTaskId": "A2"
+}

@@ -1,0 +1,35 @@
+{
+  "projection": {
+    "mode": "exactReferenceShape"
+  },
+  "order": {
+    "mode": "byFields",
+    "fields": [
+      {
+        "field": "score",
+        "direction": -1
+      }
+    ],
+    "tiePolicy": "ignoreUnspecifiedTies"
+  },
+  "computedFields": [],
+  "arrays": {
+    "defaultOrder": "ignore",
+    "defaultCompleteness": "exact",
+    "paths": {}
+  },
+  "window": {
+    "mode": "required",
+    "limit": 1,
+    "skip": 0,
+    "allowUnexpectedLimitAsPartial": false,
+    "allowUnexpectedSkipAsPartial": false,
+    "referenceResultIsWindowed": true,
+    "fullReferenceFile": "ref_full_result.out",
+    "tiePolicy": "allowBoundaryTies"
+  },
+  "policy": {
+    "requiredCommands": [],
+    "forbiddenCommands": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_018",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "In $project kept extra root fields _id and thesisId and extra nested field thesis.thesisCode",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 18."
+  ]
+}

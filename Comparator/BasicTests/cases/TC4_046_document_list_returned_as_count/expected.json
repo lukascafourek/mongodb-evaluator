@@ -1,0 +1,13 @@
+{
+  "taskId": "RULE_OUTPUT_SHAPE",
+  "caseId": "TC4_046_document_list_returned_as_count",
+  "verdict": "INCORRECT",
+  "weight": 0,
+  "issues": [
+    {
+      "code": "RESULT_SHAPE_MISMATCH",
+      "weight": 0
+    }
+  ],
+  "feedback": "A numeric row count does not satisfy the required list of documents."
+}

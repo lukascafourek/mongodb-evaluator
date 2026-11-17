@@ -1,0 +1,127 @@
+[
+  {
+    "username": "svobodap",
+    "department": "Computer Science",
+    "thesis": {
+      "_id": "th_01",
+      "thesisCode": "DP-2026-01",
+      "title": "Automated Evaluation of NoSQL Queries",
+      "supervisor": "Ing. Jan Marek, Ph.D.",
+      "department": "Computer Science",
+      "status": "approved",
+      "reviewScores": [
+        88,
+        94,
+        91
+      ],
+      "basePoints": 85
+    },
+    "reviewScores": [
+      94,
+      91,
+      88
+    ],
+    "averageReviewScore": 91.0,
+    "totalPoints": 97
+  },
+  {
+    "username": "horakm",
+    "department": "Cybernetics",
+    "thesis": {
+      "_id": "th_03",
+      "thesisCode": "DP-2026-03",
+      "title": "Deep Reinforcement Learning for Drone Control",
+      "supervisor": "doc. Ing. Tomas Vacek, Ph.D.",
+      "department": "Cybernetics",
+      "status": "approved",
+      "reviewScores": [
+        80,
+        85,
+        90
+      ],
+      "basePoints": 75
+    },
+    "reviewScores": [
+      90,
+      85,
+      80
+    ],
+    "averageReviewScore": 85.0,
+    "totalPoints": 85
+  },
+  {
+    "username": "novakj",
+    "department": "Cybernetics",
+    "thesis": {
+      "_id": "th_02",
+      "thesisCode": "DP-2026-02",
+      "title": "Robotic Path Planning in Dynamic Environments",
+      "supervisor": "doc. Ing. Tomas Vacek, Ph.D.",
+      "department": "Cybernetics",
+      "status": "approved",
+      "reviewScores": [
+        85,
+        90,
+        80
+      ],
+      "basePoints": 75
+    },
+    "reviewScores": [
+      90,
+      85,
+      80
+    ],
+    "averageReviewScore": 85.0,
+    "totalPoints": 85
+  },
+  {
+    "username": "dvorakm",
+    "department": "Computer Science",
+    "thesis": {
+      "_id": "th_04",
+      "thesisCode": "DP-2026-04",
+      "title": "Neural Network Hardware Accelerators on FPGA",
+      "supervisor": "Ing. Marie Prochazkova, Ph.D.",
+      "department": "Cybernetics",
+      "status": "approved",
+      "reviewScores": [
+        78,
+        86,
+        82
+      ],
+      "basePoints": 80
+    },
+    "reviewScores": [
+      86,
+      82,
+      78
+    ],
+    "averageReviewScore": 82.0,
+    "totalPoints": 88
+  },
+  {
+    "username": "cernyk",
+    "department": "Software Engineering",
+    "thesis": {
+      "_id": "th_05",
+      "thesisCode": "DP-2026-05",
+      "title": "Microservice Observability and Distributed Tracing",
+      "supervisor": "Ing. Jan Marek, Ph.D.",
+      "department": "Software Engineering",
+      "status": "approved",
+      "reviewScores": [
+        77,
+        81,
+        77
+      ],
+      "basePoints": 70
+    },
+    "reviewScores": [
+      81,
+      77,
+      77
+    ],
+    "averageReviewScore": 78.33333333333333,
+    "totalPoints": 85
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "taskId": "RULE_OBJECT_WRAPPER",
+  "caseId": "TC3_022_object_array_normalization_multiple",
+  "verdict": "PARTIALLY_CORRECT",
+  "weight": 0.8,
+  "issues": [
+    {
+      "code": "WRONG_FIELD_TYPE",
+      "weight": 0.8,
+      "field": "thesis"
+    }
+  ],
+  "feedback": "A two-element array cannot be normalized to the required nested object."
+}

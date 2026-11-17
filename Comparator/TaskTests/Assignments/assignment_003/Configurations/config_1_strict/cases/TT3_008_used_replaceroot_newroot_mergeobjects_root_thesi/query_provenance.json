@@ -1,0 +1,11 @@
+{
+  "caseId": "TT3_008",
+  "taskId": "TASK03_APPROVED_THESIS_LOOKUP",
+  "referenceQuerySolvesTask": true,
+  "studentQueryKind": "historical scenario adaptation",
+  "controlledDifference": "Used $replaceRoot: { newRoot: { $mergeObjects: [\"$$ROOT\", \"$thesis\"] } } before $project, overwriting students.department with theses.department",
+  "resultFilesExpectedToComeFromQueries": true,
+  "notes": [
+    "Adapted from Initial/task_3_en scenario 8."
+  ]
+}
