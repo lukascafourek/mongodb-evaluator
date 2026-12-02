@@ -24,7 +24,7 @@ for version in tree-sitter acorn before-roles operand-roles translator; do
         touch "$tree/Comparator/$package/__init__.py"
     done
     if [[ "$version" != before-roles ]]; then
-        (cd "$tree/Comparator" && git apply --no-index --whitespace=nowarn "$here/snapshots/$version.patch")
+        patch --directory="$tree/Comparator" -p1 --batch --forward --fuzz=0 --silent < "$here/snapshots/$version.patch"
     fi
     if [[ "$version" == before-roles ]]; then
         # The frozen read_commands module imports queries via the snapshot package path.

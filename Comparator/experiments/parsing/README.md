@@ -1,6 +1,6 @@
 # Parser experiments
 
-Install the contents of this directory in `Comparator/experiments/parsing/`. Keep the original `BasicTests`, `TaskTests` and `HiddenTests` fixture directories under `Comparator/`. From the repository root, run:
+Keep the original `BasicTests`, `TaskTests` and `HiddenTests` fixture directories under `Comparator/`. From the repository root, run:
 
 ```sh
 bash Comparator/experiments/parsing/run.sh
@@ -16,4 +16,4 @@ Requires Bash, Docker with Buildx, and internet access for the toolchain, depend
 | BSON | Compare shell parsing on query arguments and edge cases, check typed rows and byte limits, and measure the historical translator. |
 | MongoDB | Check stored numeric types, field order and compound sort priority with mongosh and MongoDB 7.0.28. |
 
-snapshots/shared/ contains the frozen before-roles parser. The runner rebuilds the other four versions locally from patches, without project history or current parser sources. Experiments use the project fixtures. The translator retains the original field order, while current tests cover the correction. Differences on targeted examples are reported as findings.
+`snapshots/shared/` contains the frozen before-roles parser. The runner rebuilds the other four versions locally from patches, without project history or current parser sources. Experiments use the project fixtures. The translator retains the original field order, while current tests cover the correction. Differences on targeted examples are reported as findings.

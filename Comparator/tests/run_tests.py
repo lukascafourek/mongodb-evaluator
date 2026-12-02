@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import platform
-import subprocess
 import sys
 import time
 import unittest
@@ -15,6 +14,10 @@ from unittest.mock import patch
 from uuid import uuid4
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+if not __package__:
+    sys.path.insert(0, str(REPO_ROOT))
+from Comparator.tools import git_metadata
+
 SUITES = {"parser": "tests/parsing", "components": "tests/components",
           "runtime": "tests/runtime", "evaluation": "tests/evaluation", "tools": "tools"}
 STATUSES = ("passed", "failed", "error", "skipped", "expected_failure", "unexpected_success", "interrupted")
@@ -33,15 +36,6 @@ def safe_value(value):
         return {str(key): safe_value(item) for key, item in value.items()}
     return repr(value)
 
-def git_value(*args):
-    """Read a value from the git repository, returning None if the command fails."""
-    try:
-        process = subprocess.run(["git", "-C", str(REPO_ROOT), *args],
-                                 capture_output=True, text=True, check=False, timeout=5,)
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-    return process.stdout.strip() if process.returncode == 0 else None
-
 def run_metadata():
     """Record the Python version, platform, installed dependencies, and git commit/branch/dirty status."""
     dependencies = {}
@@ -54,9 +48,9 @@ def run_metadata():
     return {"python": sys.version.split()[0],
             "platform": platform.platform(),
             "dependencies": dependencies,
-            "git": {"commit": git_value("rev-parse", "HEAD"),
-                    "branch": git_value("branch", "--show-current"),
-                    "dirty": None if (status := git_value("status", "--porcelain")) is None else bool(status),},}
+            "git": {"commit": git_metadata.revision(),
+                    "branch": git_metadata.git_value("branch", "--show-current"),
+                    "dirty": git_metadata.dirty(),},}
 
 class LoggingTestResult(unittest.TextTestResult):
     """Record the outcome of each test method and its subtests in a structured format for JSON logging."""

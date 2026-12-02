@@ -16,7 +16,7 @@ ENV CARGO_HOME=/usr/local/cargo \
     NPM_CONFIG_UPDATE_NOTIFIER=false \
     PATH=/usr/local/go/bin:/usr/local/cargo/bin:$PATH
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends build-essential git pkg-config libssl-dev ca-certificates \
+    && apt-get install -y --no-install-recommends build-essential git patch pkg-config libssl-dev ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
     && ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \

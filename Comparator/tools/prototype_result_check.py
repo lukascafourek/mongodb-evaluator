@@ -5,7 +5,6 @@ import csv
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -17,6 +16,7 @@ from networkx.algorithms.bipartite import maximum_matching
 from jsonschema import Draft202012Validator, validators
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from Comparator.tools.git_metadata import revision
 from Comparator import strict_json
 from Comparator.evaluation.adapters.supported import SUPPORTED_CASES
 
@@ -45,14 +45,6 @@ def read_csv(path: Path) -> list[dict[str, str]]:
     """Load a CSV file as a list of dicts, using the first row as field names."""
     with path.open(encoding="utf-8-sig", newline="") as source:
         return list(csv.DictReader(source))
-
-def revision() -> str | None:
-    """Return the current Git revision of the comparator, or None if unavailable."""
-    try:
-        return subprocess.check_output(["git", "rev-parse", "HEAD"],
-                                       cwd=COMPARATOR, text=True, stderr=subprocess.DEVNULL, timeout=5,).strip()
-    except (OSError, subprocess.SubprocessError):
-        return None
 
 def same_value(a: object, b: object) -> bool:
     """Recursively compare two JSON values for equality, treating numbers with decimal precision."""
