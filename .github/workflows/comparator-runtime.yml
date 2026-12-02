@@ -1,5 +1,10 @@
 name: Comparator tests and evaluation
 on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Comparator/**'
+      - '.github/workflows/comparator-runtime.yml'
   pull_request:
     paths:
       - 'Comparator/**'
