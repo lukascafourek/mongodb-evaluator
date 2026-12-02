@@ -1,4 +1,4 @@
-"""Acorn-backed structural inspection, never JavaScript execution."""
+"""Acorn-based query analysis for MongoDB shell expressions."""
 from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from decimal import Decimal, InvalidOperation
@@ -7,11 +7,14 @@ from pathlib import Path
 from subprocess import run
 from types import MappingProxyType
 
+from .mql_expressions import NAMED_EXPRESSIONS, POSITIONAL_EXPRESSIONS
+
 _BRIDGE = Path(__file__).with_name("parse_query.cjs")
 _APIS = {'find', 'findOne', 'countDocuments', 'aggregate', 'distinct'}
 _STAGES = {'$match', '$project', '$addFields', '$sort', '$skip',
            '$limit', '$group', '$unwind', '$set', '$count', '$lookup'}
 NESTED_OPERATORS = frozenset({"$where", "$sum", "$function"})
+_MAX_LITERAL_DEPTH = 100
 _CONSTRUCTORS = {'ObjectId', 'ISODate', 'NumberInt', 'NumberLong', 'NumberDecimal'}
 
 @dataclass(frozen=True)
@@ -77,10 +80,8 @@ def _span(node):
     """Return the byte range reported by the parser bridge."""
     return Span(node["start"], node["end"])
 
-def _properties(node):
+def _ordered_properties(node):
     """Return ordered, unambiguous literal properties, retaining key nodes for diagnostics."""
-    if node["type"] != "ObjectExpression":
-        return None
     properties = []
     seen = set()
     for prop in node["properties"]:
@@ -93,11 +94,11 @@ def _properties(node):
             return None
         seen.add(name)
         properties.append((name, key, prop["value"]))
-    return properties
+    return tuple(properties)
 
 def _pairs(node):
     """Expose document fields in source order."""
-    props = _properties(node)
+    props = node.get("_ordered_properties")
     return None if props is None else [(name, value) for name, _, value in props]
 
 def _number(node):
@@ -107,33 +108,34 @@ def _number(node):
             return False
         node = node["argument"]
     return (node["type"] == "Literal" and "bigint" not in node
-            and (type(node["value"]) in (int, float) or
-                 (node["value"] is None and node["raw"] != "null")))
+            and (type(node["value"]) in (int, float) or (node["value"] is None and node["raw"] != "null")))
 
 def _string(node):
     """Return whether the node is a literal string."""
     return node["type"] == "Literal" and isinstance(node["value"], str)
 
-def _literal(node, depth=0):
-    """Recognize read-only argument syntax on the original Acorn tree."""
-    if node is None or depth > 100:
-        return False
+def _literal_height(node):
+    """Count nested literal containers, with unsupported syntax above the depth limit."""
+    if node is None:
+        return _MAX_LITERAL_DEPTH + 1
     kind = node["type"]
-    if kind == "Literal":
-        return "bigint" not in node
-    if kind == "UnaryExpression":
-        return _number(node)
-    if kind == "ArrayExpression":
-        return all(_literal(item, depth + 1) for item in node["elements"])
-    if kind == "ObjectExpression":
-        pairs = _pairs(node)
-        return pairs is not None and all(_literal(v, depth + 1) for _, v in pairs)
+    if kind in ("ObjectExpression", "ArrayExpression"):
+        return node["_literal_height"]
+    if kind == "Literal" and "bigint" not in node:
+        return 0
+    if kind == "UnaryExpression" and _number(node):
+        return 0
     if kind == "CallExpression":
         args = node["arguments"]
-        return (not node["optional"] and node["callee"]["type"] == "Identifier"
+        if (not node["optional"] and node["callee"]["type"] == "Identifier"
                 and node["callee"]["name"] in _CONSTRUCTORS and len(args) == 1
-                and (_string(args[0]) or _number(args[0])))
-    return False
+                and (_string(args[0]) or _number(args[0]))):
+            return 0
+    return _MAX_LITERAL_DEPTH + 1
+
+def _literal(node):
+    """Check the cached nesting depth and supported literal syntax."""
+    return _literal_height(node) <= _MAX_LITERAL_DEPTH
 
 def _integer(node):
     """Validate the written decimal window without rounding through a JS double."""
@@ -143,8 +145,8 @@ def _integer(node):
     try:
         number = Decimal(node.get("operator", "") + literal["raw"])
         # Legacy octal literals may have a different Acorn value than their decimal spelling.
-        if (number.is_finite() and number.copy_abs() == literal["value"] and number == number.to_integral_value()
-                and -(2**53 - 1) <= number <= 2**53 - 1):
+        if (number.is_finite() and number.copy_abs() == literal["value"]
+                and number == number.to_integral_value() and -(2**53 - 1) <= number <= 2**53 - 1):
             return int(number)
     except InvalidOperation:
         pass
@@ -172,7 +174,7 @@ def _operators(node, context, found):
         return complete
     if node["type"] != "ObjectExpression":
         return _literal(node)
-    properties = _properties(node)
+    properties = node.get("_ordered_properties")
     if properties is None:
         return False
     complete = True
@@ -203,19 +205,21 @@ def _operators(node, context, found):
             for param, arg in _pairs(value) or ():
                 if param == "args":
                     complete &= _operators(arg, "expression", found)
-        elif key == "$sortArray":
-            # sortBy describes ordering; its field names are data, not expressions.
+        elif key in NAMED_EXPRESSIONS:
+            required, roles = NAMED_EXPRESSIONS[key]
             options = _pairs(value)
-            if options is None or {k for k, _ in options} != {"input", "sortBy"}:
+            if options is None or not set(required).issubset(dict(options)):
                 complete = False
             else:
-                complete &= _operators(dict(options)["input"], "expression", found)
-        elif (key == "$sum" or not key.startswith("$")
-              or key in {"$avg", "$min", "$max", "$multiply", "$add", "$subtract", "$divide",
-                         "$type", "$setUnion", "$push", "$or", "$eq", "$ne", "$gt", "$gte", "$lt",
-                         "$lte", "$and", "$cond", "$dateFromString", "$arrayElemAt", "$concatArrays",
-                         "$reverseArray", "$toDecimal", "$toDouble", "$toLong", "$toLower", "$round",
-                         "$trunc", "$concat", "$ifNull", "$toString", "$slice", "$size"}):
+                for name, argument in options:
+                    role = roles.get(name)
+                    if role == "expression":
+                        complete &= _operators(argument, "expression", found)
+                    elif role == "string":
+                        complete &= _string(argument)
+                    elif role != "sort":
+                        complete = False
+        elif not key.startswith("$") or key in POSITIONAL_EXPRESSIONS or key in {"$push", "$cond", "$dateFromString"}:
             if key == "$sum":
                 found.append(Command(key, _span(key_node)))
             complete &= _operators(value, "expression", found)
@@ -225,16 +229,34 @@ def _operators(node, context, found):
 
 def analyze_query(source: str, *, max_bytes: int = 200_000) -> QueryAnalysis:
     """Inspect a bounded query and report only proven structural facts."""
-    if not isinstance(source, str):
-        raise TypeError('source must be str')
+    return analyze_queries((source,), max_bytes=max_bytes)[0]
+
+def analyze_queries(sources, *, max_bytes=200_000):
+    """Inspect each source independently, sharing one Acorn process for the call."""
     if max_bytes < 1:
-        raise ValueError('max_bytes must be positive')
-    raw = source.encode('utf-8')
-    if len(raw) > max_bytes:
-        return QueryAnalysis('resource_limit', False, limitations=('source_byte_limit',))
-    result = run(["node", str(_BRIDGE)], input=raw, capture_output=True, timeout=5, check=True)
+        raise ValueError("max_bytes must be positive")
+    pending = []
+    reports = []
+    for source in sources:
+        if not isinstance(source, str):
+            raise TypeError("source must be str")
+        if len(source.encode("utf-8")) > max_bytes:
+            reports.append(QueryAnalysis("resource_limit", False, limitations=("source_byte_limit",)))
+        else:
+            pending.append((len(reports), source))
+            reports.append(None)
+    if pending:
+        payload = json.dumps([source for _, source in pending]).encode()
+        result = run(["node", str(_BRIDGE)], input=payload, capture_output=True,
+                     timeout=5 * len(pending), check=True)
+        for (index, source), line in zip(pending, result.stdout.splitlines(), strict=True):
+            reports[index] = _analysis(source, line)
+    return tuple(reports)
+
+def _analysis(source, line):
+    """Interpret one independent response and retain offsets relative to that source."""
     try:
-        response = json.loads(result.stdout, object_hook=_freeze)
+        response = json.loads(line, object_hook=_freeze)
         if "error" in response:
             return QueryAnalysis("parse_error", False, error_spans=(Span(*response["error"]),), source=source)
         if "tree" in response:
@@ -246,7 +268,17 @@ def analyze_query(source: str, *, max_bytes: int = 200_000) -> QueryAnalysis:
 
 def _freeze(fields):
     """Protect inspected nodes and argument order from mutation before live execution."""
-    return MappingProxyType({k: tuple(v) if isinstance(v, list) else v for k, v in fields.items()})
+    node = {k: tuple(v) if isinstance(v, list) else v for k, v in fields.items()}
+    # JSON object_hook visits children first. Inspect each container once and keep
+    # its ordered fields for both semantic inspection and BSON translation.
+    kind = node.get("type")
+    if kind == "ObjectExpression":
+        properties = node["_ordered_properties"] = _ordered_properties(node)
+        node["_literal_height"] = (_MAX_LITERAL_DEPTH + 1 if properties is None else
+                                   1 + max((_literal_height(v) for _, _, v in properties), default=-1))
+    elif kind == "ArrayExpression":
+        node["_literal_height"] = 1 + max(map(_literal_height, node["elements"]), default=-1)
+    return MappingProxyType(node)
 
 def _inspect(root):
     """Inspect a direct query expression and its supported call chain."""
@@ -286,7 +318,8 @@ def _inspect(root):
             if (options is None or len(options) != 1 or options[0][0] != 'promoteValues'
                     or options[0][1].get("value") is not False):
                 limitations.append('unsupported_aggregate_options')
-        if len(arguments) not in (1, 2) or arguments[0]["type"] != "ArrayExpression" or None in arguments[0]["elements"]:
+        if (len(arguments) not in (1, 2) or arguments[0]["type"] != "ArrayExpression"
+                or None in arguments[0]["elements"]):
             limitations.append('requires_literal_pipeline')
         else:
             for stage in arguments[0]["elements"]:
@@ -316,11 +349,13 @@ def _inspect(root):
                         windows.append(Window(name, value, _span(stage)))
     elif api == 'distinct':
         if (len(arguments) not in (1, 2) or not _string(arguments[0])
-                or (len(arguments) == 2 and (arguments[1]["type"] != "ObjectExpression" or not _literal(arguments[1])))):
+                or (len(arguments) == 2 and (arguments[1]["type"] != "ObjectExpression"
+                                             or not _literal(arguments[1])))):
             limitations.append('requires_literal_distinct_arguments')
     else:
         max_args = 2 if api in ('find', 'findOne') else 1
-        if len(arguments) > max_args or any(arg["type"] != "ObjectExpression" or not _literal(arg) for arg in arguments):
+        if len(arguments) > max_args or any(arg["type"] != "ObjectExpression"
+                                            or not _literal(arg) for arg in arguments):
             limitations.append('requires_literal_query_arguments')
     if api != "aggregate":
         query_args = arguments[1:] if api == "distinct" else arguments

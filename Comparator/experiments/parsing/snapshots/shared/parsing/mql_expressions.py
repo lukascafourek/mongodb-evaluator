@@ -106,7 +106,6 @@ POSITIONAL_EXPRESSIONS = frozenset({
     "$tsSecond",
     "$type",
 })
-
 # Required argument names and the role of each accepted argument.
 NAMED_EXPRESSIONS = {
     '$filter': (('input', 'cond'), {'input': 'expression', 'as': 'string', 'arrayIndexAs': 'string', 'cond': 'expression', 'limit': 'expression'}),

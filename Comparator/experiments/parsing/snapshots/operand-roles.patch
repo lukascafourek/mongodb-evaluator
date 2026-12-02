@@ -1,0 +1,180 @@
+--- a/parsing/mql_expressions.py
++++ b/parsing/mql_expressions.py
+@@ -106,9 +106,25 @@
+     "$tsSecond",
+     "$type",
+ })
++
+ # Required argument names and the role of each accepted argument.
+ NAMED_EXPRESSIONS = {
++    '$cond': (('if', 'then', 'else'), {'if': 'expression', 'then': 'expression', 'else': 'expression'}),
++    '$dateFromString': (('dateString',), {'dateString': 'expression', 'format': 'expression', 'timezone': 'expression', 'onError': 'expression', 'onNull': 'expression'}),
++    '$dateToString': (('date',), {'date': 'expression', 'format': 'expression', 'timezone': 'expression', 'onNull': 'expression'}),
+     '$filter': (('input', 'cond'), {'input': 'expression', 'as': 'string', 'arrayIndexAs': 'string', 'cond': 'expression', 'limit': 'expression'}),
++    '$firstN': (('n', 'input'), {'n': 'expression', 'input': 'expression'}),
++    '$lastN': (('n', 'input'), {'n': 'expression', 'input': 'expression'}),
++    '$let': (('vars', 'in'), {'vars': 'fields', 'in': 'expression'}),
++    '$ltrim': (('input',), {'input': 'expression', 'chars': 'expression'}),
+     '$map': (('input', 'in'), {'input': 'expression', 'as': 'string', 'arrayIndexAs': 'string', 'in': 'expression'}),
++    '$maxN': (('input', 'n'), {'input': 'expression', 'n': 'expression'}),
++    '$minN': (('input', 'n'), {'input': 'expression', 'n': 'expression'}),
++    '$replaceAll': (('input', 'find', 'replacement'), {'input': 'expression', 'find': 'expression', 'replacement': 'expression'}),
++    '$replaceOne': (('input', 'find', 'replacement'), {'input': 'expression', 'find': 'expression', 'replacement': 'expression'}),
++    '$rtrim': (('input',), {'input': 'expression', 'chars': 'expression'}),
++    '$setField': (('field', 'input', 'value'), {'field': 'expression', 'input': 'expression', 'value': 'expression'}),
+     '$sortArray': (('input', 'sortBy'), {'input': 'expression', 'sortBy': 'sort'}),
++    '$trim': (('input',), {'input': 'expression', 'chars': 'expression'}),
++    '$unsetField': (('field', 'input'), {'field': 'expression', 'input': 'expression'}),
+ }
+--- a/parsing/parse_query.cjs
++++ b/parsing/parse_query.cjs
+@@ -1,25 +1,21 @@
++// Parse source only. Python consumes Acorn's ESTree nodes and BSON values never cross Node.
+ const { parse } = require("acorn");
+ const { readFileSync } = require("node:fs");
+ 
+-// Parse JavaScript source code into an AST and report the result as JSON.
+ function parseSource(source) {
+-  // Acorn indexes UTF-16 code units, the comparator reports offsets in UTF-8 bytes.
++  // Acorn indexes UTF-16 code units; the comparator reports offsets in UTF-8 bytes.
+   const bytes = new Uint32Array(source.length + 1);
+   let offset = 0;
+   for (const character of source) {
+-    if (character.length === 2) {
+-      bytes[offset + 1] = bytes[offset];
+-    }
++    if (character.length === 2) bytes[offset + 1] = bytes[offset];
+     bytes[offset + character.length] = bytes[offset] + Buffer.byteLength(character);
+     offset += character.length;
+   }
+   try {
+     const tree = parse(source, { ecmaVersion: 2022, preserveParens: true });
+     const output = JSON.stringify({ tree }, (key, value) => {
+-      if ((key === "start" || key === "end") && typeof value === "number") {
+-        return bytes[value];
+-      }
+-      // BigInt values are not supported in JSON, so we return null for them.
++      if ((key === "start" || key === "end") && typeof value === "number") return bytes[value];
++      // ESTree retains the bigint spelling and regex metadata separately.
+       return typeof value === "bigint" ? null : value;
+     });
+     return output;
+@@ -30,12 +26,9 @@
+       return JSON.stringify({ error: [bytes[error.pos], bytes[end]] });
+     } else if (error instanceof RangeError) {
+       return JSON.stringify({ limit: true });
+-    } else {
+-      throw error;
+-    }
++    } else throw error;
+   }
+ }
+-
+ for (const source of JSON.parse(readFileSync(0, "utf8"))) {
+   process.stdout.write(parseSource(source) + "\n");
+ }
+--- a/parsing/queries.py
++++ b/parsing/queries.py
+@@ -1,4 +1,4 @@
+-"""Acorn-based query analysis for MongoDB shell expressions."""
++"""Acorn-backed structural inspection, never JavaScript execution."""
+ from __future__ import annotations
+ from dataclasses import dataclass, field, replace
+ from decimal import Decimal, InvalidOperation
+@@ -134,7 +134,6 @@
+     return _MAX_LITERAL_DEPTH + 1
+ 
+ def _literal(node):
+-    """Check the cached nesting depth and supported literal syntax."""
+     return _literal_height(node) <= _MAX_LITERAL_DEPTH
+ 
+ def _integer(node):
+@@ -205,26 +204,37 @@
+             for param, arg in _pairs(value) or ():
+                 if param == "args":
+                     complete &= _operators(arg, "expression", found)
++        elif key == "$cond" and value["type"] == "ArrayExpression":
++            # MongoDB also accepts the positional if/then/else form.
++            complete &= _operators(value, "expression", found)
+         elif key in NAMED_EXPRESSIONS:
+-            required, roles = NAMED_EXPRESSIONS[key]
+-            options = _pairs(value)
+-            if options is None or not set(required).issubset(dict(options)):
+-                complete = False
+-            else:
+-                for name, argument in options:
+-                    role = roles.get(name)
+-                    if role == "expression":
+-                        complete &= _operators(argument, "expression", found)
+-                    elif role == "string":
+-                        complete &= _string(argument)
+-                    elif role != "sort":
+-                        complete = False
+-        elif not key.startswith("$") or key in POSITIONAL_EXPRESSIONS or key in {"$push", "$cond", "$dateFromString"}:
++            complete &= _named_operators(key, value, found)
++        elif not key.startswith("$") or key in POSITIONAL_EXPRESSIONS or key == "$push":
+             if key == "$sum":
+                 found.append(Command(key, _span(key_node)))
+             complete &= _operators(value, "expression", found)
+         else:
+             complete = False
++    return complete
++
++def _named_operators(operator, value, found):
++    required, roles = NAMED_EXPRESSIONS[operator]
++    properties = value.get("_ordered_properties")
++    if properties is None:
++        return False
++    present = {name for name, _, _ in properties}
++    if not set(required) <= present:
++        return False
++    complete = present <= roles.keys()
++    for name, _, argument in properties:
++        role = roles.get(name)
++        if role == "expression":
++            complete &= _operators(argument, role, found)
++        elif role == "fields":
++            complete &= argument["type"] == "ObjectExpression" and _operators(argument, role, found)
++        elif role == "string":
++            complete &= _string(argument)
++        # Sort keys and variable names contain no expression operands.
+     return complete
+ 
+ def analyze_query(source: str, *, max_bytes: int = 200_000) -> QueryAnalysis:
+--- a/parsing/read_commands.py
++++ b/parsing/read_commands.py
+@@ -5,7 +5,7 @@
+ from bson import json_util
+ from bson.errors import BSONError
+ from bson.regex import Regex
+-from Comparator.experiments.parsing.snapshots.shared.parsing.queries import _STAGES
++from Comparator.parsing.queries import _STAGES
+ 
+ READ_STAGES = frozenset(_STAGES)
+ _NUMERIC_TAGS = {"NumberInt": "$numberInt", "NumberLong": "$numberLong", "NumberDecimal": "$numberDecimal"}
+@@ -24,7 +24,7 @@
+         return next((value for name, value in reversed(self.modifiers) if name == "sort"), None)
+ 
+ def _driver_value(node):
+-    """Decode a structurally approved AST argument in shell property order."""
++    """Decode a structurally approved ESTree argument while preserving source field order."""
+     kind = node["type"]
+     if kind == "ObjectExpression":
+         return {name: _driver_value(value) for name, _, value in node["_ordered_properties"]}
+@@ -67,7 +67,7 @@
+         raise ValueError(f"Invalid {name} argument") from exc
+ 
+ def read_command(source, analysis):
+-    """Return a ReadCommand for a fully inspected find or aggregate, or raise ValueError."""
++    """Translate a fully inspected find or aggregate into a ReadCommand with BSON arguments."""
+     if len(source.encode()) > 200_000 or not analysis.structural_complete or analysis.api not in {"find", "aggregate"}:
+         raise ValueError("Live execution requires one fully inspected find or aggregate")
+     if analysis.syntax_tree is None or analysis.source != source:
+--- a/parsing/results.py
++++ b/parsing/results.py
+@@ -1,4 +1,4 @@
+-"""Read stored JSON/EJSON and live BSON rows into the same typed result model."""
++"""Strict JSON plus a deliberately restricted EJSON v2 decoder."""
+ from __future__ import annotations
+ from Comparator import strict_json
+ import math

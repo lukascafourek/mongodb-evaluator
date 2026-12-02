@@ -34,7 +34,7 @@ def _numeric_value(node):
     return value
 
 def _driver_value(node):
-    """Decode a structurally approved ESTree argument in shell property order."""
+    """Decode a structurally approved AST argument in shell property order."""
     kind = node["type"]
     if kind == "ObjectExpression":
         return {name: _driver_value(value) for name, _, value in node["_ordered_properties"]}
@@ -90,7 +90,7 @@ def supported_pipeline(analysis):
     return True
 
 def read_command(source, analysis):
-    """Translate a fully inspected find or aggregate into a ReadCommand with BSON arguments."""
+    """Return a ReadCommand for a fully inspected find or aggregate, or raise ValueError."""
     if len(source.encode()) > 200_000 or not analysis.structural_complete or analysis.api not in {"find", "aggregate"}:
         raise ValueError("Live execution requires one fully inspected find or aggregate")
     if analysis.syntax_tree is None or analysis.source != source:

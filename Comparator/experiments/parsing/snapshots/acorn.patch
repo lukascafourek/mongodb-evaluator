@@ -1,0 +1,488 @@
+--- a/parsing/mql_expressions.py
++++ /dev/null
+@@ -1,114 +0,0 @@
+-# Generated from mongodb/mql-specifications c311859769689ec336a72a37e24d1b7da7e9e26f (Apache-2.0).
+-# Regenerate with Comparator/tools/generate_mql_expressions.py.
+-POSITIONAL_EXPRESSIONS = frozenset({
+-    "$abs",
+-    "$acos",
+-    "$acosh",
+-    "$add",
+-    "$allElementsTrue",
+-    "$and",
+-    "$anyElementTrue",
+-    "$arrayElemAt",
+-    "$arrayToObject",
+-    "$asin",
+-    "$asinh",
+-    "$atan",
+-    "$atan2",
+-    "$atanh",
+-    "$avg",
+-    "$binarySize",
+-    "$bitAnd",
+-    "$bitNot",
+-    "$bitOr",
+-    "$bitXor",
+-    "$bsonSize",
+-    "$ceil",
+-    "$cmp",
+-    "$concat",
+-    "$concatArrays",
+-    "$cos",
+-    "$cosh",
+-    "$degreesToRadians",
+-    "$divide",
+-    "$eq",
+-    "$exp",
+-    "$first",
+-    "$floor",
+-    "$gt",
+-    "$gte",
+-    "$ifNull",
+-    "$in",
+-    "$indexOfArray",
+-    "$indexOfBytes",
+-    "$indexOfCP",
+-    "$isArray",
+-    "$isNumber",
+-    "$last",
+-    "$ln",
+-    "$log",
+-    "$log10",
+-    "$lt",
+-    "$lte",
+-    "$max",
+-    "$mergeObjects",
+-    "$min",
+-    "$mod",
+-    "$multiply",
+-    "$ne",
+-    "$not",
+-    "$objectToArray",
+-    "$or",
+-    "$pow",
+-    "$radiansToDegrees",
+-    "$range",
+-    "$reverseArray",
+-    "$round",
+-    "$setDifference",
+-    "$setEquals",
+-    "$setIntersection",
+-    "$setIsSubset",
+-    "$setUnion",
+-    "$sigmoid",
+-    "$sin",
+-    "$sinh",
+-    "$size",
+-    "$slice",
+-    "$split",
+-    "$sqrt",
+-    "$stdDevPop",
+-    "$stdDevSamp",
+-    "$strLenBytes",
+-    "$strLenCP",
+-    "$strcasecmp",
+-    "$substr",
+-    "$substrBytes",
+-    "$substrCP",
+-    "$subtract",
+-    "$subtype",
+-    "$sum",
+-    "$tan",
+-    "$tanh",
+-    "$toArray",
+-    "$toBool",
+-    "$toDate",
+-    "$toDecimal",
+-    "$toDouble",
+-    "$toHashedIndexKey",
+-    "$toInt",
+-    "$toLong",
+-    "$toLower",
+-    "$toObject",
+-    "$toObjectId",
+-    "$toString",
+-    "$toUpper",
+-    "$trunc",
+-    "$tsIncrement",
+-    "$tsSecond",
+-    "$type",
+-})
+-# Required argument names and the role of each accepted argument.
+-NAMED_EXPRESSIONS = {
+-    '$filter': (('input', 'cond'), {'input': 'expression', 'as': 'string', 'arrayIndexAs': 'string', 'cond': 'expression', 'limit': 'expression'}),
+-    '$map': (('input', 'in'), {'input': 'expression', 'as': 'string', 'arrayIndexAs': 'string', 'in': 'expression'}),
+-    '$sortArray': (('input', 'sortBy'), {'input': 'expression', 'sortBy': 'sort'}),
+-}
+--- a/parsing/parse_query.cjs
++++ b/parsing/parse_query.cjs
+@@ -1,41 +1,31 @@
++// Parse source only. Python consumes Acorn's ESTree nodes and BSON values never cross Node.
+ const { parse } = require("acorn");
+ const { readFileSync } = require("node:fs");
++const source = readFileSync(0, "utf8");
+ 
+-// Parse JavaScript source code into an AST and report the result as JSON.
+-function parseSource(source) {
+-  // Acorn indexes UTF-16 code units, the comparator reports offsets in UTF-8 bytes.
+-  const bytes = new Uint32Array(source.length + 1);
+-  let offset = 0;
+-  for (const character of source) {
+-    if (character.length === 2) {
+-      bytes[offset + 1] = bytes[offset];
+-    }
+-    bytes[offset + character.length] = bytes[offset] + Buffer.byteLength(character);
+-    offset += character.length;
+-  }
+-  try {
+-    const tree = parse(source, { ecmaVersion: 2022, preserveParens: true });
+-    const output = JSON.stringify({ tree }, (key, value) => {
+-      if ((key === "start" || key === "end") && typeof value === "number") {
+-        return bytes[value];
+-      }
+-      // BigInt values are not supported in JSON, so we return null for them.
+-      return typeof value === "bigint" ? null : value;
+-    });
+-    return output;
+-  } catch (error) {
+-    if (error instanceof SyntaxError) {
+-      const width = source.codePointAt(error.pos) > 0xffff ? 2 : 1;
+-      const end = Math.min(source.length, Math.max(error.raisedAt, error.pos + width));
+-      return JSON.stringify({ error: [bytes[error.pos], bytes[end]] });
+-    } else if (error instanceof RangeError) {
+-      return JSON.stringify({ limit: true });
+-    } else {
+-      throw error;
+-    }
+-  }
++// Acorn indexes UTF-16 code units; the comparator reports offsets in UTF-8 bytes.
++const bytes = new Uint32Array(source.length + 1);
++let offset = 0;
++for (const character of source) {
++  if (character.length === 2) bytes[offset + 1] = bytes[offset];
++  bytes[offset + character.length] = bytes[offset] + Buffer.byteLength(character);
++  offset += character.length;
+ }
+ 
+-for (const source of JSON.parse(readFileSync(0, "utf8"))) {
+-  process.stdout.write(parseSource(source) + "\n");
++try {
++  const tree = parse(source, { ecmaVersion: 2022, preserveParens: true });
++  const output = JSON.stringify({ tree }, (key, value) => {
++    if ((key === "start" || key === "end") && typeof value === "number") return bytes[value];
++    // ESTree retains the bigint spelling and regex metadata separately.
++    return typeof value === "bigint" ? null : value;
++  });
++  process.stdout.write(output);
++} catch (error) {
++  if (error instanceof SyntaxError) {
++    const width = source.codePointAt(error.pos) > 0xffff ? 2 : 1;
++    const end = Math.min(source.length, Math.max(error.raisedAt, error.pos + width));
++    process.stdout.write(JSON.stringify({ error: [bytes[error.pos], bytes[end]] }));
++  } else if (error instanceof RangeError) {
++    process.stdout.write(JSON.stringify({ limit: true }));
++  } else throw error;
+ }
+--- a/parsing/queries.py
++++ b/parsing/queries.py
+@@ -1,4 +1,4 @@
+-"""Acorn-based query analysis for MongoDB shell expressions."""
++"""Acorn-backed structural inspection, never JavaScript execution."""
+ from __future__ import annotations
+ from dataclasses import dataclass, field, replace
+ from decimal import Decimal, InvalidOperation
+@@ -7,14 +7,11 @@
+ from subprocess import run
+ from types import MappingProxyType
+ 
+-from .mql_expressions import NAMED_EXPRESSIONS, POSITIONAL_EXPRESSIONS
+-
+ _BRIDGE = Path(__file__).with_name("parse_query.cjs")
+ _APIS = {'find', 'findOne', 'countDocuments', 'aggregate', 'distinct'}
+ _STAGES = {'$match', '$project', '$addFields', '$sort', '$skip',
+            '$limit', '$group', '$unwind', '$set', '$count', '$lookup'}
+ NESTED_OPERATORS = frozenset({"$where", "$sum", "$function"})
+-_MAX_LITERAL_DEPTH = 100
+ _CONSTRUCTORS = {'ObjectId', 'ISODate', 'NumberInt', 'NumberLong', 'NumberDecimal'}
+ 
+ @dataclass(frozen=True)
+@@ -80,8 +77,10 @@
+     """Return the byte range reported by the parser bridge."""
+     return Span(node["start"], node["end"])
+ 
+-def _ordered_properties(node):
++def _properties(node):
+     """Return ordered, unambiguous literal properties, retaining key nodes for diagnostics."""
++    if node["type"] != "ObjectExpression":
++        return None
+     properties = []
+     seen = set()
+     for prop in node["properties"]:
+@@ -94,11 +93,11 @@
+             return None
+         seen.add(name)
+         properties.append((name, key, prop["value"]))
+-    return tuple(properties)
++    return properties
+ 
+ def _pairs(node):
+     """Expose document fields in source order."""
+-    props = node.get("_ordered_properties")
++    props = _properties(node)
+     return None if props is None else [(name, value) for name, _, value in props]
+ 
+ def _number(node):
+@@ -108,34 +107,33 @@
+             return False
+         node = node["argument"]
+     return (node["type"] == "Literal" and "bigint" not in node
+-            and (type(node["value"]) in (int, float) or (node["value"] is None and node["raw"] != "null")))
++            and (type(node["value"]) in (int, float) or
++                 (node["value"] is None and node["raw"] != "null")))
+ 
+ def _string(node):
+     """Return whether the node is a literal string."""
+     return node["type"] == "Literal" and isinstance(node["value"], str)
+ 
+-def _literal_height(node):
+-    """Count nested literal containers, with unsupported syntax above the depth limit."""
+-    if node is None:
+-        return _MAX_LITERAL_DEPTH + 1
++def _literal(node, depth=0):
++    """Recognize read-only argument syntax on the original Acorn tree."""
++    if node is None or depth > 100:
++        return False
+     kind = node["type"]
+-    if kind in ("ObjectExpression", "ArrayExpression"):
+-        return node["_literal_height"]
+-    if kind == "Literal" and "bigint" not in node:
+-        return 0
+-    if kind == "UnaryExpression" and _number(node):
+-        return 0
++    if kind == "Literal":
++        return "bigint" not in node
++    if kind == "UnaryExpression":
++        return _number(node)
++    if kind == "ArrayExpression":
++        return all(_literal(item, depth + 1) for item in node["elements"])
++    if kind == "ObjectExpression":
++        pairs = _pairs(node)
++        return pairs is not None and all(_literal(v, depth + 1) for _, v in pairs)
+     if kind == "CallExpression":
+         args = node["arguments"]
+-        if (not node["optional"] and node["callee"]["type"] == "Identifier"
++        return (not node["optional"] and node["callee"]["type"] == "Identifier"
+                 and node["callee"]["name"] in _CONSTRUCTORS and len(args) == 1
+-                and (_string(args[0]) or _number(args[0]))):
+-            return 0
+-    return _MAX_LITERAL_DEPTH + 1
+-
+-def _literal(node):
+-    """Check the cached nesting depth and supported literal syntax."""
+-    return _literal_height(node) <= _MAX_LITERAL_DEPTH
++                and (_string(args[0]) or _number(args[0])))
++    return False
+ 
+ def _integer(node):
+     """Validate the written decimal window without rounding through a JS double."""
+@@ -145,8 +143,8 @@
+     try:
+         number = Decimal(node.get("operator", "") + literal["raw"])
+         # Legacy octal literals may have a different Acorn value than their decimal spelling.
+-        if (number.is_finite() and number.copy_abs() == literal["value"]
+-                and number == number.to_integral_value() and -(2**53 - 1) <= number <= 2**53 - 1):
++        if (number.is_finite() and number.copy_abs() == literal["value"] and number == number.to_integral_value()
++                and -(2**53 - 1) <= number <= 2**53 - 1):
+             return int(number)
+     except InvalidOperation:
+         pass
+@@ -174,7 +172,7 @@
+         return complete
+     if node["type"] != "ObjectExpression":
+         return _literal(node)
+-    properties = node.get("_ordered_properties")
++    properties = _properties(node)
+     if properties is None:
+         return False
+     complete = True
+@@ -205,21 +203,19 @@
+             for param, arg in _pairs(value) or ():
+                 if param == "args":
+                     complete &= _operators(arg, "expression", found)
+-        elif key in NAMED_EXPRESSIONS:
+-            required, roles = NAMED_EXPRESSIONS[key]
++        elif key == "$sortArray":
++            # sortBy describes ordering; its field names are data, not expressions.
+             options = _pairs(value)
+-            if options is None or not set(required).issubset(dict(options)):
++            if options is None or {k for k, _ in options} != {"input", "sortBy"}:
+                 complete = False
+             else:
+-                for name, argument in options:
+-                    role = roles.get(name)
+-                    if role == "expression":
+-                        complete &= _operators(argument, "expression", found)
+-                    elif role == "string":
+-                        complete &= _string(argument)
+-                    elif role != "sort":
+-                        complete = False
+-        elif not key.startswith("$") or key in POSITIONAL_EXPRESSIONS or key in {"$push", "$cond", "$dateFromString"}:
++                complete &= _operators(dict(options)["input"], "expression", found)
++        elif (key == "$sum" or not key.startswith("$")
++              or key in {"$avg", "$min", "$max", "$multiply", "$add", "$subtract", "$divide",
++                         "$type", "$setUnion", "$push", "$or", "$eq", "$ne", "$gt", "$gte", "$lt",
++                         "$lte", "$and", "$cond", "$dateFromString", "$arrayElemAt", "$concatArrays",
++                         "$reverseArray", "$toDecimal", "$toDouble", "$toLong", "$toLower", "$round",
++                         "$trunc", "$concat", "$ifNull", "$toString", "$slice", "$size"}):
+             if key == "$sum":
+                 found.append(Command(key, _span(key_node)))
+             complete &= _operators(value, "expression", found)
+@@ -229,34 +225,16 @@
+ 
+ def analyze_query(source: str, *, max_bytes: int = 200_000) -> QueryAnalysis:
+     """Inspect a bounded query and report only proven structural facts."""
+-    return analyze_queries((source,), max_bytes=max_bytes)[0]
+-
+-def analyze_queries(sources, *, max_bytes=200_000):
+-    """Inspect each source independently, sharing one Acorn process for the call."""
++    if not isinstance(source, str):
++        raise TypeError('source must be str')
+     if max_bytes < 1:
+-        raise ValueError("max_bytes must be positive")
+-    pending = []
+-    reports = []
+-    for source in sources:
+-        if not isinstance(source, str):
+-            raise TypeError("source must be str")
+-        if len(source.encode("utf-8")) > max_bytes:
+-            reports.append(QueryAnalysis("resource_limit", False, limitations=("source_byte_limit",)))
+-        else:
+-            pending.append((len(reports), source))
+-            reports.append(None)
+-    if pending:
+-        payload = json.dumps([source for _, source in pending]).encode()
+-        result = run(["node", str(_BRIDGE)], input=payload, capture_output=True,
+-                     timeout=5 * len(pending), check=True)
+-        for (index, source), line in zip(pending, result.stdout.splitlines(), strict=True):
+-            reports[index] = _analysis(source, line)
+-    return tuple(reports)
+-
+-def _analysis(source, line):
+-    """Interpret one independent response and retain offsets relative to that source."""
++        raise ValueError('max_bytes must be positive')
++    raw = source.encode('utf-8')
++    if len(raw) > max_bytes:
++        return QueryAnalysis('resource_limit', False, limitations=('source_byte_limit',))
++    result = run(["node", str(_BRIDGE)], input=raw, capture_output=True, timeout=5, check=True)
+     try:
+-        response = json.loads(line, object_hook=_freeze)
++        response = json.loads(result.stdout, object_hook=_freeze)
+         if "error" in response:
+             return QueryAnalysis("parse_error", False, error_spans=(Span(*response["error"]),), source=source)
+         if "tree" in response:
+@@ -268,17 +246,7 @@
+ 
+ def _freeze(fields):
+     """Protect inspected nodes and argument order from mutation before live execution."""
+-    node = {k: tuple(v) if isinstance(v, list) else v for k, v in fields.items()}
+-    # JSON object_hook visits children first. Inspect each container once and keep
+-    # its ordered fields for both semantic inspection and BSON translation.
+-    kind = node.get("type")
+-    if kind == "ObjectExpression":
+-        properties = node["_ordered_properties"] = _ordered_properties(node)
+-        node["_literal_height"] = (_MAX_LITERAL_DEPTH + 1 if properties is None else
+-                                   1 + max((_literal_height(v) for _, _, v in properties), default=-1))
+-    elif kind == "ArrayExpression":
+-        node["_literal_height"] = 1 + max(map(_literal_height, node["elements"]), default=-1)
+-    return MappingProxyType(node)
++    return MappingProxyType({k: tuple(v) if isinstance(v, list) else v for k, v in fields.items()})
+ 
+ def _inspect(root):
+     """Inspect a direct query expression and its supported call chain."""
+@@ -318,8 +286,7 @@
+             if (options is None or len(options) != 1 or options[0][0] != 'promoteValues'
+                     or options[0][1].get("value") is not False):
+                 limitations.append('unsupported_aggregate_options')
+-        if (len(arguments) not in (1, 2) or arguments[0]["type"] != "ArrayExpression"
+-                or None in arguments[0]["elements"]):
++        if len(arguments) not in (1, 2) or arguments[0]["type"] != "ArrayExpression" or None in arguments[0]["elements"]:
+             limitations.append('requires_literal_pipeline')
+         else:
+             for stage in arguments[0]["elements"]:
+@@ -349,13 +316,11 @@
+                         windows.append(Window(name, value, _span(stage)))
+     elif api == 'distinct':
+         if (len(arguments) not in (1, 2) or not _string(arguments[0])
+-                or (len(arguments) == 2 and (arguments[1]["type"] != "ObjectExpression"
+-                                             or not _literal(arguments[1])))):
++                or (len(arguments) == 2 and (arguments[1]["type"] != "ObjectExpression" or not _literal(arguments[1])))):
+             limitations.append('requires_literal_distinct_arguments')
+     else:
+         max_args = 2 if api in ('find', 'findOne') else 1
+-        if len(arguments) > max_args or any(arg["type"] != "ObjectExpression"
+-                                            or not _literal(arg) for arg in arguments):
++        if len(arguments) > max_args or any(arg["type"] != "ObjectExpression" or not _literal(arg) for arg in arguments):
+             limitations.append('requires_literal_query_arguments')
+     if api != "aggregate":
+         query_args = arguments[1:] if api == "distinct" else arguments
+--- a/parsing/read_commands.py
++++ b/parsing/read_commands.py
+@@ -5,7 +5,7 @@
+ from bson import json_util
+ from bson.errors import BSONError
+ from bson.regex import Regex
+-from Comparator.experiments.parsing.snapshots.shared.parsing.queries import _STAGES
++from Comparator.parsing.queries import _STAGES, _pairs
+ 
+ READ_STAGES = frozenset(_STAGES)
+ _NUMERIC_TAGS = {"NumberInt": "$numberInt", "NumberLong": "$numberLong", "NumberDecimal": "$numberDecimal"}
+@@ -24,10 +24,10 @@
+         return next((value for name, value in reversed(self.modifiers) if name == "sort"), None)
+ 
+ def _driver_value(node):
+-    """Decode a structurally approved AST argument in shell property order."""
++    """Decode a structurally approved ESTree argument while preserving source field order."""
+     kind = node["type"]
+     if kind == "ObjectExpression":
+-        return {name: _driver_value(value) for name, _, value in node["_ordered_properties"]}
++        return {name: _driver_value(value) for name, value in _pairs(node)}
+     if kind == "ArrayExpression":
+         return [_driver_value(child) for child in node["elements"]]
+     if kind == "CallExpression":
+@@ -42,7 +42,8 @@
+             raise ValueError("Unsupported BSON regex flags")
+         return Regex(regex["pattern"], regex["flags"])
+     value = node["value"]
+-    if (value is None and node["raw"] != "null") or (type(value) in (float, int) and abs(value) >= 2 ** 53):
++    if ((value is None and node["raw"] != "null")
++            or (type(value) in (float, int) and abs(value) >= 2**53)):
+         raise ValueError("Number outside supported range")
+     return value
+ 
+@@ -67,7 +68,7 @@
+         raise ValueError(f"Invalid {name} argument") from exc
+ 
+ def read_command(source, analysis):
+-    """Return a ReadCommand for a fully inspected find or aggregate, or raise ValueError."""
++    """Translate a fully inspected find or aggregate into a ReadCommand with BSON arguments."""
+     if len(source.encode()) > 200_000 or not analysis.structural_complete or analysis.api not in {"find", "aggregate"}:
+         raise ValueError("Live execution requires one fully inspected find or aggregate")
+     if analysis.syntax_tree is None or analysis.source != source:
+--- a/parsing/results.py
++++ b/parsing/results.py
+@@ -1,4 +1,4 @@
+-"""Read stored JSON/EJSON and live BSON rows into the same typed result model."""
++"""Strict JSON plus a deliberately restricted EJSON v2 decoder."""
+ from __future__ import annotations
+ from Comparator import strict_json
+ import math
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -3,5 +3,6 @@
+ deepdiff>=8.6,<9
+ hypothesis>=6.140,<7
+ testcontainers==4.13.2
++docker>=7,<8
+ mergedeep==1.3.4
+ networkx>=3.4,<4

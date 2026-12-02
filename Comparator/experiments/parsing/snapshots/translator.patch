@@ -1,0 +1,1019 @@
+--- /dev/null
++++ b/parsing/ast_nodes.py
+@@ -0,0 +1,103 @@
++"""Ordered ESTree properties, source locations and bounded literal validation."""
++from dataclasses import dataclass
++from decimal import Decimal, InvalidOperation
++from types import MappingProxyType
++
++_MAX_LITERAL_DEPTH = 100
++_CONSTRUCTORS = {'ObjectId', 'ISODate', 'NumberInt', 'NumberLong', 'NumberDecimal'}
++
++@dataclass(frozen=True)
++class Span:
++    """Byte offsets into the original UTF-8 query source."""
++    start_byte: int
++    end_byte: int
++
++def span(node):
++    """Return the byte range reported by the parser bridge."""
++    return Span(node["start"], node["end"])
++
++def _ordered_properties(node):
++    """Return ordered, unambiguous literal properties, retaining key nodes for diagnostics."""
++    properties = []
++    seen = set()
++    for prop in node["properties"]:
++        if (prop["type"] != "Property" or prop["kind"] != "init" or prop["computed"]
++                or prop["method"] or prop["shorthand"]):
++            return None
++        key = prop["key"]
++        name = key.get("name") if key["type"] == "Identifier" else key.get("value")
++        if not isinstance(name, str) or name in seen or name == "__proto__":
++            return None
++        seen.add(name)
++        properties.append((name, key, prop["value"]))
++    return tuple(properties)
++
++def field_pairs(node):
++    """Expose document fields in source order."""
++    props = node.get("_ordered_properties")
++    return None if props is None else [(name, value) for name, _, value in props]
++
++def is_number(node):
++    """Recognize a JavaScript number, including a signed numeric literal."""
++    if node["type"] == "UnaryExpression":
++        if node["operator"] not in ("+", "-"):
++            return False
++        node = node["argument"]
++    return (node["type"] == "Literal" and "bigint" not in node
++            and (type(node["value"]) in (int, float) or (node["value"] is None and node["raw"] != "null")))
++
++def is_string(node):
++    """Return whether the node is a literal string."""
++    return node["type"] == "Literal" and isinstance(node["value"], str)
++
++def _literal_height(node):
++    """Count nested literal containers, with unsupported syntax above the depth limit."""
++    if node is None:
++        return _MAX_LITERAL_DEPTH + 1
++    kind = node["type"]
++    if kind in ("ObjectExpression", "ArrayExpression"):
++        return node["_literal_height"]
++    if kind == "Literal" and "bigint" not in node:
++        return 0
++    if kind == "UnaryExpression" and is_number(node):
++        return 0
++    if kind == "CallExpression":
++        args = node["arguments"]
++        if (not node["optional"] and node["callee"]["type"] == "Identifier"
++                and node["callee"]["name"] in _CONSTRUCTORS and len(args) == 1
++                and (is_string(args[0]) or is_number(args[0]))):
++            return 0
++    return _MAX_LITERAL_DEPTH + 1
++
++def is_literal(node):
++    """Check the cached nesting depth and supported literal syntax."""
++    return _literal_height(node) <= _MAX_LITERAL_DEPTH
++
++def integer(node):
++    """Validate the written decimal window without rounding through a JS double."""
++    if not is_number(node):
++        return None
++    literal = node.get("argument", node)
++    try:
++        number = Decimal(node.get("operator", "") + literal["raw"])
++        # Legacy octal literals may have a different Acorn value than their decimal spelling.
++        if (number.is_finite() and number.copy_abs() == literal["value"]
++                and number == number.to_integral_value() and -(2**53 - 1) <= number <= 2**53 - 1):
++            return int(number)
++    except InvalidOperation:
++        pass
++    return None
++
++def freeze_node(fields):
++    """Protect inspected nodes and argument order from mutation before live execution."""
++    node = {k: tuple(v) if isinstance(v, list) else v for k, v in fields.items()}
++    # JSON object_hook visits children first. Inspect each container once and keep
++    # its ordered fields for both semantic inspection and BSON translation.
++    kind = node.get("type")
++    if kind == "ObjectExpression":
++        properties = node["_ordered_properties"] = _ordered_properties(node)
++        node["_literal_height"] = (_MAX_LITERAL_DEPTH + 1 if properties is None else
++                                   1 + max((_literal_height(v) for _, _, v in properties), default=-1))
++    elif kind == "ArrayExpression":
++        node["_literal_height"] = 1 + max(map(_literal_height, node["elements"]), default=-1)
++    return MappingProxyType(node)
+--- /dev/null
++++ b/parsing/mql.py
+@@ -0,0 +1,189 @@
++"""Interpret MQL operands and pipeline scopes using the generated catalogue."""
++from dataclasses import dataclass, field
++from .ast_nodes import Span, field_pairs, integer, is_literal, is_string, span
++from .mql_expressions import NAMED_EXPRESSIONS, PIPELINE_STAGES, POSITIONAL_EXPRESSIONS
++
++STAGES = {'$match', '$project', '$addFields', '$sort', '$skip',
++           '$limit', '$group', '$unwind', '$set', '$count'} | PIPELINE_STAGES.keys()
++NESTED_OPERATORS = frozenset({"$where", "$sum", "$function"})
++
++@dataclass(frozen=True)
++class Command:
++    """A recognized query API call or aggregation stage."""
++    name: str
++    span: Span
++    # From the root, each triple identifies the parent stage index, name and argument.
++    pipeline_path: tuple[int | str, ...] = ()
++
++@dataclass(frozen=True)
++class Window:
++    """A literal skip or limit operation in source order."""
++    name: str
++    value: int
++    span: Span
++
++@dataclass(frozen=True)
++class SortSpec:
++    """A literal sort specification, or None if dynamic or invalid."""
++    command: str
++    fields: tuple[tuple[str, int], ...] | None
++    span: Span
++
++def sort_spec(method, node, call):
++    """Return a literal sort specification, or None if dynamic or invalid."""
++    pairs = field_pairs(node) if node is not None else None
++    fields = []
++    for key, value in pairs or ():
++        direction = integer(value)
++        if direction not in (-1, 1):
++            return SortSpec(method, None, span(call))
++        fields.append((key, direction))
++    return SortSpec(method, tuple(fields) if fields else None, span(call))
++
++def _operators(node, context, record):
++    """Inspect a literal object or array for supported operators, and record their source spans."""
++    if node is None:
++        return False
++    if node["type"] == "ArrayExpression":
++        complete = True
++        for child in node["elements"]:
++            complete &= _operators(child, context, record)
++        return complete
++    if node["type"] != "ObjectExpression":
++        return is_literal(node)
++    properties = node.get("_ordered_properties")
++    if properties is None:
++        return False
++    complete = True
++    for key, key_node, value in properties:
++        if context == "filter":
++            if key == "$where":
++                record(key, key_node)
++            elif key in {"$and", "$or", "$nor"}:
++                complete &= _operators(value, "filter", record)
++            elif key == "$expr":
++                complete &= _operators(value, "expression", record)
++            elif key.startswith("$"):
++                complete = False
++            elif value["type"] == "ObjectExpression":
++                # A literal embedded document is data. Only selector operands use query grammar.
++                for op, arg in field_pairs(value) or ():
++                    if op == "$elemMatch":
++                        complete &= _operators(arg, "filter", record)
++                    elif op.startswith("$") and op not in {"$eq", "$ne", "$in", "$nin", "$lt", "$lte", "$gt", "$gte",
++                                                           "$exists", "$regex", "$options", "$type", "$size"}:
++                        complete = False
++        elif context == "fields":
++            complete &= _operators(value, "expression", record)
++        elif key in {"$literal", "$const"}:
++            continue
++        elif key == "$function":
++            record(key, key_node)
++            for param, arg in field_pairs(value) or ():
++                if param == "args":
++                    complete &= _operators(arg, "expression", record)
++        elif key == "$cond" and value["type"] == "ArrayExpression":
++            # MongoDB also accepts the positional if/then/else form.
++            complete &= _operators(value, "expression", record)
++        elif key in NAMED_EXPRESSIONS:
++            complete &= _named_operators(key, value, record)
++        elif not key.startswith("$") or key in POSITIONAL_EXPRESSIONS or key == "$push":
++            if key == "$sum":
++                record(key, key_node)
++            complete &= _operators(value, "expression", record)
++        else:
++            complete = False
++    return complete
++
++def _named_operators(operator, value, record):
++    """Visit expression operands using the generated named-argument roles."""
++    required, roles = NAMED_EXPRESSIONS[operator]
++    properties = value.get("_ordered_properties")
++    if properties is None:
++        return False
++    present = {name for name, _, _ in properties}
++    if not set(required) <= present:
++        return False
++    complete = present <= roles.keys()
++    for name, _, argument in properties:
++        role = roles.get(name)
++        if role == "expression":
++            complete &= _operators(argument, role, record)
++        elif role == "fields":
++            complete &= argument["type"] == "ObjectExpression" and _operators(argument, role, record)
++        elif role == "string":
++            complete &= is_string(argument)
++        # Sort keys and variable names contain no expression operands.
++    return complete
++
++@dataclass
++class MqlFacts:
++    """Collect stages in source order and keep result modifiers local to the outer pipeline."""
++    commands: list = field(default_factory=list)
++    operators: list = field(default_factory=list)
++    windows: list = field(default_factory=list)
++    sorts: list = field(default_factory=list)
++    limitations: list = field(default_factory=list)
++    operators_complete: bool = True
++
++    def expressions(self, node, context, path=()):
++        """Attach the enclosing pipeline location to each proven expression operator."""
++        def record(name, key_node):
++            """Record the operator at its source span in the current pipeline."""
++            self.operators.append(Command(name, span(key_node), path))
++
++        self.operators_complete &= _operators(node, context, record)
++
++    def nested(self, name, payload, path):
++        """Visit only operands declared as pipelines or expression maps by the stage grammar."""
++        if name == "$unionWith" and is_string(payload):
++            return True
++        required, roles = PIPELINE_STAGES[name]
++        pairs = field_pairs(payload)
++        if pairs is None:
++            return False
++        names = {key for key, _ in pairs}
++        valid = set(required) <= names
++        if name == "$lookup":
++            # Equality joins require both keys. Pipeline joins may also use that pair.
++            valid &= (("localField" in names) == ("foreignField" in names)
++                      and ("pipeline" in names or {"localField", "from"} <= names)
++                      and ("let" not in names or "pipeline" in names))
++        for key, arg in pairs:
++            role = roles.get(key, roles.get("*"))
++            if role == "pipeline":
++                self.inspect(arg, (*path, key))
++            elif role == "object" and arg["type"] == "ObjectExpression":
++                self.expressions(arg, "fields", path[:-2])
++            elif role != "string" or not is_string(arg):
++                valid = False
++        return valid
++
++    def inspect(self, pipeline, path):
++        """Walk one literal pipeline, retaining known stages even if a sibling is unsupported."""
++        if pipeline["type"] != "ArrayExpression":
++            self.limitations.append("requires_literal_pipeline")
++            return
++        for index, stage in enumerate(pipeline["elements"]):
++            pairs = field_pairs(stage) if stage is not None else None
++            if not pairs or len(pairs) != 1:
++                self.limitations.append("unsupported_stage_shape")
++                continue
++            name, payload = pairs[0]
++            self.commands.append(Command(name, span(stage), path))
++            if name not in STAGES or not is_literal(payload):
++                self.limitations.append("unsupported_stage_or_argument")
++                continue
++            if name in PIPELINE_STAGES:
++                if not self.nested(name, payload, (*path, index, name)):
++                    self.limitations.append("unsupported_stage_or_argument")
++            elif name in {"$group", "$project", "$set", "$addFields", "$match"}:
++                self.expressions(payload, "filter" if name == "$match" else "fields", path)
++            elif name == "$sort" and not path:
++                self.sorts.append(sort_spec(name, payload, stage))
++            elif name in ("$skip", "$limit"):
++                value = integer(payload)
++                if value is None or value < (1 if name == "$limit" else 0):
++                    self.limitations.append("unsupported_window_value")
++                elif not path:
++                    self.windows.append(Window(name, value, span(stage)))
+--- a/parsing/mql_expressions.py
++++ b/parsing/mql_expressions.py
+@@ -106,9 +106,32 @@
+     "$tsSecond",
+     "$type",
+ })
++
+ # Required argument names and the role of each accepted argument.
+ NAMED_EXPRESSIONS = {
++    '$cond': (('if', 'then', 'else'), {'if': 'expression', 'then': 'expression', 'else': 'expression'}),
++    '$dateFromString': (('dateString',), {'dateString': 'expression', 'format': 'expression', 'timezone': 'expression', 'onError': 'expression', 'onNull': 'expression'}),
++    '$dateToString': (('date',), {'date': 'expression', 'format': 'expression', 'timezone': 'expression', 'onNull': 'expression'}),
+     '$filter': (('input', 'cond'), {'input': 'expression', 'as': 'string', 'arrayIndexAs': 'string', 'cond': 'expression', 'limit': 'expression'}),
++    '$firstN': (('n', 'input'), {'n': 'expression', 'input': 'expression'}),
++    '$lastN': (('n', 'input'), {'n': 'expression', 'input': 'expression'}),
++    '$let': (('vars', 'in'), {'vars': 'fields', 'in': 'expression'}),
++    '$ltrim': (('input',), {'input': 'expression', 'chars': 'expression'}),
+     '$map': (('input', 'in'), {'input': 'expression', 'as': 'string', 'arrayIndexAs': 'string', 'in': 'expression'}),
++    '$maxN': (('input', 'n'), {'input': 'expression', 'n': 'expression'}),
++    '$minN': (('input', 'n'), {'input': 'expression', 'n': 'expression'}),
++    '$replaceAll': (('input', 'find', 'replacement'), {'input': 'expression', 'find': 'expression', 'replacement': 'expression'}),
++    '$replaceOne': (('input', 'find', 'replacement'), {'input': 'expression', 'find': 'expression', 'replacement': 'expression'}),
++    '$rtrim': (('input',), {'input': 'expression', 'chars': 'expression'}),
++    '$setField': (('field', 'input', 'value'), {'field': 'expression', 'input': 'expression', 'value': 'expression'}),
+     '$sortArray': (('input', 'sortBy'), {'input': 'expression', 'sortBy': 'sort'}),
++    '$trim': (('input',), {'input': 'expression', 'chars': 'expression'}),
++    '$unsetField': (('field', 'input'), {'field': 'expression', 'input': 'expression'}),
+ }
++
++# Required arguments and operand types for stages containing pipelines.
++PIPELINE_STAGES = {
++    '$facet': ((), {'*': 'pipeline'}),
++    '$lookup': (('as',), {'from': 'string', 'localField': 'string', 'foreignField': 'string', 'let': 'object', 'pipeline': 'pipeline', 'as': 'string'}),
++    '$unionWith': (('coll',), {'coll': 'string', 'pipeline': 'pipeline'}),
++}
+--- a/parsing/parse_query.cjs
++++ b/parsing/parse_query.cjs
+@@ -1,25 +1,21 @@
++// Parse source only. Python consumes Acorn's ESTree nodes and BSON values never cross Node.
+ const { parse } = require("acorn");
+ const { readFileSync } = require("node:fs");
+ 
+-// Parse JavaScript source code into an AST and report the result as JSON.
+ function parseSource(source) {
+-  // Acorn indexes UTF-16 code units, the comparator reports offsets in UTF-8 bytes.
++  // Acorn indexes UTF-16 code units; the comparator reports offsets in UTF-8 bytes.
+   const bytes = new Uint32Array(source.length + 1);
+   let offset = 0;
+   for (const character of source) {
+-    if (character.length === 2) {
+-      bytes[offset + 1] = bytes[offset];
+-    }
++    if (character.length === 2) bytes[offset + 1] = bytes[offset];
+     bytes[offset + character.length] = bytes[offset] + Buffer.byteLength(character);
+     offset += character.length;
+   }
+   try {
+     const tree = parse(source, { ecmaVersion: 2022, preserveParens: true });
+     const output = JSON.stringify({ tree }, (key, value) => {
+-      if ((key === "start" || key === "end") && typeof value === "number") {
+-        return bytes[value];
+-      }
+-      // BigInt values are not supported in JSON, so we return null for them.
++      if ((key === "start" || key === "end") && typeof value === "number") return bytes[value];
++      // ESTree retains the bigint spelling and regex metadata separately.
+       return typeof value === "bigint" ? null : value;
+     });
+     return output;
+@@ -30,12 +26,9 @@
+       return JSON.stringify({ error: [bytes[error.pos], bytes[end]] });
+     } else if (error instanceof RangeError) {
+       return JSON.stringify({ limit: true });
+-    } else {
+-      throw error;
+-    }
++    } else throw error;
+   }
+ }
+-
+ for (const source of JSON.parse(readFileSync(0, "utf8"))) {
+   process.stdout.write(parseSource(source) + "\n");
+ }
+--- a/parsing/queries.py
++++ b/parsing/queries.py
+@@ -1,47 +1,18 @@
+-"""Acorn-based query analysis for MongoDB shell expressions."""
++"""Acorn-backed structural inspection, never JavaScript execution."""
+ from __future__ import annotations
+ from dataclasses import dataclass, field, replace
+-from decimal import Decimal, InvalidOperation
+ import json
++import sys
+ from pathlib import Path
+ from subprocess import run
+ from types import MappingProxyType
+-
+-from .mql_expressions import NAMED_EXPRESSIONS, POSITIONAL_EXPRESSIONS
++if not __package__:
++    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
++from Comparator.parsing.ast_nodes import Span, field_pairs, freeze_node, integer, is_literal, is_string, span
++from Comparator.parsing.mql import Command, MqlFacts, NESTED_OPERATORS, STAGES, SortSpec, Window, sort_spec
+ 
+ _BRIDGE = Path(__file__).with_name("parse_query.cjs")
+ _APIS = {'find', 'findOne', 'countDocuments', 'aggregate', 'distinct'}
+-_STAGES = {'$match', '$project', '$addFields', '$sort', '$skip',
+-           '$limit', '$group', '$unwind', '$set', '$count', '$lookup'}
+-NESTED_OPERATORS = frozenset({"$where", "$sum", "$function"})
+-_MAX_LITERAL_DEPTH = 100
+-_CONSTRUCTORS = {'ObjectId', 'ISODate', 'NumberInt', 'NumberLong', 'NumberDecimal'}
+-
+-@dataclass(frozen=True)
+-class Span:
+-    """Byte offsets into the original UTF-8 query source."""
+-    start_byte: int
+-    end_byte: int
+-
+-@dataclass(frozen=True)
+-class Command:
+-    """A recognized query API call or aggregation stage."""
+-    name: str
+-    span: Span
+-
+-@dataclass(frozen=True)
+-class Window:
+-    """A literal skip or limit operation in source order."""
+-    name: str
+-    value: int
+-    span: Span
+-
+-@dataclass(frozen=True)
+-class SortSpec:
+-    """A literal sort specification, or None if dynamic or invalid."""
+-    command: str
+-    fields: tuple[tuple[str, int], ...] | None
+-    span: Span
+ 
+ @dataclass(frozen=True)
+ class QueryAnalysis:
+@@ -72,160 +43,9 @@
+             if any(operator.name == name for operator in self.operators):
+                 return True
+             return False if self.structural_complete and self.operators_complete else None
+-        if name not in _STAGES | _APIS | {"sort", "skip", "limit"}:
++        if name not in STAGES | _APIS | {"sort", "skip", "limit"}:
+             return None
+         return False if self.structural_complete else None
+-
+-def _span(node):
+-    """Return the byte range reported by the parser bridge."""
+-    return Span(node["start"], node["end"])
+-
+-def _ordered_properties(node):
+-    """Return ordered, unambiguous literal properties, retaining key nodes for diagnostics."""
+-    properties = []
+-    seen = set()
+-    for prop in node["properties"]:
+-        if (prop["type"] != "Property" or prop["kind"] != "init" or prop["computed"]
+-                or prop["method"] or prop["shorthand"]):
+-            return None
+-        key = prop["key"]
+-        name = key.get("name") if key["type"] == "Identifier" else key.get("value")
+-        if not isinstance(name, str) or name in seen or name == "__proto__":
+-            return None
+-        seen.add(name)
+-        properties.append((name, key, prop["value"]))
+-    return tuple(properties)
+-
+-def _pairs(node):
+-    """Expose document fields in source order."""
+-    props = node.get("_ordered_properties")
+-    return None if props is None else [(name, value) for name, _, value in props]
+-
+-def _number(node):
+-    """Recognize a JavaScript number, including a signed numeric literal."""
+-    if node["type"] == "UnaryExpression":
+-        if node["operator"] not in ("+", "-"):
+-            return False
+-        node = node["argument"]
+-    return (node["type"] == "Literal" and "bigint" not in node
+-            and (type(node["value"]) in (int, float) or (node["value"] is None and node["raw"] != "null")))
+-
+-def _string(node):
+-    """Return whether the node is a literal string."""
+-    return node["type"] == "Literal" and isinstance(node["value"], str)
+-
+-def _literal_height(node):
+-    """Count nested literal containers, with unsupported syntax above the depth limit."""
+-    if node is None:
+-        return _MAX_LITERAL_DEPTH + 1
+-    kind = node["type"]
+-    if kind in ("ObjectExpression", "ArrayExpression"):
+-        return node["_literal_height"]
+-    if kind == "Literal" and "bigint" not in node:
+-        return 0
+-    if kind == "UnaryExpression" and _number(node):
+-        return 0
+-    if kind == "CallExpression":
+-        args = node["arguments"]
+-        if (not node["optional"] and node["callee"]["type"] == "Identifier"
+-                and node["callee"]["name"] in _CONSTRUCTORS and len(args) == 1
+-                and (_string(args[0]) or _number(args[0]))):
+-            return 0
+-    return _MAX_LITERAL_DEPTH + 1
+-
+-def _literal(node):
+-    """Check the cached nesting depth and supported literal syntax."""
+-    return _literal_height(node) <= _MAX_LITERAL_DEPTH
+-
+-def _integer(node):
+-    """Validate the written decimal window without rounding through a JS double."""
+-    if not _number(node):
+-        return None
+-    literal = node.get("argument", node)
+-    try:
+-        number = Decimal(node.get("operator", "") + literal["raw"])
+-        # Legacy octal literals may have a different Acorn value than their decimal spelling.
+-        if (number.is_finite() and number.copy_abs() == literal["value"]
+-                and number == number.to_integral_value() and -(2**53 - 1) <= number <= 2**53 - 1):
+-            return int(number)
+-    except InvalidOperation:
+-        pass
+-    return None
+-
+-def _sort_spec(method, node, call):
+-    """Return a literal sort specification, or None if dynamic or invalid."""
+-    pairs = _pairs(node) if node is not None else None
+-    fields = []
+-    for key, value in pairs or ():
+-        direction = _integer(value)
+-        if direction not in (-1, 1):
+-            return SortSpec(method, None, _span(call))
+-        fields.append((key, direction))
+-    return SortSpec(method, tuple(fields) if fields else None, _span(call))
+-
+-def _operators(node, context, found):
+-    """Inspect a literal object or array for supported operators, and record their source spans."""
+-    if node is None:
+-        return False
+-    if node["type"] == "ArrayExpression":
+-        complete = True
+-        for child in node["elements"]:
+-            complete &= _operators(child, context, found)
+-        return complete
+-    if node["type"] != "ObjectExpression":
+-        return _literal(node)
+-    properties = node.get("_ordered_properties")
+-    if properties is None:
+-        return False
+-    complete = True
+-    for key, key_node, value in properties:
+-        if context == "filter":
+-            if key == "$where":
+-                found.append(Command(key, _span(key_node)))
+-            elif key in {"$and", "$or", "$nor"}:
+-                complete &= _operators(value, "filter", found)
+-            elif key == "$expr":
+-                complete &= _operators(value, "expression", found)
+-            elif key.startswith("$"):
+-                complete = False
+-            elif value["type"] == "ObjectExpression":
+-                # A literal embedded document is data. Only selector operands use query grammar.
+-                for op, arg in _pairs(value) or ():
+-                    if op == "$elemMatch":
+-                        complete &= _operators(arg, "filter", found)
+-                    elif op.startswith("$") and op not in {"$eq", "$ne", "$in", "$nin", "$lt", "$lte", "$gt", "$gte",
+-                                                           "$exists", "$regex", "$options", "$type", "$size"}:
+-                        complete = False
+-        elif context == "fields":
+-            complete &= _operators(value, "expression", found)
+-        elif key in {"$literal", "$const"}:
+-            continue
+-        elif key == "$function":
+-            found.append(Command(key, _span(key_node)))
+-            for param, arg in _pairs(value) or ():
+-                if param == "args":
+-                    complete &= _operators(arg, "expression", found)
+-        elif key in NAMED_EXPRESSIONS:
+-            required, roles = NAMED_EXPRESSIONS[key]
+-            options = _pairs(value)
+-            if options is None or not set(required).issubset(dict(options)):
+-                complete = False
+-            else:
+-                for name, argument in options:
+-                    role = roles.get(name)
+-                    if role == "expression":
+-                        complete &= _operators(argument, "expression", found)
+-                    elif role == "string":
+-                        complete &= _string(argument)
+-                    elif role != "sort":
+-                        complete = False
+-        elif not key.startswith("$") or key in POSITIONAL_EXPRESSIONS or key in {"$push", "$cond", "$dateFromString"}:
+-            if key == "$sum":
+-                found.append(Command(key, _span(key_node)))
+-            complete &= _operators(value, "expression", found)
+-        else:
+-            complete = False
+-    return complete
+ 
+ def analyze_query(source: str, *, max_bytes: int = 200_000) -> QueryAnalysis:
+     """Inspect a bounded query and report only proven structural facts."""
+@@ -256,7 +76,7 @@
+ def _analysis(source, line):
+     """Interpret one independent response and retain offsets relative to that source."""
+     try:
+-        response = json.loads(line, object_hook=_freeze)
++        response = json.loads(line, object_hook=freeze_node)
+         if "error" in response:
+             return QueryAnalysis("parse_error", False, error_spans=(Span(*response["error"]),), source=source)
+         if "tree" in response:
+@@ -266,19 +86,56 @@
+         pass
+     return QueryAnalysis("resource_limit", False, limitations=("analysis_depth_limit",), source=source)
+ 
+-def _freeze(fields):
+-    """Protect inspected nodes and argument order from mutation before live execution."""
+-    node = {k: tuple(v) if isinstance(v, list) else v for k, v in fields.items()}
+-    # JSON object_hook visits children first. Inspect each container once and keep
+-    # its ordered fields for both semantic inspection and BSON translation.
+-    kind = node.get("type")
+-    if kind == "ObjectExpression":
+-        properties = node["_ordered_properties"] = _ordered_properties(node)
+-        node["_literal_height"] = (_MAX_LITERAL_DEPTH + 1 if properties is None else
+-                                   1 + max((_literal_height(v) for _, _, v in properties), default=-1))
+-    elif kind == "ArrayExpression":
+-        node["_literal_height"] = 1 + max(map(_literal_height, node["elements"]), default=-1)
+-    return MappingProxyType(node)
++def _inspect_arguments(api, arguments, facts):
++    """Validate the base call and inspect its filters, projections or aggregation pipeline."""
++    if api == 'aggregate':
++        if len(arguments) == 2:
++            options = field_pairs(arguments[1])
++            if (options is None or len(options) != 1 or options[0][0] != 'promoteValues'
++                    or options[0][1].get("value") is not False):
++                facts.limitations.append('unsupported_aggregate_options')
++        if len(arguments) not in (1, 2):
++            facts.limitations.append('requires_literal_pipeline')
++        else:
++            facts.inspect(arguments[0], ())
++    elif api == 'distinct':
++        if (len(arguments) not in (1, 2) or not is_string(arguments[0])
++                or (len(arguments) == 2 and (arguments[1]["type"] != "ObjectExpression"
++                                             or not is_literal(arguments[1])))):
++            facts.limitations.append('requires_literal_distinct_arguments')
++    else:
++        max_args = 2 if api in ('find', 'findOne') else 1
++        if len(arguments) > max_args or any(arg["type"] != "ObjectExpression"
++                                            or not is_literal(arg) for arg in arguments):
++            facts.limitations.append('requires_literal_query_arguments')
++    if api != "aggregate":
++        query_args = arguments[1:] if api == "distinct" else arguments
++        if query_args:
++            facts.expressions(query_args[0], "filter")
++        if len(query_args) > 1:
++            # Find projections also allow special projection operators with their own grammar.
++            facts.expressions(query_args[1], "fields")
++
++def _inspect_cursor(api, modifiers, facts):
++    """Record cursor operations in source order, keeping invalid arguments as limitations."""
++    for method, arguments, call in modifiers:
++        if api != 'find' or method not in ('sort', 'skip', 'limit'):
++            facts.limitations.append('unsupported_cursor_chain')
++            continue
++        facts.commands.append(Command(method, span(call)))
++        if method == 'sort':
++            facts.sorts.append(sort_spec(method, arguments[0] if len(arguments) == 1 else None, call))
++        if len(arguments) != 1:
++            facts.limitations.append('unsupported_cursor_arguments')
++        elif method == 'sort':
++            if arguments[0]["type"] != "ObjectExpression" or not is_literal(arguments[0]):
++                facts.limitations.append('requires_literal_sort')
++        else:
++            value = integer(arguments[0])
++            if value is None or value < 0:
++                facts.limitations.append('unsupported_window_value')
++            else:
++                facts.windows.append(Window(method, value, span(call)))
+ 
+ def _inspect(root):
+     """Inspect a direct query expression and its supported call chain."""
+@@ -305,85 +162,10 @@
+     api, arguments, call = chain[0]
+     if api not in _APIS:
+         return QueryAnalysis('parsed', False, collection, limitations=('unsupported_api',))
+-    commands = [Command(api, _span(call))]
+-    windows = []
+-    operators = []
+-    operators_complete = True
+-    sorts = []
+-    limitations = []
+-    # Inspect literal stages only for aggregation pipelines, and literal query arguments for other APIs.
+-    if api == 'aggregate':
+-        if len(arguments) == 2:
+-            options = _pairs(arguments[1])
+-            if (options is None or len(options) != 1 or options[0][0] != 'promoteValues'
+-                    or options[0][1].get("value") is not False):
+-                limitations.append('unsupported_aggregate_options')
+-        if (len(arguments) not in (1, 2) or arguments[0]["type"] != "ArrayExpression"
+-                or None in arguments[0]["elements"]):
+-            limitations.append('requires_literal_pipeline')
+-        else:
+-            for stage in arguments[0]["elements"]:
+-                pairs = _pairs(stage)
+-                if pairs is None or len(pairs) != 1:
+-                    limitations.append('unsupported_stage_shape')
+-                    continue
+-                name, payload = pairs[0]
+-                commands.append(Command(name, _span(stage)))
+-                # Nested lookup pipelines require separate scope and command tracking.
+-                simple_lookup = name != '$lookup' or (
+-                        (fields := _pairs(payload)) is not None
+-                        and {key for key, _ in fields} == {'from', 'localField', 'foreignField', 'as'}
+-                        and all(_string(value) for _, value in fields))
+-                if name not in _STAGES or not simple_lookup or not _literal(payload):
+-                    limitations.append('unsupported_stage_or_argument')
+-                if name in {"$group", "$project", "$set", "$addFields", "$match"}:
+-                    context = "filter" if name == "$match" else "fields"
+-                    operators_complete &= _operators(payload, context, operators)
+-                if name == "$sort":
+-                    sorts.append(_sort_spec(name, payload, stage))
+-                if name in ('$limit', '$skip'):
+-                    value = _integer(payload)
+-                    if value is None or value < (1 if name == '$limit' else 0):
+-                        limitations.append('unsupported_window_value')
+-                    else:
+-                        windows.append(Window(name, value, _span(stage)))
+-    elif api == 'distinct':
+-        if (len(arguments) not in (1, 2) or not _string(arguments[0])
+-                or (len(arguments) == 2 and (arguments[1]["type"] != "ObjectExpression"
+-                                             or not _literal(arguments[1])))):
+-            limitations.append('requires_literal_distinct_arguments')
+-    else:
+-        max_args = 2 if api in ('find', 'findOne') else 1
+-        if len(arguments) > max_args or any(arg["type"] != "ObjectExpression"
+-                                            or not _literal(arg) for arg in arguments):
+-            limitations.append('requires_literal_query_arguments')
+-    if api != "aggregate":
+-        query_args = arguments[1:] if api == "distinct" else arguments
+-        if query_args:
+-            operators_complete &= _operators(query_args[0], "filter", operators)
+-        if len(query_args) > 1:
+-            # Find projections also allow special projection operators with their own grammar.
+-            operators_complete &= _operators(query_args[1], "fields", operators)
+-    # Retain only the supported cursor chain methods, and validate their literal arguments.
+-    for method, arguments, call in chain[1:]:
+-        if api != 'find' or method not in ('sort', 'skip', 'limit'):
+-            limitations.append('unsupported_cursor_chain')
+-            continue
+-        commands.append(Command(method, _span(call)))
+-        if method == 'sort':
+-            sorts.append(_sort_spec(method, arguments[0] if len(arguments) == 1 else None, call))
+-        if len(arguments) != 1:
+-            limitations.append('unsupported_cursor_arguments')
+-        elif method == 'sort':
+-            if arguments[0]["type"] != "ObjectExpression" or not _literal(arguments[0]):
+-                limitations.append('requires_literal_sort')
+-        else:
+-            value = _integer(arguments[0])
+-            if value is None or value < 0:
+-                limitations.append('unsupported_window_value')
+-            else:
+-                windows.append(Window(method, value, _span(call)))
+-    return QueryAnalysis('parsed', not limitations, collection, api, tuple(commands),
+-                         tuple(windows), tuple(dict.fromkeys(limitations)), operators=tuple(operators),
+-                         operators_complete=operators_complete and not limitations, sorts=tuple(sorts),
++    facts = MqlFacts(commands=[Command(api, span(call))])
++    _inspect_arguments(api, arguments, facts)
++    _inspect_cursor(api, chain[1:], facts)
++    return QueryAnalysis('parsed', not facts.limitations, collection, api, tuple(facts.commands),
++                         tuple(facts.windows), tuple(dict.fromkeys(facts.limitations)), operators=tuple(facts.operators),
++                         operators_complete=facts.operators_complete and not facts.limitations, sorts=tuple(facts.sorts),
+                          argument_nodes=tuple((name, args) for name, args, _ in chain))
+--- a/parsing/read_commands.py
++++ b/parsing/read_commands.py
+@@ -5,9 +5,10 @@
+ from bson import json_util
+ from bson.errors import BSONError
+ from bson.regex import Regex
+-from Comparator.experiments.parsing.snapshots.shared.parsing.queries import _STAGES
++from Comparator.parsing.ast_nodes import integer, is_number, field_pairs, is_string
+ 
+-READ_STAGES = frozenset(_STAGES)
++READ_STAGES = frozenset({"$match", "$project", "$addFields", "$sort", "$skip", "$limit",
++                         "$group", "$unwind", "$set", "$count", "$lookup"})
+ _NUMERIC_TAGS = {"NumberInt": "$numberInt", "NumberLong": "$numberLong", "NumberDecimal": "$numberDecimal"}
+ 
+ @dataclass(frozen=True)
+@@ -23,8 +24,17 @@
+         """Return the sort argument if present, otherwise None."""
+         return next((value for name, value in reversed(self.modifiers) if name == "sort"), None)
+ 
++def _numeric_value(node):
++    """Read a signed JS number within the supported exact-integer range."""
++    value = node.get("argument", node)["value"]
++    if value is None or abs(value) >= 2 ** 53:
++        raise ValueError("Number outside supported range")
++    if node.get("operator") == "-":
++        return -0.0 if value == 0 else -value
++    return value
++
+ def _driver_value(node):
+-    """Decode a structurally approved AST argument in shell property order."""
++    """Decode a structurally approved ESTree argument while preserving source field order."""
+     kind = node["type"]
+     if kind == "ObjectExpression":
+         return {name: _driver_value(value) for name, _, value in node["_ordered_properties"]}
+@@ -32,19 +42,19 @@
+         return [_driver_value(child) for child in node["elements"]]
+     if kind == "CallExpression":
+         name = node["callee"]["name"]
+-        return _constructor(name, _driver_value(node["arguments"][0]))
+-    if kind == "UnaryExpression":
+-        number = _driver_value(node["argument"])
+-        return -number if node["operator"] == "-" else number
++        argument, = node["arguments"]
++        value = _numeric_value(argument) if is_number(argument) else argument["value"]
++        return _constructor(name, 0 if value == 0 else value)
++    if is_number(node):
++        value = _numeric_value(node)
++        # mongosh writes plain numbers beyond Int32 as BSON doubles, even when integral.
++        return float(value) if type(value) is int and not -(2**31) <= value < 2**31 else value
+     if "regex" in node:
+         regex = node["regex"]
+         if set(regex["flags"]) - set("ims"):
+             raise ValueError("Unsupported BSON regex flags")
+         return Regex(regex["pattern"], regex["flags"])
+-    value = node["value"]
+-    if (value is None and node["raw"] != "null") or (type(value) in (float, int) and abs(value) >= 2 ** 53):
+-        raise ValueError("Number outside supported range")
+-    return value
++    return node["value"]
+ 
+ def _constructor(name, value):
+     """Validate shell argument ranges and delegate typed scalar conversion to PyMongo."""
+@@ -66,19 +76,33 @@
+     except (BSONError, DecimalException, OverflowError) as exc:
+         raise ValueError(f"Invalid {name} argument") from exc
+ 
++def supported_pipeline(analysis):
++    """Limit execution to approved stages and the four-string equality form of $lookup."""
++    for stage in analysis.argument_nodes[0][1][0]["elements"]:
++        (name, payload), = field_pairs(stage)
++        if name not in READ_STAGES:
++            return False
++        if name == "$lookup":
++            fields = field_pairs(payload)
++            if (fields is None or {k for k, _ in fields} != {"from", "as", "localField", "foreignField"}
++                    or not all(is_string(value) for _, value in fields)):
++                return False
++    return True
++
+ def read_command(source, analysis):
+-    """Return a ReadCommand for a fully inspected find or aggregate, or raise ValueError."""
++    """Translate a fully inspected find or aggregate into a ReadCommand with BSON arguments."""
+     if len(source.encode()) > 200_000 or not analysis.structural_complete or analysis.api not in {"find", "aggregate"}:
+         raise ValueError("Live execution requires one fully inspected find or aggregate")
+     if analysis.syntax_tree is None or analysis.source != source:
+         raise ValueError("Live source differs from the inspected query")
++    if analysis.api == "aggregate" and not supported_pipeline(analysis):
++        raise ValueError("Unsupported live pipeline or options")
+     chain = analysis.argument_nodes
+     base = [_driver_value(node) for node in chain[0][1]]
+-    modifiers = tuple((method, _driver_value(args[0])) for method, args in chain[1:])
++    # Cursor windows are driver integer parameters, separate from BSON document values.
++    modifiers = tuple((method, integer(args[0]) if method in {"skip", "limit"} else _driver_value(args[0]))
++                      for method, args in chain[1:])
+     # promoteValues controls shell result decoding. The live driver already uses canonical EJSON.
+     if analysis.api == "aggregate" and len(base) == 2 and base[1] == {"promoteValues": False}:
+         base.pop()
+-    if analysis.api == "aggregate" and (len(base) != 1 or any(
+-            len(stage) != 1 or next(iter(stage)) not in READ_STAGES for stage in base[0])):
+-        raise ValueError("Unsupported live pipeline or options")
+     return ReadCommand(analysis.collection, analysis.api, base, modifiers)
+--- a/parsing/results.py
++++ b/parsing/results.py
+@@ -1,6 +1,7 @@
+ """Read stored JSON/EJSON and live BSON rows into the same typed result model."""
+ from __future__ import annotations
+ from Comparator import strict_json
++import json
+ import math
+ import re
+ from decimal import Decimal, DecimalException
+@@ -13,7 +14,8 @@
+     """Malformed transport or incompatible requested result shape."""
+ 
+ _OPTIONS = json_util.JSONOptions(datetime_conversion=DatetimeConversion.DATETIME_MS)
+-_TAGS = {'$numberInt', '$numberLong', '$numberDouble', '$numberDecimal', '$oid', '$date'}
++_TAG_KINDS = {'$numberInt': Kind.INT32, '$numberLong': Kind.INT64, '$numberDouble': Kind.DOUBLE,
++              '$numberDecimal': Kind.DECIMAL128, '$oid': Kind.OBJECT_ID, '$date': Kind.DATE}
+ _OTHER_TAGS = {'$binary', '$regularExpression', '$timestamp', '$minKey', '$maxKey',
+                '$code', '$symbol', '$undefined', '$dbPointer'}
+ _INTEGER = re.compile(r'-?(?:0|[1-9][0-9]*)\Z')
+@@ -38,33 +40,39 @@
+     except (ValueError, TypeError, OverflowError, RecursionError, DecimalException, BSONError) as exc:
+         raise ResultParseError(str(exc)) from exc
+ 
+-def _convert(raw, path, format, depth, limit):
++def _convert(raw, path, format, depth, limit, charge=None):
+     """Recursively convert values while keeping paths and array occurrences."""
+     if depth > limit:
+         raise ResultParseError('Result exceeds nesting limit')
++    if charge is not None:
++        value = _bson_node(raw, path, depth, limit, charge)
++        if value is not None:
++            return value
+     if raw is None:
+         return Value(Kind.NULL, None, path)
+     if isinstance(raw, bool):
+         return Value(Kind.BOOLEAN, raw, path)
+     if isinstance(raw, Decimal):
+         return Value(Kind.JSON_NUMBER, raw, path)
++    if type(raw) in (int, float):  # Untagged numbers inside unsupported BSON payloads.
++        return Value(Kind.JSON_NUMBER, Decimal(str(raw)), path)
+     if isinstance(raw, str):
+         return Value(Kind.STRING, raw, path)
+     if isinstance(raw, list):
+-        return Value(Kind.ARRAY, tuple(_convert(v, child_pointer(path, i), format, depth + 1, limit)
++        return Value(Kind.ARRAY, tuple(_convert(v, child_pointer(path, i), format, depth + 1, limit, charge)
+                                        for i, v in enumerate(raw)), path)
+     # Handle objects, including EJSON wrappers and unsupported BSON tags.
+-    if format == 'ejson' and set(raw) & _TAGS:
++    if format == 'ejson' and raw.keys() & _TAG_KINDS.keys():
+         if len(raw) != 1:
+             raise ResultParseError(f'Ambiguous EJSON wrapper at {path!r}')
+         tag, payload = next(iter(raw.items()))
+         return _tagged(tag, payload, path)
+-    if format == 'ejson' and set(raw) & _OTHER_TAGS:
++    if format == 'ejson' and raw.keys() & _OTHER_TAGS:
+         # Preserve unsupported BSON tags without guessing their value or type.
+         preserved = _convert(raw, path, 'json', depth, limit)
+         return Value(Kind.UNSUPPORTED, preserved, path, False)
+     return Value(Kind.DOCUMENT, tuple((key, _convert(value, child_pointer(path, key),
+-                                                     format, depth + 1, limit)) for key, value in raw.items()), path)
++                                                     format, depth + 1, limit, charge)) for key, value in raw.items()), path)
+ 
+ def _tagged(tag, payload, path):
+     """Validate and decode a supported EJSON scalar wrapper."""
+@@ -93,8 +101,11 @@
+             raise ResultParseError('Date requires an ISO string or canonical $numberLong')
+     # Delegate final BSON payload validation to PyMongo.
+     decoded = json_util.object_hook({tag: payload}, json_options=_OPTIONS)
+-    kind = {'$numberInt': Kind.INT32, '$numberLong': Kind.INT64, '$numberDouble': Kind.DOUBLE,
+-            '$numberDecimal': Kind.DECIMAL128, '$oid': Kind.OBJECT_ID, '$date': Kind.DATE}[tag]
++    return _typed(tag, decoded, path)
++
++def _typed(tag, decoded, path):
++    """Normalize a decoded BSON scalar for both input paths."""
++    kind = _TAG_KINDS[tag]
+     if kind in (Kind.INT32, Kind.INT64, Kind.DATE):
+         decoded = int(decoded)
+     if kind == Kind.DECIMAL128:
+@@ -102,6 +113,62 @@
+     supported = not ((kind == Kind.DOUBLE and not math.isfinite(decoded))
+                      or (kind == Kind.DECIMAL128 and not decoded.is_finite()))
+     return Value(kind, decoded, path, supported)
++
++class ResultLimitError(ResultParseError):
++    """A live cursor exceeded its byte or row allowance."""
++
++
++def _bson_node(raw, path, depth, limit, charge):
++    """Account for a live node and adapt BSON-specific values before shared traversal."""
++    if isinstance(raw, (dict, list)):
++        # Canonical EJSON uses ", " between items and ": " after keys.
++        charge(2 + 2 * max(0, len(raw) - 1))
++        if isinstance(raw, dict):
++            for key in raw:
++                charge(len(json.dumps(key)) + 2)
++    else:
++        encoded = json_util.default(raw, json_util.CANONICAL_JSON_OPTIONS)
++        charge(len(json.dumps(encoded)))
++        if isinstance(encoded, dict):
++            tag = next(iter(encoded))
++            if tag in _TAG_KINDS:
++                if tag == "$date":
++                    return Value(Kind.DATE, int(encoded[tag]["$numberLong"]), path)
++                if tag == "$numberDecimal" and not raw.to_decimal().is_finite():
++                    return _tagged(tag, encoded[tag], path)
++                return _typed(tag, raw, path)
++            return _convert(encoded, path, 'ejson', depth, limit)
++    return None
++
++
++def parse_bson_rows(cursor, *, max_bytes=4_000_000, max_rows=10_000, max_depth=100):
++    """Read typed rows incrementally using the live cursor's canonical-EJSON byte budget."""
++    remaining = max_bytes - 2  # Brackets around the result array.
++    rows = []
++
++    def charge(size):
++        """Deduct canonical EJSON bytes from the remaining live-result budget."""
++        nonlocal remaining
++        remaining -= size
++        if remaining < 0:
++            raise ResultLimitError("Live result exceeds the evaluation limit")
++
++    charge(0)
++    for index, row in enumerate(cursor):
++        if index >= max_rows:
++            raise ResultLimitError("Live result exceeds the evaluation limit")
++        charge(1)  # The live adapter has always counted one separator per row.
++        try:
++            value = _convert(row, child_pointer('', index), 'bson', 1, max_depth, charge)
++        except ResultParseError:
++            raise
++        except (ValueError, TypeError, OverflowError, RecursionError, DecimalException, BSONError) as exc:
++            raise ResultParseError(str(exc)) from exc
++        if value.kind != Kind.DOCUMENT:
++            raise ResultParseError('Rows result requires an array of documents')
++        rows.append(value)
++    return ParsedResult('rows', tuple(rows))
++
+ 
+ def parse_result(text: str, *, shape: str, format: str = 'json', **limits) -> ParsedResult:
+     """Shape comes from a trusted adapter/API contract, never guessed from data."""
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -5,3 +5,4 @@
+ testcontainers==4.13.2
+ mergedeep==1.3.4
+ networkx>=3.4,<4
++pyyaml==6.0.4

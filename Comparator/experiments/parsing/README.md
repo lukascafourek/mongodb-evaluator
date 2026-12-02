@@ -16,4 +16,4 @@ Requires Bash, Docker with Buildx, and internet access for the toolchain, depend
 | BSON | Compare shell parsing on query arguments and edge cases, check typed rows and byte limits, and measure the historical translator. |
 | MongoDB | Check stored numeric types, field order and compound sort priority with mongosh and MongoDB 7.0.28. |
 
-The five parser versions in `snapshots/` share identical files in `shared/`. The runner builds each version in a temporary directory. The translator snapshot preserves the field order observed in the original measurement. The current comparator tests cover the corrected behavior. Differences on targeted examples are reported findings.
+snapshots/shared/ contains the frozen before-roles parser. The runner rebuilds the other four versions locally from patches, without project history or current parser sources. Experiments use the project fixtures. The translator retains the original field order, while current tests cover the correction. Differences on targeted examples are reported as findings.

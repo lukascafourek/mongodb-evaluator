@@ -5,7 +5,7 @@ import re
 from bson import json_util
 from bson.errors import BSONError
 from bson.regex import Regex
-from Comparator.parsing.queries import _STAGES, _pairs
+from Comparator.experiments.parsing.snapshots.shared.parsing.queries import _STAGES
 
 READ_STAGES = frozenset(_STAGES)
 _NUMERIC_TAGS = {"NumberInt": "$numberInt", "NumberLong": "$numberLong", "NumberDecimal": "$numberDecimal"}
@@ -24,10 +24,10 @@ class ReadCommand:
         return next((value for name, value in reversed(self.modifiers) if name == "sort"), None)
 
 def _driver_value(node):
-    """Decode a structurally approved ESTree argument while preserving source field order."""
+    """Decode a structurally approved AST argument in shell property order."""
     kind = node["type"]
     if kind == "ObjectExpression":
-        return {name: _driver_value(value) for name, value in _pairs(node)}
+        return {name: _driver_value(value) for name, _, value in node["_ordered_properties"]}
     if kind == "ArrayExpression":
         return [_driver_value(child) for child in node["elements"]]
     if kind == "CallExpression":
@@ -42,8 +42,7 @@ def _driver_value(node):
             raise ValueError("Unsupported BSON regex flags")
         return Regex(regex["pattern"], regex["flags"])
     value = node["value"]
-    if ((value is None and node["raw"] != "null")
-            or (type(value) in (float, int) and abs(value) >= 2**53)):
+    if (value is None and node["raw"] != "null") or (type(value) in (float, int) and abs(value) >= 2 ** 53):
         raise ValueError("Number outside supported range")
     return value
 
@@ -68,7 +67,7 @@ def _constructor(name, value):
         raise ValueError(f"Invalid {name} argument") from exc
 
 def read_command(source, analysis):
-    """Translate a fully inspected find or aggregate into a ReadCommand with BSON arguments."""
+    """Return a ReadCommand for a fully inspected find or aggregate, or raise ValueError."""
     if len(source.encode()) > 200_000 or not analysis.structural_complete or analysis.api not in {"find", "aggregate"}:
         raise ValueError("Live execution requires one fully inspected find or aggregate")
     if analysis.syntax_tree is None or analysis.source != source:

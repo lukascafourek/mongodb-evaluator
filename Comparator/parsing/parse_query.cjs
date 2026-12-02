@@ -1,4 +1,3 @@
-// Parse JavaScript source code into an AST and report the result as JSON.
 const { parse } = require("acorn");
 const { readFileSync } = require("node:fs");
 
@@ -27,6 +26,7 @@ function propertyEntries(node) {
   return Object.entries(indices);
 }
 
+// Parse JavaScript source code into an AST and report the result as JSON.
 function parseSource(source) {
   // Acorn indexes UTF-16 code units, the comparator reports offsets in UTF-8 bytes.
   const bytes = new Uint32Array(source.length + 1);

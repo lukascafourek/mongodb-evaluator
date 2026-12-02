@@ -1,7 +1,0 @@
-{
-  "name": "mongodb-comparator-parser",
-  "private": true,
-  "dependencies": {
-    "acorn": "8.19.0"
-  }
-}

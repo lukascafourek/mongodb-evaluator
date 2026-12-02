@@ -20,7 +20,18 @@ for version in tree-sitter acorn before-roles operand-roles translator; do
     tree="$work/$version"
     mkdir -p "$tree/Comparator"
     cp -R "$here/snapshots/shared/." "$tree/Comparator/"
-    cp -R "$here/snapshots/$version/." "$tree/Comparator/"
+    for package in . parsing evaluation evaluation/adapters; do
+        touch "$tree/Comparator/$package/__init__.py"
+    done
+    if [[ "$version" != before-roles ]]; then
+        (cd "$tree/Comparator" && git apply --no-index --whitespace=nowarn "$here/snapshots/$version.patch")
+    fi
+    if [[ "$version" == before-roles ]]; then
+        # The frozen read_commands module imports queries via the snapshot package path.
+        snapshot="$tree/Comparator/experiments/parsing/snapshots/shared"
+        mkdir -p "$snapshot"
+        ln -s "$tree/Comparator/parsing" "$snapshot/parsing"
+    fi
     for suite in BasicTests HiddenTests TaskTests; do
         ln -s "/fixtures/$suite" "$tree/Comparator/$suite"
     done
