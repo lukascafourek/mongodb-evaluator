@@ -2,6 +2,6 @@
 
 Task: RULE_NUMERIC
 
-The absolute difference exceeds both automatic Double bounds.
+Without a configured tolerance the two finite Double values must match exactly.
 
 Expected verdict: `INCORRECT`

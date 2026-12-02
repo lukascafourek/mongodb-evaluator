@@ -2,6 +2,6 @@
 
 Task: RULE_NUMERIC
 
-The relative Double floor accepts 0.5 at magnitude 1e12; absolute tolerance alone would reject it.
+The configured relative Double tolerance accepts 0.5 at magnitude 1e12; absolute tolerance alone would reject it.
 
 Expected verdict: `CORRECT`

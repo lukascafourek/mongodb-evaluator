@@ -1,29 +1,30 @@
-"""Run the three parser test modules and save a JSON record of each run."""
+"""Run the Comparator test suite and save a JSON log of the results."""
 from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 from importlib import metadata
 import json
+import os
 from pathlib import Path
 import platform
 import subprocess
 import sys
 import time
 import unittest
+from unittest.mock import patch
 from uuid import uuid4
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-TEST_MODULES = ("Comparator.tests.parsing.test_queries",
-                "Comparator.tests.parsing.test_results",
-                "Comparator.tests.parsing.test_parser_fixtures",)
+SUITES = {"parser": "tests/parsing", "components": "tests/components",
+          "runtime": "tests/runtime", "evaluation": "tests/evaluation", "tools": "tools"}
 STATUSES = ("passed", "failed", "error", "skipped", "expected_failure", "unexpected_success", "interrupted")
 
 def utc_now():
-    """Return an ISO timestamp with an explicit UTC offset."""
+    """Return the current UTC time in ISO 8601 format with microsecond precision."""
     return datetime.now(timezone.utc).isoformat(timespec="microseconds")
 
 def safe_value(value):
-    """Make subtest parameters JSON-compatible without losing their text."""
+    """Make a value safe for JSON serialization by converting non-serializable types to strings."""
     if value is None or isinstance(value, (str, bool, int, float)):
         return value
     if isinstance(value, (tuple, list)):
@@ -33,7 +34,7 @@ def safe_value(value):
     return repr(value)
 
 def git_value(*args):
-    """Read Git metadata without failing when the folder is not a checkout."""
+    """Read a value from the git repository, returning None if the command fails."""
     try:
         process = subprocess.run(["git", "-C", str(REPO_ROOT), *args],
                                  capture_output=True, text=True, check=False, timeout=5,)
@@ -42,9 +43,10 @@ def git_value(*args):
     return process.stdout.strip() if process.returncode == 0 else None
 
 def run_metadata():
-    """Record the environment needed to reproduce a parser test failure."""
+    """Record the Python version, platform, installed dependencies, and git commit/branch/dirty status."""
     dependencies = {}
-    for package in ("pymongo", "tree-sitter", "tree-sitter-javascript"):
+    for package in ("pymongo", "jsonschema", "deepdiff", "hypothesis",
+                    "docker", "testcontainers", "mergedeep", "networkx"):
         try:
             dependencies[package] = metadata.version(package)
         except metadata.PackageNotFoundError:
@@ -52,19 +54,21 @@ def run_metadata():
     return {"python": sys.version.split()[0],
             "platform": platform.platform(),
             "dependencies": dependencies,
-            "git": {
-                "commit": git_value("rev-parse", "HEAD"),
-                "branch": git_value("branch", "--show-current"),
-                "dirty": None if (status := git_value("status", "--porcelain")) is None else bool(status),},}
+            "git": {"commit": git_value("rev-parse", "HEAD"),
+                    "branch": git_value("branch", "--show-current"),
+                    "dirty": None if (status := git_value("status", "--porcelain")) is None else bool(status),},}
 
 class LoggingTestResult(unittest.TextTestResult):
-    """Record parent methods and every unittest subTest, including failures."""
+    """Record the outcome of each test method and its subtests in a structured format for JSON logging."""
+
     def __init__(self, stream, descriptions, verbosity):
+        """Initialize the test result with an empty list of records and a dictionary for active tests."""
         super().__init__(stream, descriptions, verbosity)
         self.records = []
         self._active = {}
 
     def startTest(self, test):
+        """Open a new record for the test method and store its start time for duration calculation."""
         super().startTest(test)
         record = {"id": test.id(),
                   "module": test.id().rsplit(".", 2)[0],
@@ -76,28 +80,32 @@ class LoggingTestResult(unittest.TextTestResult):
         self._active[test.id()] = (time.perf_counter(), record)
 
     def _set_status(self, test, status, details=None):
-        """Store a result for the active parent method."""
+        """Store the final status and any diagnostic details for the active test method."""
         record = self._active[test.id()][1]
         record["status"] = status
         record["details"] = details
 
     def _error_details(self, test, err):
-        """Keep exception messages and full tracebacks for debugging."""
+        """Keep the exception type, message, and traceback for JSON logging."""
         return {"type": err[0].__name__,"message": str(err[1]),"traceback": self._exc_info_to_string(err, test),}
 
     def addSuccess(self, test):
+        """Mark the test method as passed and store its final status."""
         super().addSuccess(test)
         self._set_status(test, "passed")
 
     def addFailure(self, test, err):
+        """Record a failed test method with its exception type, message, and traceback."""
         super().addFailure(test, err)
         self._set_status(test, "failed", self._error_details(test, err))
 
     def addError(self, test, err):
+        """Record an error in the test method with its exception type, message, and traceback."""
         super().addError(test, err)
         self._set_status(test, "error", self._error_details(test, err))
 
     def addSkip(self, test, reason):
+        """Attach a skip reason to the test method and mark it as skipped."""
         super().addSkip(test, reason)
         if hasattr(test, "test_case") and hasattr(test, "params"):
             record = self._active[test.test_case.id()][1]
@@ -109,14 +117,17 @@ class LoggingTestResult(unittest.TextTestResult):
             self._set_status(test, "skipped", {"reason": reason})
 
     def addExpectedFailure(self, test, err):
+        """Record a test method that failed as expected, with its exception type, message, and traceback."""
         super().addExpectedFailure(test, err)
         self._set_status(test, "expected_failure", self._error_details(test, err))
 
     def addUnexpectedSuccess(self, test):
+        """Record a test method that passed unexpectedly, marking it as an unexpected success."""
         super().addUnexpectedSuccess(test)
         self._set_status(test, "unexpected_success")
 
     def addSubTest(self, test, subtest, err):
+        """Append the outcome of a subtest to its parent test method's record, including parameters and status."""
         super().addSubTest(test, subtest, err)
         status = "passed" if err is None else ("failed" if issubclass(err[0], test.failureException) else "error")
         self._active[test.id()][1]["subtests"].append({"id": subtest.id(),
@@ -125,6 +136,7 @@ class LoggingTestResult(unittest.TextTestResult):
                                                        "details": self._error_details(subtest, err) if err else None,})
 
     def stopTest(self, test):
+        """Finalize timing and derive any unresolved method status from its subtests."""
         start, record = self._active.pop(test.id())
         record["duration_ms"] = round((time.perf_counter() - start) * 1000, 3)
         if record["status"] == "running":
@@ -134,7 +146,7 @@ class LoggingTestResult(unittest.TextTestResult):
         super().stopTest(test)
 
 def counts(items):
-    """Count statuses for a collection of test or subtest records."""
+    """Count the number of items in each status category, returning a dictionary with totals for each status."""
     result = {status: 0 for status in STATUSES}
     for item in items:
         result[item["status"]] += 1
@@ -159,36 +171,46 @@ def summarize(records):
             "by_module": modules,}
 
 def main(argv=None):
-    """Run parser tests, print their outcome, and save a fresh JSON log."""
+    """Run the Comparator test suite and save a JSON log of the results."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=REPO_ROOT / "Comparator" / "tests" / "logs",
                         help="directory for run logs (default: Comparator/tests/logs)",)
+    parser.add_argument("--suite", choices=(*SUITES, "all"), default="all")
+    parser.add_argument("--shared-containers", action="store_true",
+                        help="enable Docker acceptance with one pair for all supported cases")
     options = parser.parse_args(argv)
+    if options.shared_containers and options.suite not in {"all", "runtime"}:
+        parser.error("--shared-containers requires the runtime or all suites")
+    name = options.suite
     if str(REPO_ROOT) not in sys.path:
         sys.path.insert(0, str(REPO_ROOT))
     started_at = utc_now()
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ") + "-" + uuid4().hex[:8]
     environment = run_metadata()
-    suite = unittest.defaultTestLoader.loadTestsFromNames(TEST_MODULES)
+    directories = SUITES.values() if name == "all" else (SUITES[name],)
+    suite = unittest.TestSuite(unittest.defaultTestLoader.discover(
+        str(REPO_ROOT / "Comparator" / directory), top_level_dir=str(REPO_ROOT)) for directory in directories)
     runner = unittest.TextTestRunner(verbosity=2, resultclass=LoggingTestResult)
-    result = runner.run(suite)
+    with patch.dict(os.environ, {"COMPARATOR_SHARED_TEST": "1" if options.shared_containers else "0"}):
+        result = runner.run(suite)
     finished_at = utc_now()
     summary = summarize(result.records)
     report = {"schema_version": 1,
               "run_id": run_id,
               "started_at": started_at,
               "finished_at": finished_at,
+              "shared_containers": options.shared_containers,
               "success": result.wasSuccessful(),
               "environment": environment,
-              "test_modules": list(TEST_MODULES),
+              "test_modules": sorted(summary["by_module"]),
               "summary": summary,
               "tests": result.records,}
     options.output_dir.mkdir(parents=True, exist_ok=True)
-    log_path = options.output_dir / ("parser-tests-" + run_id + ".json")
+    log_path = options.output_dir / (name + "-tests-" + run_id + ".json")
     with log_path.open("x", encoding="utf-8") as file:
         json.dump(report, file, ensure_ascii=False, indent=2)
         file.write("\n")
-    print("Parser test log: " + str(log_path.resolve()))
+    print(name.capitalize() + " test log: " + str(log_path.resolve()))
     print("Methods: {methods}; subtests: {subtests}; total reported checks: {checks}".format(
         methods=summary["methods"]["total"],
         subtests=summary["subtests"]["total"],

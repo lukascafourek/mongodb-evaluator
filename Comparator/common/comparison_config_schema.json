@@ -184,7 +184,7 @@
                 "type": "number",
                 "minimum": 0,
                 "deprecated": true,
-                "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+                "description": "Explicit legacy absolute tolerance for Double. Zero permits exact comparison."
               },
               "roundingTolerance": {
                 "type": "number",
@@ -502,11 +502,11 @@
               "properties": {
                 "absoluteTolerance": {
                   "type": "number",
-                  "minimum": 1e-12
+                  "minimum": 0
                 },
                 "relativeTolerance": {
                   "type": "number",
-                  "minimum": 1e-12
+                  "minimum": 0
                 }
               },
               "required": [],
@@ -731,7 +731,7 @@
                   "type": "number",
                   "minimum": 0,
                   "deprecated": true,
-                  "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+                  "description": "Explicit legacy absolute tolerance for Double. Zero permits exact comparison."
                 },
                 "roundingTolerance": {
                   "type": "number",
@@ -1149,7 +1149,7 @@
                 "type": "number",
                 "minimum": 0,
                 "deprecated": true,
-                "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+                "description": "Explicit legacy absolute tolerance for Double. Zero permits exact comparison."
               },
               "roundingTolerance": {
                 "type": "number",
@@ -1500,11 +1500,11 @@
               "properties": {
                 "absoluteTolerance": {
                   "type": "number",
-                  "minimum": 1e-12
+                  "minimum": 0
                 },
                 "relativeTolerance": {
                   "type": "number",
-                  "minimum": 1e-12
+                  "minimum": 0
                 }
               },
               "required": [
@@ -1759,7 +1759,7 @@
                   "type": "number",
                   "minimum": 0,
                   "deprecated": true,
-                  "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+                  "description": "Explicit legacy absolute tolerance for Double. Zero permits exact comparison."
                 },
                 "roundingTolerance": {
                   "type": "number",
@@ -2308,7 +2308,7 @@
                 "type": "number",
                 "minimum": 0,
                 "deprecated": true,
-                "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+                "description": "Explicit legacy absolute tolerance for Double. Zero permits exact comparison."
               },
               "roundingTolerance": {
                 "type": "number",
@@ -2659,11 +2659,11 @@
               "properties": {
                 "absoluteTolerance": {
                   "type": "number",
-                  "minimum": 1e-12
+                  "minimum": 0
                 },
                 "relativeTolerance": {
                   "type": "number",
-                  "minimum": 1e-12
+                  "minimum": 0
                 }
               },
               "required": [
@@ -2918,7 +2918,7 @@
                   "type": "number",
                   "minimum": 0,
                   "deprecated": true,
-                  "description": "Legacy absolute Double tolerance. Cannot disable the automatic Double floor."
+                  "description": "Explicit legacy absolute tolerance for Double. Zero permits exact comparison."
                 },
                 "roundingTolerance": {
                   "type": "number",

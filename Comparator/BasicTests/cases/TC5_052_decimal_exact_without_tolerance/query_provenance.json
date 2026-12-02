@@ -3,7 +3,7 @@
   "taskId": "RULE_BSON_TYPES",
   "referenceQuerySolvesTask": true,
   "studentQueryKind": "controlled query deviation",
-  "controlledDifference": "A small Decimal128 difference remains incorrect without an explicit decimal tolerance; the automatic Double floor does not apply.",
+  "controlledDifference": "A small Decimal128 difference remains incorrect without an explicit decimal tolerance.",
   "resultFilesExpectedToComeFromQueries": true,
   "notes": []
 }

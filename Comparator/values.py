@@ -1,4 +1,4 @@
-"""Parser model types for parsing MongoDB results."""
+"""Typed document values shared by result adapters and comparison rules."""
 from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum

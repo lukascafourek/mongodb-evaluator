@@ -1,6 +1,6 @@
 {
   "presetId": "DEFAULT_STRICT",
-  "description": "Strict projection and reference order for tasks that explicitly require both document and array sequences. Window requirements remain task-specific. Numeric type evidence and automatic Double tolerance apply to every profile.",
+  "description": "Strict projection and reference order for tasks that explicitly require both document and array sequences. Window requirements remain task-specific. Double values require type evidence and compare exactly unless the task specifies a tolerance.",
   "projection": {
     "mode": "exactReferenceShape",
     "excludeComputedFields": true,
@@ -155,8 +155,8 @@
   },
   "numeric": {
     "double": {
-      "absoluteTolerance": 1e-12,
-      "relativeTolerance": 1e-12
+      "absoluteTolerance": 0,
+      "relativeTolerance": 0
     },
     "integerTolerance": 0,
     "decimalMode": "exactUnlessConfigured",

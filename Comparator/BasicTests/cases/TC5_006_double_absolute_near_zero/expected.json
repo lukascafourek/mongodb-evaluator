@@ -4,5 +4,5 @@
   "verdict": "CORRECT",
   "weight": 1,
   "issues": [],
-  "feedback": "The absolute Double floor accepts a small difference near zero."
+  "feedback": "The configured absolute Double tolerance accepts a small difference near zero."
 }

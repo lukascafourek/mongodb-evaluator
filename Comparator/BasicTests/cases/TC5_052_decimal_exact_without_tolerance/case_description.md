@@ -2,6 +2,6 @@
 
 Task: RULE_BSON_TYPES
 
-A small Decimal128 difference remains incorrect without an explicit decimal tolerance; the automatic Double floor does not apply.
+A small Decimal128 difference remains incorrect without an explicit decimal tolerance.
 
 Expected verdict: `INCORRECT`

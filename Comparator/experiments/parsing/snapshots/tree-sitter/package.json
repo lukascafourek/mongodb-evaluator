@@ -1,0 +1,9 @@
+{
+  "name": "mongodb-comparator-parser",
+  "private": true,
+  "dependencies": {
+    "@mongodb-js/shell-bson-parser": "2.2.4",
+    "acorn": "8.19.0",
+    "bson": "7.3.4"
+  }
+}

@@ -27,6 +27,7 @@ __pycache__/
 *$py.class
 .Python
 .pytest_cache/
+.hypothesis/
 .mypy_cache/
 .ruff_cache/
 .coverage
@@ -75,6 +76,13 @@ pnpm-debug.log*
 *.tmp
 *.bak
 
-# Ignore generated test logs
+# Comparator specific files
+/Comparator/tools/fixtures/BasicTests_[0-9]*/
+/Comparator/tools/fixtures/TaskTests_[0-9]*/
+/Comparator/tools/fixtures/HiddenTests_[0-9]*/
+/Comparator/tools/logs/
 /Comparator/tests/logs/
-
+/Comparator/evaluation/logs/
+/Comparator/results/
+/results/
+/Comparator/experiments/parsing/results/

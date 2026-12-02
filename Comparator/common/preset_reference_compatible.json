@@ -1,6 +1,6 @@
 {
   "presetId": "REFERENCE_COMPATIBLE",
-  "description": "Reference-compatible baseline: exact projection, unordered documents and arrays, minimum issue weight. Task configurations override only explicit requirements. Numeric type evidence and automatic Double tolerance apply to every profile.",
+  "description": "Reference-compatible baseline: exact projection, unordered documents and arrays, minimum issue weight. Task configurations override only explicit requirements. Double values require type evidence and compare exactly unless the task specifies a tolerance.",
   "projection": {
     "mode": "exactReferenceShape",
     "excludeComputedFields": true,
@@ -152,8 +152,8 @@
   },
   "numeric": {
     "double": {
-      "absoluteTolerance": 1e-12,
-      "relativeTolerance": 1e-12
+      "absoluteTolerance": 0,
+      "relativeTolerance": 0
     },
     "integerTolerance": 0,
     "decimalMode": "exactUnlessConfigured",

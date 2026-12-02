@@ -1,0 +1,68 @@
+name: Comparator tests and evaluation
+on:
+  pull_request:
+    paths:
+      - 'Comparator/**'
+      - '.github/workflows/comparator-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        id: install
+        run: |
+          npm ci --prefix Comparator
+          python -m pip install -r Comparator/requirements.txt
+      - name: Run all test suites
+        run: python Comparator/tests/run_tests.py --output-dir ci-logs/tests
+      - name: Evaluate all supported cases from stored results
+        id: prepared
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python -m Comparator.evaluation --all --output ci-logs/prepared.json
+      - name: Check main grades from stored results
+        if: ${{ !cancelled() && (steps.prepared.outcome == 'success' || steps.prepared.outcome == 'failure') }}
+        run: python -m Comparator.tools.prototype_result_check --report ci-logs/prepared.json --all-supported --output ci-logs/prepared-check.json
+      - name: Run runtime acceptance with shared containers
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python Comparator/tests/run_tests.py --suite runtime --shared-containers --output-dir ci-logs/tests
+      - name: Evaluate all supported cases with shared containers
+        id: shared
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python -m Comparator.evaluation --all --live --shared-containers --output ci-logs/live-shared.json
+      - name: Check main grades from shared containers
+        if: ${{ !cancelled() && (steps.shared.outcome == 'success' || steps.shared.outcome == 'failure') }}
+        run: python -m Comparator.tools.prototype_result_check --report ci-logs/live-shared.json --all-supported --output ci-logs/live-shared-check.json
+      # Per-case containers (enable these steps for a full isolated run).
+      # - name: Run runtime acceptance with per-case containers
+      #   if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      #   env:
+      #     COMPARATOR_LIVE_TEST: '1'
+      #   run: python Comparator/tests/run_tests.py --suite runtime --output-dir ci-logs/tests
+      # - name: Evaluate all supported cases in MongoDB
+      #   id: isolated
+      #   if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      #   run: python -m Comparator.evaluation --all --live --output ci-logs/live.json
+      # - name: Check main grades from per-case containers
+      #   if: ${{ !cancelled() && (steps.isolated.outcome == 'success' || steps.isolated.outcome == 'failure') }}
+      #   run: python -m Comparator.tools.prototype_result_check --report ci-logs/live.json --all-supported --output ci-logs/live-check.json
+      - name: Upload test and evaluation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: comparator-reports-${{ github.run_attempt }}
+          path: ci-logs/
+          if-no-files-found: error
+          retention-days: 14

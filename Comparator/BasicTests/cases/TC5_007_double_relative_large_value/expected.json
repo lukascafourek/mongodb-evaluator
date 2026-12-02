@@ -4,5 +4,5 @@
   "verdict": "CORRECT",
   "weight": 1,
   "issues": [],
-  "feedback": "The relative Double floor accepts 0.5 at magnitude 1e12; absolute tolerance alone would reject it."
+  "feedback": "The configured relative Double tolerance accepts 0.5 at magnitude 1e12; absolute tolerance alone would reject it."
 }

@@ -160,8 +160,8 @@
     },
     "numeric": {
       "double": {
-        "absoluteTolerance": 1e-12,
-        "relativeTolerance": 1e-12
+        "absoluteTolerance": 0,
+        "relativeTolerance": 0
       },
       "integerTolerance": 0,
       "decimalMode": "exactUnlessConfigured",

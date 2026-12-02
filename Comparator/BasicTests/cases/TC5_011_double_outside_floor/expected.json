@@ -10,5 +10,5 @@
       "field": "value"
     }
   ],
-  "feedback": "The absolute difference exceeds both automatic Double bounds."
+  "feedback": "Without a configured tolerance the two finite Double values must match exactly."
 }

@@ -2,6 +2,6 @@
 
 Task: RULE_NUMERIC
 
-A negative automatic tolerance is a configuration error.
+A negative configured tolerance is a configuration error.
 
 Expected verdict: `CONFIG_ERROR`

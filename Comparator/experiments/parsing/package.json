@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "@mongodb-js/shell-bson-parser": "2.2.4",
+    "@ucast/mongo": "3.0.0",
+    "acorn": "8.19.0",
+    "bson": "7.3.4",
+    "esquery": "1.6.0"
+  },
+  "name": "comparator-parser-experiments",
+  "private": true
+}

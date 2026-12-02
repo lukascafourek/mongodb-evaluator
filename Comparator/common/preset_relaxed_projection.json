@@ -1,6 +1,6 @@
 {
   "presetId": "RELAXED_PROJECTION",
-  "description": "Optional ordinary projection and permitted unambiguous flattening. Required fields, computed values, array contents and ordering remain independently controlled. Numeric type evidence and automatic Double tolerance apply to every profile.",
+  "description": "Optional ordinary projection and permitted unambiguous flattening. Required fields, computed values, array contents and ordering remain independently controlled. Double values require type evidence and compare exactly unless the task specifies a tolerance.",
   "projection": {
     "mode": "ignore",
     "excludeComputedFields": true,
@@ -155,8 +155,8 @@
   },
   "numeric": {
     "double": {
-      "absoluteTolerance": 1e-12,
-      "relativeTolerance": 1e-12
+      "absoluteTolerance": 0,
+      "relativeTolerance": 0
     },
     "integerTolerance": 0,
     "decimalMode": "exactUnlessConfigured",

@@ -1,0 +1,91 @@
+"""Field diagnostics inside documents paired by a visible identifier."""
+from collections import Counter
+import re
+from Comparator.evaluation.comparison.matching import array_changes, signature
+from Comparator.evaluation.model import Finding, UnsupportedCase
+from Comparator.values import Kind
+
+_ORDERED = {"defaultOrder": "respect", "paths": {}}
+
+def rows_by_id(rows):
+    """Index rows by unique string identifiers suitable for diagnostic paths."""
+    indexed = {}
+    for row in rows:
+        key = row.field("id")
+        if key.kind != Kind.STRING or not re.fullmatch(r"[\w-]+", key.data) or key.data in indexed:
+            raise UnsupportedCase("Array diagnostics require unique visible string identifiers")
+        indexed[key.data] = row
+    return indexed
+
+def array_difference(field, ref, actual, arrays, key):
+    """Classify a supported scalar-array mismatch under its path-specific policy."""
+    if any(v.kind in {Kind.ARRAY, Kind.DOCUMENT} for v in (*ref.data, *actual.data)):
+        raise UnsupportedCase("Changed array contains nested values")
+    expected = Counter((v.kind, v.data) for v in ref.data)
+    observed = Counter((v.kind, v.data) for v in actual.data)
+    rule = arrays["paths"].get(field, {})
+    order = rule.get("order", arrays["defaultOrder"])
+    completeness = rule.get("completeness", arrays.get("defaultCompleteness", "exact"))
+    if expected == observed and order == "respect":
+        code = "ARRAY_ORDER_MISMATCH"
+    elif expected < observed and order == "ignore":
+        code = "EXTRA_ARRAY_ITEM"
+    elif observed < expected and order == "ignore" and completeness == "exact":
+        code = "NESTED_ARRAY_TRUNCATED"
+    else:
+        raise UnsupportedCase("Array differences require additional comparison rules")
+    weight = rule.get("extraWeight") if code == "EXTRA_ARRAY_ITEM" else None
+    return Finding(code, field, f"$[id={key}].{field}", weight_override=weight)
+
+def changed_fields(ref, actual, path=()):
+    """Yield changed field pairs in path order, keeping arrays as whole grading units."""
+    if ref.kind == actual.kind == Kind.DOCUMENT:
+        left, right = dict(ref.data), dict(actual.data)
+        for name in sorted(left.keys() | right.keys()):
+            before = left[name] if name in left else ref.field(name)
+            after = right[name] if name in right else actual.field(name)
+            yield from changed_fields(before, after, (*path, name))
+    elif signature(ref, path, _ORDERED) != signature(actual, path, _ORDERED):
+        yield path, ref, actual
+
+def field_differences(ref, actual, path, arrays, key, accepted_paths):
+    """Classify one changed field under its configured array policy."""
+    if any(not name.isidentifier() for name in path):
+        raise UnsupportedCase("Field difference needs a quoted diagnostic path")
+    if ref.kind == actual.kind == Kind.ARRAY and signature(ref, path, arrays) == signature(actual, path, arrays):
+        accepted_paths.update(array_changes(ref, actual, path, arrays))
+        return
+    field = ".".join(path)
+    location = f"$[id={key}].{field}"
+    if ref.kind == Kind.MISSING:
+        yield Finding("EXTRA_FIELD", field, location)
+    elif actual.kind == Kind.MISSING:
+        yield Finding("MISSING_FIELD", field, location)
+    elif ref.kind == actual.kind == Kind.ARRAY:
+        yield array_difference(field, ref, actual, arrays, key)
+    elif ref.kind == actual.kind == Kind.STRING:
+        yield Finding("WRONG_FIELD_VALUE", field, location, string_values=(ref.data, actual.data))
+    elif Kind.NULL in (ref.kind, actual.kind):
+        yield Finding("WRONG_FIELD_VALUE", field, location)
+    else:
+        raise UnsupportedCase("Changed value requires additional comparison rules")
+
+def compare_keyed_rows(reference, student, arrays):
+    """Diagnose differing rows after matching their visible identifiers."""
+    left = rows_by_id(reference)
+    right = rows_by_id(student)
+    if left.keys() != right.keys():
+        raise UnsupportedCase("Result identifiers differ")
+    findings = []
+    if list(left) != list(right):
+        findings.append(Finding("ACCEPTABLE_ORDER_DIFFERENCE"))
+    accepted_paths = set()
+    for key, row in left.items():
+        for path, ref, actual in changed_fields(row, right[key]):
+            findings.extend(field_differences(ref, actual, path, arrays, key, accepted_paths))
+    return findings + accepted_array_findings(accepted_paths)
+
+def accepted_array_findings(paths):
+    """Emit one informational issue per distinct reordered array path."""
+    return [Finding("ACCEPTABLE_ARRAY_ORDER_DIFFERENCE", ".".join(path), "$." + ".".join(path))
+            for path in sorted(paths)]

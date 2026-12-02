@@ -10,5 +10,5 @@
       "path": "numeric.double.absoluteTolerance"
     }
   ],
-  "feedback": "A negative automatic tolerance is a configuration error."
+  "feedback": "A negative configured tolerance is a configuration error."
 }

@@ -1,197 +1,197 @@
-case_id,rule_ids,tier,expected_verdict,purpose,acceptance_mode
-TC01_F1_correct_exact_reference_shape,R01;R03;R07;R08,core,CORRECT,Exact reference result,shared_dataset
-TC02_F1_correct_unordered_top_level,R01;R03;R07;R08,core,CORRECT,Accepted document permutation,shared_dataset
-TC03_F1_partial_extra_id_strict_projection,R01;R03;R07;R08;R19,core,PARTIALLY_CORRECT,Extra projected field,shared_dataset
-TC04_F1_partial_missing_enrollments,R01;R03;R07;R08;R19,core,PARTIALLY_CORRECT,The student omits course participation records from the projection.,shared_dataset
-TC05_F1_incorrect_missing_document_count,R01;R03;R07;R18,core,INCORRECT,Missing required document,shared_dataset
-TC06_NP13_correct_projection_ignored_student_numbers_only,R02;R03;R07;R36,core,CORRECT,The student returns only visible student identifiers for an unprojected task; this is accepted because output fields are not specified.,shared_dataset
-TC07_F2_correct_assessment_components_order_ignored,R01;R03;R07,core,CORRECT,Accepted array permutation,shared_dataset
-TC08_F2_partial_truncated_assessment_components,R01;R03;R07;R08,core,PARTIALLY_CORRECT,Incomplete nested array,shared_dataset
-TC09_F2_partial_missing_nested_field,R01;R03;R07;R19;R31,core,PARTIALLY_CORRECT,Missing nested field,shared_dataset
-TC10_F3_correct_scalar_wrapped_as_document,R02;R03;R07;R14,core,CORRECT,The student uses aggregation count and returns the numeric value in a single document.,shared_dataset
-TC11_F3_incorrect_wrong_scalar_count,R02;R03;R07;R14,core,INCORRECT,Incorrect scalar value,shared_dataset
-TC12_A2_correct_computed_fields_renamed,R01;R04;R07;R09;R28;R33,core,CORRECT,Accepted computed alias,shared_dataset
-TC13_A2_partial_wrong_average,R01;R04;R07;R09;R28,core,PARTIALLY_CORRECT,Incorrect secondary computation,shared_dataset
-TC14_A2_partial_order_mismatch,R01;R04;R07;R09;R28,core,PARTIALLY_CORRECT,Required document order,shared_dataset
-TC15_A4_partial_missing_required_limit,R01;R04;R07;R09;R10;R29,core,PARTIALLY_CORRECT,The student computes the correct ordering but forgets the required top-1 limit.,shared_dataset
-TC16_A4_incorrect_wrong_top_subject,R01;R04;R07;R09;R10;R17;R29,core,INCORRECT,Wrong selected documents,shared_dataset
-TC17_A5_correct_courses_array_order_ignored,R01;R03;R07;R08;R09;R28,core,CORRECT,"The student returns the same location groups, but the generated courses array order differs.",shared_dataset
-TC18_A5_partial_courses_array_truncated,R01;R03;R07;R08;R09;R28,core,PARTIALLY_CORRECT,Truncated array,shared_dataset
-TC20_F1_incorrect_invalid_output,R01;R03;R07;R37,core,INCORRECT,Reject the malformed stored output; live syntax-error grading is a separate contract,invalid_output_contract
-TC21_F4_correct_reference_sort_ignored,R01;R03;R07;R08,core,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
-TC22_F5_correct_reference_sort_ignored,R01;R03;R07;R08,core,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
-TC23_A5_correct_reference_sort_ignored,R01;R03;R07;R08;R09;R28,core,CORRECT,"Same grouping as reference, but result rows sorted in the opposite order; the task does not require order.",shared_dataset
-TC24_A3_correct_reference_tie_breaker_ignored,R01;R05;R07;R08;R09,core,CORRECT,"The task requires most frequent subjects first, but does not specify the tie-breaker.",shared_dataset
-TC25_NP1_correct_no_return_fields_minimal_student_rows,R02;R03;R07,core,CORRECT,The student returns a smaller visible shape for the same matching students.,shared_dataset
-TC26_NP2_correct_no_return_fields_full_vs_projected_subjects,R02;R03;R07;R36,core,CORRECT,The student returns full documents and a different order; the task does not constrain projection or order.,shared_dataset
-TC27_NP3_incorrect_no_return_fields_wrong_students_same_count,R02;R03;R07;R17,core,INCORRECT,"The student uses Prague instead of Brno, so the visible rows are wrong even though the count is the same.",shared_dataset
-TC28_NP4_correct_no_return_fields_practical_subjects_order_projection_ignored,R02;R03;R07;R36,core,CORRECT,The student returns the correct practical-class subjects with a smaller shape and different order.,shared_dataset
-TC29_NP5_partial_no_return_fields_truncated_nested_array,R02;R03;R07;R08,core,PARTIALLY_CORRECT,The student finds the correct subject but slices one nested assessment array.,shared_dataset
-TC2_001A_from_TC01_F1_correct_exact_reference_shape,R01;R03;R07;R08,core,CORRECT,Same as the reference query.,shared_dataset
-TC2_001B_variant_TC01_F1_correct_exact_reference_shape,R01;R03;R07;R08;R12,core,CORRECT,Same as the reference query.,shared_dataset
-TC2_002A_from_TC02_F1_correct_unordered_top_level,R01;R03;R07;R08,core,CORRECT,"Same filter and projection, but reverse sort. Since order is ignored, result is correct.",shared_dataset
-TC2_002B_variant_TC02_F1_correct_unordered_top_level,R01;R03;R07;R08;R12,core,CORRECT,"Same filter and projection, but reverse sort. Since order is ignored, result is correct.",shared_dataset
-TC2_003A_from_TC03_F1_partial_extra_id_strict_projection,R01;R03;R07;R08;R19,core,PARTIALLY_CORRECT,"The student forgets `_id: 0`, so MongoDB returns the system identifier.",shared_dataset
-TC2_004A_from_TC04_F1_partial_missing_enrollments,R01;R03;R07;R08;R19,core,PARTIALLY_CORRECT,The student omits course participation records from the projection.,shared_dataset
-TC2_005A_from_TC05_F1_incorrect_missing_document_count,R01;R03;R07;R18,core,INCORRECT,"The student searches for plural database-related terms but forgets the singular word `database`, which misses a valid Prague student.",shared_dataset
-TC2_005B_variant_TC05_F1_incorrect_missing_document_count,R01;R03;R07;R18,core,INCORRECT,"The student searches for plural database-related terms but forgets the singular word `database`, which misses a valid Prague student.",shared_dataset
-TC2_006A_from_TC06_NP13_correct_projection_ignored_student_numbe,R02;R03;R07;R36,core,CORRECT,The student returns only visible student identifiers for an unprojected task; this is accepted because output fields are not specified.,shared_dataset
-TC2_006B_variant_TC06_NP13_correct_projection_ignored_student_num,R02;R03;R07;R12;R36,core,CORRECT,The student returns only visible student identifiers for an unprojected task; this is accepted because output fields are not specified.,shared_dataset
-TC2_007A_from_TC07_F2_correct_assessment_components_order_ignore,R01;R03;R07,core,CORRECT,The student uses aggregation and reverses the nested assessment components array. Array order is ignored.,shared_dataset
-TC2_007B_variant_TC07_F2_correct_assessment_components_order_igno,R01;R03;R07,core,CORRECT,The student uses aggregation and reverses the nested assessment components array. Array order is ignored.,shared_dataset
-TC2_008A_from_TC08_F2_partial_truncated_assessment_components,R01;R03;R07;R08,core,PARTIALLY_CORRECT,The student returns only the first two assessment components.,shared_dataset
-TC2_009A_from_TC09_F2_partial_missing_nested_field,R01;R03;R07;R19,core,PARTIALLY_CORRECT,The student omits the nested exam flag from the returned evaluation information.,shared_dataset
-TC2_010A_from_TC10_F3_correct_scalar_wrapped_as_document,R02;R03;R07;R14,core,CORRECT,The student uses aggregation count and returns the numeric value in a single document.,shared_dataset
-TC2_010B_variant_TC10_F3_correct_scalar_wrapped_as_document,R02;R03;R07;R14,core,CORRECT,The student uses aggregation count and returns the numeric value in a single document.,shared_dataset
-TC2_011A_from_TC11_F3_incorrect_wrong_scalar_count,R02;R03;R07;R14,core,INCORRECT,"The student omits some hands-on assessment types from the regex, so the count is too low.",shared_dataset
-TC2_011B_variant_TC11_F3_incorrect_wrong_scalar_count,R02;R03;R07;R14,core,INCORRECT,"The student omits some hands-on assessment types from the regex, so the count is too low.",shared_dataset
-TC2_012A_from_TC12_A2_correct_computed_fields_renamed,R01;R04;R07;R09;R28,core,CORRECT,"The computed field names differ, but the grouped values are correct.",shared_dataset
-TC2_012B_variant_TC12_A2_correct_computed_fields_renamed,R01;R04;R07;R09;R12;R28,core,CORRECT,"The computed field names differ, but the grouped values are correct.",shared_dataset
-TC2_013A_from_TC13_A2_partial_wrong_average,R01;R04;R07;R09;R28,core,PARTIALLY_CORRECT,The student truncates the average instead of rounding it.,shared_dataset
-TC2_014A_from_TC14_A2_partial_order_mismatch,R01;R04;R07;R09;R28,core,PARTIALLY_CORRECT,The student sorts by the computed count in ascending order instead of descending.,shared_dataset
-TC2_015A_from_TC15_A4_partial_missing_required_limit,R01;R04;R07;R09;R10;R29,core,PARTIALLY_CORRECT,The student computes the correct ordering but forgets the required top-1 limit.,shared_dataset
-TC2_016A_from_TC16_A4_incorrect_wrong_top_subject,R01;R04;R07;R09;R10;R17;R29,core,INCORRECT,The student finds a subject with the maximum count but uses the wrong tie-breaker.,shared_dataset
-TC2_016B_variant_TC16_A4_incorrect_wrong_top_subject,R01;R04;R07;R09;R10;R17;R29,core,INCORRECT,The student finds a subject with the maximum count but uses the wrong tie-breaker.,shared_dataset
-TC2_017A_from_TC17_A5_correct_courses_array_order_ignored,R01;R03;R07;R08;R09;R28,core,CORRECT,"The student returns the same location groups, but the generated courses array order differs.",shared_dataset
-TC2_017B_variant_TC17_A5_correct_courses_array_order_ignored,R01;R03;R07;R08;R09;R12;R28,core,CORRECT,"The student returns the same location groups, but the generated courses array order differs.",shared_dataset
-TC2_018A_from_TC18_A5_partial_courses_array_truncated,R01;R03;R07;R08;R09;R28,core,PARTIALLY_CORRECT,The student computes the groups correctly but slices the generated subject list.,shared_dataset
-TC2_020A_from_TC20_F1_incorrect_invalid_output,R01;R03;R07;R37,core,INCORRECT,Reject the malformed stored output; live syntax-error grading is a separate contract,invalid_output_contract
-TC2_020B_variant_TC20_F1_incorrect_invalid_output,R01;R03;R07;R37,core,INCORRECT,Reject the malformed stored output; live syntax-error grading is a separate contract,invalid_output_contract
-TC2_021A_from_TC21_F4_correct_reference_sort_ignored,R01;R03;R07;R08,core,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
-TC2_021B_variant_TC21_F4_correct_reference_sort_ignored,R01;R03;R07;R08;R12,core,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
-TC2_022A_from_TC22_F5_correct_reference_sort_ignored,R01;R03;R07;R08,core,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
-TC2_022B_variant_TC22_F5_correct_reference_sort_ignored,R01;R03;R07;R08;R12,core,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
-TC2_023A_from_TC23_A5_correct_reference_sort_ignored,R01;R03;R07;R08;R09;R28,core,CORRECT,"Same grouping as reference, but result rows sorted in the opposite order; the task does not require order.",shared_dataset
-TC2_023B_variant_TC23_A5_correct_reference_sort_ignored,R01;R03;R07;R08;R09;R12;R28,core,CORRECT,"Same grouping as reference, but result rows sorted in the opposite order; the task does not require order.",shared_dataset
-TC2_024A_from_TC24_A3_correct_reference_tie_breaker_ignored,R01;R05;R07;R08;R09,core,CORRECT,"The task requires most frequent subjects first, but does not specify the tie-breaker.",shared_dataset
-TC2_024B_variant_TC24_A3_correct_reference_tie_breaker_ignored,R01;R05;R07;R08;R09;R12,core,CORRECT,"The task requires most frequent subjects first, but does not specify the tie-breaker.",shared_dataset
-TC2_025A_from_TC25_NP1_correct_no_return_fields_minimal_student_,R02;R03;R07,core,CORRECT,The student returns a smaller visible shape for the same matching students.,shared_dataset
-TC2_025B_variant_TC25_NP1_correct_no_return_fields_minimal_studen,R02;R03;R07;R12,core,CORRECT,The student returns a smaller visible shape for the same matching students.,shared_dataset
-TC2_026A_from_TC26_NP2_correct_no_return_fields_full_vs_projecte,R02;R03;R07;R36,core,CORRECT,The student returns full documents and a different order; the task does not constrain projection or order.,shared_dataset
-TC2_026B_variant_TC26_NP2_correct_no_return_fields_full_vs_projec,R02;R03;R07;R12;R36,core,CORRECT,The student returns full documents and a different order; the task does not constrain projection or order.,shared_dataset
-TC2_027A_from_TC27_NP3_incorrect_no_return_fields_wrong_students,R02;R03;R07;R17,core,INCORRECT,"The student uses Prague instead of Brno, so the visible rows are wrong even though the count is the same.",shared_dataset
-TC2_027B_variant_TC27_NP3_incorrect_no_return_fields_wrong_studen,R02;R03;R07;R17,core,INCORRECT,"The student uses Prague instead of Brno, so the visible rows are wrong even though the count is the same.",shared_dataset
-TC2_028A_from_TC28_NP4_correct_no_return_fields_practical_subjec,R02;R03;R07;R36,core,CORRECT,The student returns the correct practical-class subjects with a smaller shape and different order.,shared_dataset
-TC2_028B_variant_TC28_NP4_correct_no_return_fields_practical_subj,R02;R03;R07;R12;R36,core,CORRECT,The student returns the correct practical-class subjects with a smaller shape and different order.,shared_dataset
-TC2_029A_from_TC29_NP5_partial_no_return_fields_truncated_nested,R02;R03;R07;R08,core,PARTIALLY_CORRECT,The student finds the correct subject but slices one nested assessment array.,shared_dataset
-TC2_029B_variant_TC29_NP5_partial_no_return_fields_truncated_nest,R02;R03;R07;R08;R36,core,PARTIALLY_CORRECT,The student finds the correct subject but slices one nested assessment array.,shared_dataset
-TC2_030A_from_TC30_NP6_correct_no_return_field_names_computed_na,R02;R03;R07;R09;R28,core,CORRECT,"The student uses different names for computed fields, but values match.",shared_dataset
-TC2_030B_variant_TC30_NP6_correct_no_return_field_names_computed_,R02;R03;R07;R09;R12;R28,core,CORRECT,"The student uses different names for computed fields, but values match.",shared_dataset
-TC2_031A_from_TC31_NP7_partial_no_return_field_names_missing_com,R02;R03;R07;R09;R28,core,PARTIALLY_CORRECT,The student computes the count but omits the average credit load.,shared_dataset
-TC2_031B_variant_TC31_NP7_partial_no_return_field_names_missing_c,R02;R03;R07;R09;R18;R28,core,INCORRECT,"The student omits averageCredits and additionally limits the grouped result to one top-level document, hiding the second faculty group.",shared_dataset
-TC2_032A_from_TC32_NP8_incorrect_extra_document_count,R02;R03;R07;R18,core,INCORRECT,"The student filters only by city and forgets the database-topic requirement, so extra Prague students are returned.",shared_dataset
-TC2_032B_variant_TC32_NP8_incorrect_extra_document_count,R02;R03;R07;R18,core,INCORRECT,"The student filters only by city and forgets the database-topic requirement, so extra Prague students are returned.",shared_dataset
-TC2_035A_from_TC35_NP11_partial_extra_nested_array_item,R02;R03;R07;R08,core,PARTIALLY_CORRECT,The student duplicates one nested assessment component while projecting the document.,shared_dataset
-TC2_035B_variant_TC35_NP11_partial_extra_nested_array_item,R02;R03;R07;R08,core,PARTIALLY_CORRECT,The student duplicates one nested assessment component while projecting the document.,shared_dataset
-TC2_036A_from_TC36_NP12_incorrect_wrong_aggregation_group_row,R02;R03;R07;R09;R17;R28,core,INCORRECT,"The student groups by department instead of academic unit, producing different group rows.",shared_dataset
-TC2_036B_variant_TC36_NP12_incorrect_wrong_aggregation_group_row,R02;R03;R07;R09;R17;R28,core,INCORRECT,"The student groups by department instead of academic unit, producing different group rows.",shared_dataset
-TC2_037A_from_TC37_F3_incorrect_result_shape_mismatch,R02;R03;R07;R14;R37,core,INCORRECT,The student returns an example matching subject instead of a numeric count.,shared_dataset
-TC2_037B_variant_TC37_F3_incorrect_result_shape_mismatch,R02;R03;R07;R13;R14,core,INCORRECT,The student returns an example matching subject instead of a numeric count.,shared_dataset
-TC2_038A_from_TC38_F1_multi_partial_extra_id_and_missing_enrollm,R01;R03;R07;R08;R19;R36,core,PARTIALLY_CORRECT,forgot to exclude _id; omitted course participation records,shared_dataset
-TC2_039A_from_TC39_F2_multi_partial_extra_id_missing_exam_trunca,R01;R03;R07;R19;R36,core,PARTIALLY_CORRECT,forgot to exclude _id in aggregation projection; omitted assessment.exam; sliced assessment.components,shared_dataset
-TC2_040A_from_TC40_F4_multi_partial_extra_id_missing_languages_a,R01;R03;R07;R08;R19;R36,core,PARTIALLY_CORRECT,forgot to exclude _id; omitted spoken-language information; omitted family-name fields,shared_dataset
-TC2_041A_from_TC41_A2_multi_partial_wrong_average_wrong_order_ex,R01;R04;R07;R09;R19;R28;R36,core,PARTIALLY_CORRECT,keeps _id; truncates average instead of rounding; sorts subject count ascending instead of descending,shared_dataset
-TC2_042A_from_TC42_A5_multi_partial_missing_average_and_truncate,R01;R03;R07;R08;R09;R28;R36,core,PARTIALLY_CORRECT,omits averageCredits computed field; slices the generated courses array,shared_dataset
-TC2_043A_from_TC43_A3_multi_incorrect_counts_enrolled_and_missin,R01;R05;R07;R08;R09;R17,core,INCORRECT,counts enrolled records as successful completions; omits the subject name,shared_dataset
-TC2_043B_variant_TC43_A3_multi_incorrect_counts_enrolled_and_miss,R01;R05;R07;R08;R09;R17,core,INCORRECT,counts enrolled records as successful completions; omits the subject name,shared_dataset
-TC2_044A_array_order_mismatch_respected,R01;R03;R06;R07,core,PARTIALLY_CORRECT,The student query returns the same assessment components in reverse order while array order is configured as significant.,shared_dataset
-TC2_044B_array_order_mismatch_respected_multi,R01;R03;R06;R07;R19;R36,core,PARTIALLY_CORRECT,The student query returns the same assessment components in reverse order and adds an extra field.,shared_dataset
-TC30_NP6_correct_no_return_field_names_computed_names_differ,R02;R03;R07;R09;R28,core,CORRECT,"The student uses different names for computed fields, but values match.",shared_dataset
-TC31_NP7_partial_no_return_field_names_missing_computed_value,R02;R03;R07;R09;R28,core,PARTIALLY_CORRECT,The student computes the count but omits the average credit load.,shared_dataset
-TC32_NP8_incorrect_extra_document_count,R02;R03;R07;R18,core,INCORRECT,"The student filters only by city and forgets the database-topic requirement, so extra Prague students are returned.",shared_dataset
-TC35_NP11_partial_extra_nested_array_item,R02;R03;R07;R08,core,PARTIALLY_CORRECT,The student duplicates one nested assessment component while projecting the document.,shared_dataset
-TC36_NP12_incorrect_wrong_aggregation_group_row,R02;R03;R07;R09;R17;R28;R33,core,INCORRECT,"The student groups by department instead of academic unit, producing different group rows.",shared_dataset
-TC37_F3_incorrect_result_shape_mismatch,R02;R03;R07;R14;R37,core,INCORRECT,The student returns an example matching subject instead of a numeric count.,shared_dataset
-TC38_F1_multi_partial_extra_id_and_missing_enrollments,R01;R03;R07;R08;R19;R36,core,PARTIALLY_CORRECT,forgot to exclude _id; omitted course participation records,shared_dataset
-TC39_F2_multi_partial_extra_id_missing_exam_truncated_components,R01;R03;R07;R19;R36,core,PARTIALLY_CORRECT,forgot to exclude _id in aggregation projection; omitted assessment.exam; sliced assessment.components,shared_dataset
-TC40_F4_multi_partial_extra_id_missing_languages_and_names,R01;R03;R07;R08;R19;R36,core,PARTIALLY_CORRECT,forgot to exclude _id; omitted spoken-language information; omitted family-name fields,shared_dataset
-TC41_A2_multi_partial_wrong_average_wrong_order_extra_id,R01;R04;R07;R09;R19;R28;R36,core,PARTIALLY_CORRECT,keeps _id; truncates average instead of rounding; sorts subject count ascending instead of descending,shared_dataset
-TC42_A5_multi_partial_missing_average_and_truncated_courses,R01;R03;R07;R08;R09;R28;R36,core,PARTIALLY_CORRECT,omits averageCredits computed field; slices the generated courses array,shared_dataset
-TC43_A3_multi_incorrect_counts_enrolled_and_missing_titles,R01;R05;R07;R08;R09;R17,core,INCORRECT,counts enrolled records as successful completions; omits the subject name,shared_dataset
-TC3_001_numeric_exact,R01;R03;R07;R09;R28,core,CORRECT,Exact numeric result,shared_dataset
-TC3_002_numeric_within_tolerance,R01;R03;R07;R09;R28,core,CORRECT,The computed average differs by less than the configured numeric tolerance.,shared_dataset
-TC3_003_numeric_at_tolerance,R01;R03;R07;R09;R28,core,CORRECT,The computed average differs by exactly the configured numeric tolerance.,shared_dataset
-TC3_004_numeric_outside_tolerance,R01;R03;R07;R09;R28,core,PARTIALLY_CORRECT,The computed average differs by more than the configured numeric tolerance.,shared_dataset
-TC3_005_integer_count_exact,R01;R03;R07;R09;R28,core,CORRECT,The computed count matches the reference with zero numeric tolerance.,shared_dataset
-TC3_006_integer_count_difference,R01;R03;R07;R09;R28,core,PARTIALLY_CORRECT,Exact integer count,shared_dataset
-TC3_007_unordered_duplicate_multiplicity_preserved,R01;R03;R07;R30,core,CORRECT,Unordered duplicate occurrences,shared_dataset
-TC3_008_unordered_duplicate_occurrence_missing,R01;R03;R07;R30,core,PARTIALLY_CORRECT,One required duplicate occurrence is missing from the array.,shared_dataset
-TC3_009_unordered_duplicate_occurrence_extra,R01;R03;R07;R30,core,PARTIALLY_CORRECT,The array contains one extra duplicate occurrence.,shared_dataset
-TC3_010_ordered_duplicates_wrong_order,R01;R03;R06;R07;R30,core,PARTIALLY_CORRECT,"The array contains the correct values, but their required order is wrong.",shared_dataset
-TC3_015_nested_mixed_projection_correct,R01;R03;R07;R19;R31,core,CORRECT,Nested projection override,shared_dataset
-TC3_016_nested_required_leaf_missing,R01;R03;R07;R19;R31,core,PARTIALLY_CORRECT,The required profile.city field is missing despite the relaxed profile projection.,shared_dataset
-TC3_017_nested_strict_path_extra_leaf,R01;R03;R07;R19;R31,core,PARTIALLY_CORRECT,The strict meta object contains the extra debug field.,shared_dataset
-TC3_018_nested_relaxed_path_extra_leaf,R01;R03;R07;R31,core,CORRECT,The relaxed profile object contains an acceptable extra phone field.,shared_dataset
-TC3_024_required_skip_limit_correct,R01;R05;R07;R10;R29,core,CORRECT,Supported window,shared_dataset
-TC3_025_required_skip_wrong_offset,R01;R05;R07;R10;R29,core,INCORRECT,"The skip value is too large, shifting the result window by one document.",shared_dataset
-TC3_026_required_limit_wrong_value,R01;R05;R07;R10;R29,core,PARTIALLY_CORRECT,"The limit value is too large, returning one additional eligible document.",shared_dataset
-TC3_027_required_limit_short_source_correct,R01;R03;R07;R10;R22;R29,core,CORRECT,All eligible documents are returned when fewer documents exist than the required limit.,shared_dataset
-TC3_032_required_operator_actual_stage,R01;R03;R07;R12,core,CORRECT,Required command is present,shared_dataset
-TC3_033_required_operator_only_string,R01;R03;R07;R12,core,INCORRECT,String literal is not a command,shared_dataset
-TC3_034_required_operator_only_comment,R01;R03;R07;R12,core,INCORRECT,"The required group operator appears only in a source-code comment, not as an active pipeline stage.",shared_dataset
-TC3_035_forbidden_operator_only_literal,R01;R03;R07;R13,core,CORRECT,The forbidden function operator appears only in a string literal and is not used.,shared_dataset
-TC3_037_contradictory_command_policy,R01;R03;R07;R12;R13;R22;R36,core,CONFIG_ERROR,Configuration error,shared_dataset
-TC3_045_negative_numeric_tolerance_config,R01;R03;R07;R09;R22;R28;R36,core,CONFIG_ERROR,A negative numeric tolerance makes the comparison configuration invalid.,shared_dataset
-TC3_047_multiple_partial_issues_minimum_weight,R01;R03;R07;R19;R36,core,PARTIALLY_CORRECT,Missing and extra fields are reported separately; the lower issue weight determines the result.,shared_dataset
-TC3_048_severe_issue_dominates_partial,R01;R03;R07;R16;R19;R36,core,INCORRECT,An incorrect field value makes the result incorrect despite a separate partial projection error.,shared_dataset
-TC3_052_string_binary_case_difference,R01;R03;R07;R16;R25,core,INCORRECT,Different letter case changes the field value under binary string comparison.,shared_dataset
-TC3_055_ejson_long_exact_large_integer,R01;R03;R07;R16;R23;R27,core,CORRECT,Equal large integer values retain their exact BSON integer representation.,shared_dataset
-TC3_056_ejson_long_no_lossy_float_equality,R01;R03;R07;R16;R23;R27,core,INCORRECT,Adjacent large integers must remain distinct without floating-point conversion.,shared_dataset
-TC3_057_ejson_objectid_not_plain_string,R01;R03;R07;R16;R23;R27,core,INCORRECT,A plain string is not equivalent to an ObjectId with the same hexadecimal text.,shared_dataset
-TC3_060_required_skip_beyond_source_empty,R01;R03;R07;R10;R22;R29,core,CORRECT,Skipping beyond the eligible result produces a valid empty window.,shared_dataset
-TC4_001_disjoint_visible_fields,R02;R03;R07;R21,core,NEEDS_REVIEW,No reliable visible matching evidence,shared_dataset
-TC4_002_disjoint_nested_fields,R02;R03;R07;R21,core,NEEDS_REVIEW,Different nested paths provide no shared visible evidence for document matching.,shared_dataset
-TC4_003_empty_projected_objects,R02;R03;R07;R21,core,NEEDS_REVIEW,Empty projected objects preserve row count but provide no evidence of row identity.,shared_dataset
-TC4_004_shared_nested_identity,R02;R03;R07;R21,core,CORRECT,A shared nested identifier establishes correspondence despite omitted optional fields.,shared_dataset
-TC4_005_explicit_null_preserved,R01;R03;R07;R24,core,CORRECT,An explicit nested null is preserved by an equivalent projection.,shared_dataset
-TC4_006_nested_null_omitted,R01;R03;R07;R19;R24,core,PARTIALLY_CORRECT,The student omits a required nested field whose reference value is null.,shared_dataset
-TC4_007_extra_null_field,R01;R03;R07;R19;R24,core,PARTIALLY_CORRECT,"Adding a null field is an extra-field difference, not an absent value.",shared_dataset
-TC4_008_empty_array_replaced_by_null,R01;R03;R07;R24,core,INCORRECT,A null value does not satisfy a required empty array.,shared_dataset
-TC4_009_null_replaced_by_string,R01;R03;R07;R24,core,INCORRECT,The string null is distinct from a BSON null value.,shared_dataset
-TC4_013_binary_accent_difference,R01;R03;R07;R25,core,INCORRECT,Binary string comparison preserves accent differences.,shared_dataset
-TC4_014_date_timezone_same_instant,R01;R03;R07;R27,core,CORRECT,An offset date string parsed to BSON Date denotes the same instant as the UTC reference.,shared_dataset
-TC4_015_date_millisecond_difference,R01;R03;R07;R27,core,INCORRECT,A one-millisecond difference changes the BSON Date value.,shared_dataset
-TC4_016_date_returned_as_string,R01;R03;R07;R23;R27,core,INCORRECT,An ISO timestamp string does not replace the required BSON Date type.,shared_dataset
-TC4_017_decimal_sum_exact,R01;R03;R07;R27,core,CORRECT,Decimal128 addition preserves the exact course-credit-derived decimal sum.,shared_dataset
-TC4_018_decimal_sum_wrong_value,R01;R03;R07;R27,core,INCORRECT,Using the wrong Decimal128 operand changes the course-credit-derived decimal sum by one hundredth.,shared_dataset
-TC4_022_nested_unordered_path_permuted,R01;R03;R06;R07,core,CORRECT,Permuting the unordered labels leaves the required step sequence intact.,shared_dataset
-TC4_023_nested_ordered_path_permuted,R01;R03;R06;R07,core,PARTIALLY_CORRECT,Reversing the ordered steps violates their path-specific sequence requirement.,shared_dataset
-TC4_024_mixed_array_order_policies,R01;R03;R06;R07,core,PARTIALLY_CORRECT,Only the ordered steps incur a penalty when both nested arrays are reversed.,shared_dataset
-TC4_025_forbidden_operator_only_comment,R01;R03;R07;R13,core,CORRECT,A forbidden operator mentioned only in a source-code comment does not violate command policy.,shared_dataset
-TC4_028_negative_required_limit,R22,core,CONFIG_ERROR,A negative required limit is an invalid comparison configuration.,shared_dataset
-TC4_029_invalid_sort_direction,R22,core,CONFIG_ERROR,A zero sort direction is invalid for field-based ordering.,shared_dataset
-TC4_030_unknown_projection_mode,R22,core,CONFIG_ERROR,An unknown projection mode is rejected before result comparison.,shared_dataset
-TC4_044_unique_computed_field_candidate,R02;R03;R07;R09;R20,core,CORRECT,One renamed computed field gives an unambiguous value-based correspondence.,shared_dataset
-TC4_045_equivalent_duplicate_row_pairings,R01;R03;R07;R20,core,CORRECT,Indistinguishable duplicate rows admit equivalent pairings without changing the verdict or multiplicity.,shared_dataset
-TC4_046_document_list_returned_as_count,R01;R03;R07;R37,core,INCORRECT,A numeric row count does not satisfy the required list of documents.,shared_dataset
-TC4_047_document_list_returned_as_strings,R01;R03;R07;R37,core,INCORRECT,A list of identifier strings does not satisfy the required document element shape.,shared_dataset
-TC4_048_object_field_order_irrelevant,R01;R03;R07;R37,core,CORRECT,Reordering object fields at both levels preserves the required result shape and values.,shared_dataset
-TC5_005_unknown_projection_mode,R22;R38,core,CONFIG_ERROR,An unsupported projection mode is rejected by configuration validation before grading.,shared_dataset
-TC5_006_double_absolute_near_zero,R01;R03;R23;R27;R28,core,CORRECT,The absolute Double floor accepts a small difference near zero.,shared_dataset
-TC5_007_double_relative_large_value,R01;R03;R23;R27;R28,core,CORRECT,The relative Double floor accepts 0.5 at magnitude 1e12; absolute tolerance alone would reject it.,shared_dataset
-TC5_008_integer_count_remains_exact,R01;R03;R09;R23;R28,core,INCORRECT,An integer count differs by one; Double tolerance never applies to a count.,shared_dataset
-TC5_009_plain_json_large_long_exact,R01;R03;R23;R27;R28,core,INCORRECT,Adjacent integers beyond binary64 exact range stay distinct in lossless JSON parsing.,shared_dataset
-TC5_011_double_outside_floor,R01;R03;R23;R27;R28,core,INCORRECT,The absolute difference exceeds both automatic Double bounds.,shared_dataset
-TC5_012_negative_double_tolerance,R22;R28,core,CONFIG_ERROR,A negative automatic tolerance is a configuration error.,shared_dataset
-TC5_013_same_errors_minimumIssueWeight,R01;R03;R19;R36;R38,core,PARTIALLY_CORRECT,Independent errors under minimum scoring,shared_dataset
-TC5_014_same_errors_productIssueWeights,R01;R03;R19;R36;R38,core,PARTIALLY_CORRECT,Independent errors under product scoring,shared_dataset
-TC5_015_same_errors_sumIssuePenalties,R01;R03;R19;R36;R38,core,PARTIALLY_CORRECT,Independent errors under additive scoring,shared_dataset
-TC5_016_custom_weights,R01;R03;R19;R36;R38,core,PARTIALLY_CORRECT,The same two independent projection mistakes are aggregated under the selected mode; issue weights are retained-score coefficients.,shared_dataset
-TC5_017_one_cause_multiple_documents,R01;R03;R19;R36,core,PARTIALLY_CORRECT,One cause affecting several documents is penalized once,shared_dataset
-TC5_021_comment_does_not_satisfy_aggregate,R01;R03;R12,core,INCORRECT,A comment mentioning aggregate does not satisfy the required aggregate command.,shared_dataset
-TC5_037_unsupported_required_analysis,R01;R03;R09;R39;R42,core,NEEDS_REVIEW,Unsupported required analysis remains uncertainty rather than student error,shared_dataset
-TC5_038_unsupported_irrelevant_analysis,R01;R03;R42,core,CORRECT,Unsupported optional analysis does not block sufficient result evidence,shared_dataset
-TC5_043_local_weight_beats_global,R19;R36;R38,core,PARTIALLY_CORRECT,An explicit regularFields.name.missingWeight overrides both scoring.weights and the regular-field default.,shared_dataset
-TC5_044_global_weight_beats_default,R19;R36;R38,core,PARTIALLY_CORRECT,A global scoring weight takes precedence over fieldDefaults for the same missing regular field.,shared_dataset
-TC5_045_field_default_beats_catalog,R19;R36;R38,core,PARTIALLY_CORRECT,"Without a local or global weight, the regular-field default overrides the issue-code catalog coefficient.",shared_dataset
-TC5_046_nested_strict_path_overrides_ignore,R02;R19;R31,core,PARTIALLY_CORRECT,The strict profile path requires city even when the root projection policy ignores other differences.,shared_dataset
-TC5_047_nested_relaxed_leaf_overrides_strict,R02;R31,core,CORRECT,The explicitly relaxed profile.debug path permits a local extra field under an otherwise strict profile object.,shared_dataset
-TC5_048_array_path_weight_beats_global,R07;R30;R36;R38,core,PARTIALLY_CORRECT,The array-path extraWeight overrides scoring.weights.EXTRA_ARRAY_ITEM for an added item.,shared_dataset
-TC5_049_unknown_numeric_type_immaterial,R23;R27,core,CORRECT,Equal plain-JSON numeric values need no review when no type-dependent policy changes the decision.,shared_dataset
-TC5_053_independent_missing_fields_same_code,R19;R36,core,PARTIALLY_CORRECT,Two independently required missing fields share MISSING_FIELD but are distinct causes and both penalties apply.,shared_dataset
-TC5_054_partial_score_rounds_to_one,R36,core,PARTIALLY_CORRECT,Rounding a partial score of 0.9996 to 1.000 does not change PARTIALLY_CORRECT into CORRECT.,shared_dataset
-TC5_055_partial_score_rounds_to_zero,R36,core,PARTIALLY_CORRECT,Rounding a partial score of 0.0004 to 0.000 does not change PARTIALLY_CORRECT into INCORRECT.,shared_dataset
-TC5_056_config_error_precedes_wrong_document,R22;R36,core,CONFIG_ERROR,An invalid projection mode causes CONFIG_ERROR before a separately incorrect student selection can be graded.,shared_dataset
-TC5_059_disallowed_computed_alias,R01;R03;R07;R09,core,PARTIALLY_CORRECT,Disallowed computed alias,shared_dataset
-TC5_060_allowed_computed_alias,R01;R03;R07;R09,core,CORRECT,Allowed computed alias,shared_dataset
-TC5_061_disallowed_alias_and_wrong_computation,R01;R03;R07;R09,core,INCORRECT,Separate alias and value errors,shared_dataset
+case_id,rule_ids,expected_verdict,purpose,acceptance_mode
+TC01_F1_correct_exact_reference_shape,R01;R03;R07;R08,CORRECT,Exact reference result,shared_dataset
+TC02_F1_correct_unordered_top_level,R01;R03;R07;R08,CORRECT,Accepted document permutation,shared_dataset
+TC03_F1_partial_extra_id_strict_projection,R01;R03;R07;R08;R19,PARTIALLY_CORRECT,Extra projected field,shared_dataset
+TC04_F1_partial_missing_enrollments,R01;R03;R07;R08;R19,PARTIALLY_CORRECT,The student omits course participation records from the projection.,shared_dataset
+TC05_F1_incorrect_missing_document_count,R01;R03;R07;R18,INCORRECT,Missing required document,shared_dataset
+TC06_NP13_correct_projection_ignored_student_numbers_only,R02;R03;R07;R36,CORRECT,The student returns only visible student identifiers for an unprojected task; this is accepted because output fields are not specified.,shared_dataset
+TC07_F2_correct_assessment_components_order_ignored,R01;R03;R07,CORRECT,Accepted array permutation,shared_dataset
+TC08_F2_partial_truncated_assessment_components,R01;R03;R07;R08,PARTIALLY_CORRECT,Incomplete nested array,shared_dataset
+TC09_F2_partial_missing_nested_field,R01;R03;R07;R19;R31,PARTIALLY_CORRECT,Missing nested field,shared_dataset
+TC10_F3_correct_scalar_wrapped_as_document,R02;R03;R07;R14,CORRECT,The student uses aggregation count and returns the numeric value in a single document.,shared_dataset
+TC11_F3_incorrect_wrong_scalar_count,R02;R03;R07;R14,INCORRECT,Incorrect scalar value,shared_dataset
+TC12_A2_correct_computed_fields_renamed,R01;R04;R07;R09;R28;R33,CORRECT,Accepted computed alias,shared_dataset
+TC13_A2_partial_wrong_average,R01;R04;R07;R09;R28,PARTIALLY_CORRECT,Incorrect secondary computation,shared_dataset
+TC14_A2_partial_order_mismatch,R01;R04;R07;R09;R28,PARTIALLY_CORRECT,Required document order,shared_dataset
+TC15_A4_partial_missing_required_limit,R01;R04;R07;R09;R10;R29,PARTIALLY_CORRECT,The student computes the correct ordering but forgets the required top-1 limit.,shared_dataset
+TC16_A4_incorrect_wrong_top_subject,R01;R04;R07;R09;R10;R17;R29,INCORRECT,Wrong selected documents,shared_dataset
+TC17_A5_correct_courses_array_order_ignored,R01;R03;R07;R08;R09;R28,CORRECT,"The student returns the same location groups, but the generated courses array order differs.",shared_dataset
+TC18_A5_partial_courses_array_truncated,R01;R03;R07;R08;R09;R28,PARTIALLY_CORRECT,Truncated array,shared_dataset
+TC20_F1_incorrect_invalid_output,R01;R03;R07;R37,INCORRECT,Reject the malformed stored output; live syntax-error grading is a separate contract,invalid_output_contract
+TC21_F4_correct_reference_sort_ignored,R01;R03;R07;R08,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
+TC22_F5_correct_reference_sort_ignored,R01;R03;R07;R08,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
+TC23_A5_correct_reference_sort_ignored,R01;R03;R07;R08;R09;R28,CORRECT,"Same grouping as reference, but result rows sorted in the opposite order; the task does not require order.",shared_dataset
+TC24_A3_correct_reference_tie_breaker_ignored,R01;R05;R07;R08;R09,CORRECT,"The task requires most frequent subjects first, but does not specify the tie-breaker.",shared_dataset
+TC25_NP1_correct_no_return_fields_minimal_student_rows,R02;R03;R07,CORRECT,The student returns a smaller visible shape for the same matching students.,shared_dataset
+TC26_NP2_correct_no_return_fields_full_vs_projected_subjects,R02;R03;R07;R36,CORRECT,The student returns full documents and a different order; the task does not constrain projection or order.,shared_dataset
+TC27_NP3_incorrect_no_return_fields_wrong_students_same_count,R02;R03;R07;R17,INCORRECT,"The student uses Prague instead of Brno, so the visible rows are wrong even though the count is the same.",shared_dataset
+TC28_NP4_correct_no_return_fields_practical_subjects_order_projection_ignored,R02;R03;R07;R36,CORRECT,The student returns the correct practical-class subjects with a smaller shape and different order.,shared_dataset
+TC29_NP5_partial_no_return_fields_truncated_nested_array,R02;R03;R07;R08,PARTIALLY_CORRECT,The student finds the correct subject but slices one nested assessment array.,shared_dataset
+TC2_001A_from_TC01_F1_correct_exact_reference_shape,R01;R03;R07;R08,CORRECT,Same as the reference query.,shared_dataset
+TC2_001B_variant_TC01_F1_correct_exact_reference_shape,R01;R03;R07;R08;R12,CORRECT,Same as the reference query.,shared_dataset
+TC2_002A_from_TC02_F1_correct_unordered_top_level,R01;R03;R07;R08,CORRECT,"Same filter and projection, but reverse sort. Since order is ignored, result is correct.",shared_dataset
+TC2_002B_variant_TC02_F1_correct_unordered_top_level,R01;R03;R07;R08;R12,CORRECT,"Same filter and projection, but reverse sort. Since order is ignored, result is correct.",shared_dataset
+TC2_003A_from_TC03_F1_partial_extra_id_strict_projection,R01;R03;R07;R08;R19,PARTIALLY_CORRECT,"The student forgets `_id: 0`, so MongoDB returns the system identifier.",shared_dataset
+TC2_004A_from_TC04_F1_partial_missing_enrollments,R01;R03;R07;R08;R19,PARTIALLY_CORRECT,The student omits course participation records from the projection.,shared_dataset
+TC2_005A_from_TC05_F1_incorrect_missing_document_count,R01;R03;R07;R18,INCORRECT,"The student searches for plural database-related terms but forgets the singular word `database`, which misses a valid Prague student.",shared_dataset
+TC2_005B_variant_TC05_F1_incorrect_missing_document_count,R01;R03;R07;R18,INCORRECT,"The student searches for plural database-related terms but forgets the singular word `database`, which misses a valid Prague student.",shared_dataset
+TC2_006A_from_TC06_NP13_correct_projection_ignored_student_numbe,R02;R03;R07;R36,CORRECT,The student returns only visible student identifiers for an unprojected task; this is accepted because output fields are not specified.,shared_dataset
+TC2_006B_variant_TC06_NP13_correct_projection_ignored_student_num,R02;R03;R07;R12;R36,CORRECT,The student returns only visible student identifiers for an unprojected task; this is accepted because output fields are not specified.,shared_dataset
+TC2_007A_from_TC07_F2_correct_assessment_components_order_ignore,R01;R03;R07,CORRECT,The student uses aggregation and reverses the nested assessment components array. Array order is ignored.,shared_dataset
+TC2_007B_variant_TC07_F2_correct_assessment_components_order_igno,R01;R03;R07,CORRECT,The student uses aggregation and reverses the nested assessment components array. Array order is ignored.,shared_dataset
+TC2_008A_from_TC08_F2_partial_truncated_assessment_components,R01;R03;R07;R08,PARTIALLY_CORRECT,The student returns only the first two assessment components.,shared_dataset
+TC2_009A_from_TC09_F2_partial_missing_nested_field,R01;R03;R07;R19,PARTIALLY_CORRECT,The student omits the nested exam flag from the returned evaluation information.,shared_dataset
+TC2_010A_from_TC10_F3_correct_scalar_wrapped_as_document,R02;R03;R07;R14,CORRECT,The student uses aggregation count and returns the numeric value in a single document.,shared_dataset
+TC2_010B_variant_TC10_F3_correct_scalar_wrapped_as_document,R02;R03;R07;R14,CORRECT,The student uses aggregation count and returns the numeric value in a single document.,shared_dataset
+TC2_011A_from_TC11_F3_incorrect_wrong_scalar_count,R02;R03;R07;R14,INCORRECT,"The student omits some hands-on assessment types from the regex, so the count is too low.",shared_dataset
+TC2_011B_variant_TC11_F3_incorrect_wrong_scalar_count,R02;R03;R07;R14,INCORRECT,"The student omits some hands-on assessment types from the regex, so the count is too low.",shared_dataset
+TC2_012A_from_TC12_A2_correct_computed_fields_renamed,R01;R04;R07;R09;R28,CORRECT,"The computed field names differ, but the grouped values are correct.",shared_dataset
+TC2_012B_variant_TC12_A2_correct_computed_fields_renamed,R01;R04;R07;R09;R12;R28,CORRECT,"The computed field names differ, but the grouped values are correct.",shared_dataset
+TC2_013A_from_TC13_A2_partial_wrong_average,R01;R04;R07;R09;R28,PARTIALLY_CORRECT,The student truncates the average instead of rounding it.,shared_dataset
+TC2_014A_from_TC14_A2_partial_order_mismatch,R01;R04;R07;R09;R28,PARTIALLY_CORRECT,The student sorts by the computed count in ascending order instead of descending.,shared_dataset
+TC2_015A_from_TC15_A4_partial_missing_required_limit,R01;R04;R07;R09;R10;R29,PARTIALLY_CORRECT,The student computes the correct ordering but forgets the required top-1 limit.,shared_dataset
+TC2_016A_from_TC16_A4_incorrect_wrong_top_subject,R01;R04;R07;R09;R10;R17;R29,INCORRECT,The student finds a subject with the maximum count but uses the wrong tie-breaker.,shared_dataset
+TC2_016B_variant_TC16_A4_incorrect_wrong_top_subject,R01;R04;R07;R09;R10;R17;R29,INCORRECT,The student finds a subject with the maximum count but uses the wrong tie-breaker.,shared_dataset
+TC2_017A_from_TC17_A5_correct_courses_array_order_ignored,R01;R03;R07;R08;R09;R28,CORRECT,"The student returns the same location groups, but the generated courses array order differs.",shared_dataset
+TC2_017B_variant_TC17_A5_correct_courses_array_order_ignored,R01;R03;R07;R08;R09;R12;R28,CORRECT,"The student returns the same location groups, but the generated courses array order differs.",shared_dataset
+TC2_018A_from_TC18_A5_partial_courses_array_truncated,R01;R03;R07;R08;R09;R28,PARTIALLY_CORRECT,The student computes the groups correctly but slices the generated subject list.,shared_dataset
+TC2_020A_from_TC20_F1_incorrect_invalid_output,R01;R03;R07;R37,INCORRECT,Reject the malformed stored output; live syntax-error grading is a separate contract,invalid_output_contract
+TC2_020B_variant_TC20_F1_incorrect_invalid_output,R01;R03;R07;R37,INCORRECT,Reject the malformed stored output; live syntax-error grading is a separate contract,invalid_output_contract
+TC2_021A_from_TC21_F4_correct_reference_sort_ignored,R01;R03;R07;R08,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
+TC2_021B_variant_TC21_F4_correct_reference_sort_ignored,R01;R03;R07;R08;R12,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
+TC2_022A_from_TC22_F5_correct_reference_sort_ignored,R01;R03;R07;R08,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
+TC2_022B_variant_TC22_F5_correct_reference_sort_ignored,R01;R03;R07;R08;R12,CORRECT,"Same filter/projection as reference, but reverse order; the task does not require order.",shared_dataset
+TC2_023A_from_TC23_A5_correct_reference_sort_ignored,R01;R03;R07;R08;R09;R28,CORRECT,"Same grouping as reference, but result rows sorted in the opposite order; the task does not require order.",shared_dataset
+TC2_023B_variant_TC23_A5_correct_reference_sort_ignored,R01;R03;R07;R08;R09;R12;R28,CORRECT,"Same grouping as reference, but result rows sorted in the opposite order; the task does not require order.",shared_dataset
+TC2_024A_from_TC24_A3_correct_reference_tie_breaker_ignored,R01;R05;R07;R08;R09,CORRECT,"The task requires most frequent subjects first, but does not specify the tie-breaker.",shared_dataset
+TC2_024B_variant_TC24_A3_correct_reference_tie_breaker_ignored,R01;R05;R07;R08;R09;R12,CORRECT,"The task requires most frequent subjects first, but does not specify the tie-breaker.",shared_dataset
+TC2_025A_from_TC25_NP1_correct_no_return_fields_minimal_student_,R02;R03;R07,CORRECT,The student returns a smaller visible shape for the same matching students.,shared_dataset
+TC2_025B_variant_TC25_NP1_correct_no_return_fields_minimal_studen,R02;R03;R07;R12,CORRECT,The student returns a smaller visible shape for the same matching students.,shared_dataset
+TC2_026A_from_TC26_NP2_correct_no_return_fields_full_vs_projecte,R02;R03;R07;R36,CORRECT,The student returns full documents and a different order; the task does not constrain projection or order.,shared_dataset
+TC2_026B_variant_TC26_NP2_correct_no_return_fields_full_vs_projec,R02;R03;R07;R12;R36,CORRECT,The student returns full documents and a different order; the task does not constrain projection or order.,shared_dataset
+TC2_027A_from_TC27_NP3_incorrect_no_return_fields_wrong_students,R02;R03;R07;R17,INCORRECT,"The student uses Prague instead of Brno, so the visible rows are wrong even though the count is the same.",shared_dataset
+TC2_027B_variant_TC27_NP3_incorrect_no_return_fields_wrong_studen,R02;R03;R07;R17,INCORRECT,"The student uses Prague instead of Brno, so the visible rows are wrong even though the count is the same.",shared_dataset
+TC2_028A_from_TC28_NP4_correct_no_return_fields_practical_subjec,R02;R03;R07;R36,CORRECT,The student returns the correct practical-class subjects with a smaller shape and different order.,shared_dataset
+TC2_028B_variant_TC28_NP4_correct_no_return_fields_practical_subj,R02;R03;R07;R12;R36,CORRECT,The student returns the correct practical-class subjects with a smaller shape and different order.,shared_dataset
+TC2_029A_from_TC29_NP5_partial_no_return_fields_truncated_nested,R02;R03;R07;R08,PARTIALLY_CORRECT,The student finds the correct subject but slices one nested assessment array.,shared_dataset
+TC2_029B_variant_TC29_NP5_partial_no_return_fields_truncated_nest,R02;R03;R07;R08;R36,PARTIALLY_CORRECT,The student finds the correct subject but slices one nested assessment array.,shared_dataset
+TC2_030A_from_TC30_NP6_correct_no_return_field_names_computed_na,R02;R03;R07;R09;R28,CORRECT,"The student uses different names for computed fields, but values match.",shared_dataset
+TC2_030B_variant_TC30_NP6_correct_no_return_field_names_computed_,R02;R03;R07;R09;R12;R28,CORRECT,"The student uses different names for computed fields, but values match.",shared_dataset
+TC2_031A_from_TC31_NP7_partial_no_return_field_names_missing_com,R02;R03;R07;R09;R28,PARTIALLY_CORRECT,The student computes the count but omits the average credit load.,shared_dataset
+TC2_031B_variant_TC31_NP7_partial_no_return_field_names_missing_c,R02;R03;R07;R09;R18;R28,INCORRECT,"The student omits averageCredits and additionally limits the grouped result to one top-level document, hiding the second faculty group.",shared_dataset
+TC2_032A_from_TC32_NP8_incorrect_extra_document_count,R02;R03;R07;R18,INCORRECT,"The student filters only by city and forgets the database-topic requirement, so extra Prague students are returned.",shared_dataset
+TC2_032B_variant_TC32_NP8_incorrect_extra_document_count,R02;R03;R07;R18,INCORRECT,"The student filters only by city and forgets the database-topic requirement, so extra Prague students are returned.",shared_dataset
+TC2_035A_from_TC35_NP11_partial_extra_nested_array_item,R02;R03;R07;R08,PARTIALLY_CORRECT,The student duplicates one nested assessment component while projecting the document.,shared_dataset
+TC2_035B_variant_TC35_NP11_partial_extra_nested_array_item,R02;R03;R07;R08,PARTIALLY_CORRECT,The student duplicates one nested assessment component while projecting the document.,shared_dataset
+TC2_036A_from_TC36_NP12_incorrect_wrong_aggregation_group_row,R02;R03;R07;R09;R17;R28,INCORRECT,"The student groups by department instead of academic unit, producing different group rows.",shared_dataset
+TC2_036B_variant_TC36_NP12_incorrect_wrong_aggregation_group_row,R02;R03;R07;R09;R17;R28,INCORRECT,"The student groups by department instead of academic unit, producing different group rows.",shared_dataset
+TC2_037A_from_TC37_F3_incorrect_result_shape_mismatch,R02;R03;R07;R14;R37,INCORRECT,The student returns an example matching subject instead of a numeric count.,shared_dataset
+TC2_037B_variant_TC37_F3_incorrect_result_shape_mismatch,R02;R03;R07;R13;R14,INCORRECT,The student returns an example matching subject instead of a numeric count.,shared_dataset
+TC2_038A_from_TC38_F1_multi_partial_extra_id_and_missing_enrollm,R01;R03;R07;R08;R19;R36,PARTIALLY_CORRECT,forgot to exclude _id; omitted course participation records,shared_dataset
+TC2_039A_from_TC39_F2_multi_partial_extra_id_missing_exam_trunca,R01;R03;R07;R19;R36,PARTIALLY_CORRECT,forgot to exclude _id in aggregation projection; omitted assessment.exam; sliced assessment.components,shared_dataset
+TC2_040A_from_TC40_F4_multi_partial_extra_id_missing_languages_a,R01;R03;R07;R08;R19;R36,PARTIALLY_CORRECT,forgot to exclude _id; omitted spoken-language information; omitted family-name fields,shared_dataset
+TC2_041A_from_TC41_A2_multi_partial_wrong_average_wrong_order_ex,R01;R04;R07;R09;R19;R28;R36,PARTIALLY_CORRECT,keeps _id; truncates average instead of rounding; sorts subject count ascending instead of descending,shared_dataset
+TC2_042A_from_TC42_A5_multi_partial_missing_average_and_truncate,R01;R03;R07;R08;R09;R28;R36,PARTIALLY_CORRECT,omits averageCredits computed field; slices the generated courses array,shared_dataset
+TC2_043A_from_TC43_A3_multi_incorrect_counts_enrolled_and_missin,R01;R05;R07;R08;R09;R17,INCORRECT,counts enrolled records as successful completions; omits the subject name,shared_dataset
+TC2_043B_variant_TC43_A3_multi_incorrect_counts_enrolled_and_miss,R01;R05;R07;R08;R09;R17,INCORRECT,counts enrolled records as successful completions; omits the subject name,shared_dataset
+TC2_044A_array_order_mismatch_respected,R01;R03;R06;R07,PARTIALLY_CORRECT,The student query returns the same assessment components in reverse order while array order is configured as significant.,shared_dataset
+TC2_044B_array_order_mismatch_respected_multi,R01;R03;R06;R07;R19;R36,PARTIALLY_CORRECT,The student query returns the same assessment components in reverse order and adds an extra field.,shared_dataset
+TC30_NP6_correct_no_return_field_names_computed_names_differ,R02;R03;R07;R09;R28,CORRECT,"The student uses different names for computed fields, but values match.",shared_dataset
+TC31_NP7_partial_no_return_field_names_missing_computed_value,R02;R03;R07;R09;R28,PARTIALLY_CORRECT,The student computes the count but omits the average credit load.,shared_dataset
+TC32_NP8_incorrect_extra_document_count,R02;R03;R07;R18,INCORRECT,"The student filters only by city and forgets the database-topic requirement, so extra Prague students are returned.",shared_dataset
+TC35_NP11_partial_extra_nested_array_item,R02;R03;R07;R08,PARTIALLY_CORRECT,The student duplicates one nested assessment component while projecting the document.,shared_dataset
+TC36_NP12_incorrect_wrong_aggregation_group_row,R02;R03;R07;R09;R17;R28;R33,INCORRECT,"The student groups by department instead of academic unit, producing different group rows.",shared_dataset
+TC37_F3_incorrect_result_shape_mismatch,R02;R03;R07;R14;R37,INCORRECT,The student returns an example matching subject instead of a numeric count.,shared_dataset
+TC38_F1_multi_partial_extra_id_and_missing_enrollments,R01;R03;R07;R08;R19;R36,PARTIALLY_CORRECT,forgot to exclude _id; omitted course participation records,shared_dataset
+TC39_F2_multi_partial_extra_id_missing_exam_truncated_components,R01;R03;R07;R19;R36,PARTIALLY_CORRECT,forgot to exclude _id in aggregation projection; omitted assessment.exam; sliced assessment.components,shared_dataset
+TC40_F4_multi_partial_extra_id_missing_languages_and_names,R01;R03;R07;R08;R19;R36,PARTIALLY_CORRECT,forgot to exclude _id; omitted spoken-language information; omitted family-name fields,shared_dataset
+TC41_A2_multi_partial_wrong_average_wrong_order_extra_id,R01;R04;R07;R09;R19;R28;R36,PARTIALLY_CORRECT,keeps _id; truncates average instead of rounding; sorts subject count ascending instead of descending,shared_dataset
+TC42_A5_multi_partial_missing_average_and_truncated_courses,R01;R03;R07;R08;R09;R28;R36,PARTIALLY_CORRECT,omits averageCredits computed field; slices the generated courses array,shared_dataset
+TC43_A3_multi_incorrect_counts_enrolled_and_missing_titles,R01;R05;R07;R08;R09;R17,INCORRECT,counts enrolled records as successful completions; omits the subject name,shared_dataset
+TC3_001_numeric_exact,R01;R03;R07;R09;R28,CORRECT,Exact numeric result,shared_dataset
+TC3_002_numeric_within_tolerance,R01;R03;R07;R09;R28,CORRECT,The computed average differs by less than the configured numeric tolerance.,shared_dataset
+TC3_003_numeric_at_tolerance,R01;R03;R07;R09;R28,CORRECT,The computed average differs by exactly the configured numeric tolerance.,shared_dataset
+TC3_004_numeric_outside_tolerance,R01;R03;R07;R09;R28,PARTIALLY_CORRECT,The computed average differs by more than the configured numeric tolerance.,shared_dataset
+TC3_005_integer_count_exact,R01;R03;R07;R09;R28,CORRECT,The computed count matches the reference with zero numeric tolerance.,shared_dataset
+TC3_006_integer_count_difference,R01;R03;R07;R09;R28,PARTIALLY_CORRECT,Exact integer count,shared_dataset
+TC3_007_unordered_duplicate_multiplicity_preserved,R01;R03;R07;R30,CORRECT,Unordered duplicate occurrences,shared_dataset
+TC3_008_unordered_duplicate_occurrence_missing,R01;R03;R07;R30,PARTIALLY_CORRECT,One required duplicate occurrence is missing from the array.,shared_dataset
+TC3_009_unordered_duplicate_occurrence_extra,R01;R03;R07;R30,PARTIALLY_CORRECT,The array contains one extra duplicate occurrence.,shared_dataset
+TC3_010_ordered_duplicates_wrong_order,R01;R03;R06;R07;R30,PARTIALLY_CORRECT,"The array contains the correct values, but their required order is wrong.",shared_dataset
+TC3_015_nested_mixed_projection_correct,R01;R03;R07;R19;R31,CORRECT,Nested projection override,shared_dataset
+TC3_016_nested_required_leaf_missing,R01;R03;R07;R19;R31,PARTIALLY_CORRECT,The required profile.city field is missing despite the relaxed profile projection.,shared_dataset
+TC3_017_nested_strict_path_extra_leaf,R01;R03;R07;R19;R31,PARTIALLY_CORRECT,The strict meta object contains the extra debug field.,shared_dataset
+TC3_018_nested_relaxed_path_extra_leaf,R01;R03;R07;R31,CORRECT,The relaxed profile object contains an acceptable extra phone field.,shared_dataset
+TC3_024_required_skip_limit_correct,R01;R05;R07;R10;R29,CORRECT,Supported window,shared_dataset
+TC3_025_required_skip_wrong_offset,R01;R05;R07;R10;R29,INCORRECT,"The skip value is too large, shifting the result window by one document.",shared_dataset
+TC3_026_required_limit_wrong_value,R01;R05;R07;R10;R29,PARTIALLY_CORRECT,"The limit value is too large, returning one additional eligible document.",shared_dataset
+TC3_027_required_limit_short_source_correct,R01;R03;R07;R10;R22;R29,CORRECT,All eligible documents are returned when fewer documents exist than the required limit.,shared_dataset
+TC3_032_required_operator_actual_stage,R01;R03;R07;R12,CORRECT,Required command is present,shared_dataset
+TC3_033_required_operator_only_string,R01;R03;R07;R12,INCORRECT,String literal is not a command,shared_dataset
+TC3_034_required_operator_only_comment,R01;R03;R07;R12,INCORRECT,"The required group operator appears only in a source-code comment, not as an active pipeline stage.",shared_dataset
+TC3_035_forbidden_operator_only_literal,R01;R03;R07;R13,CORRECT,The forbidden function operator appears only in a string literal and is not used.,shared_dataset
+TC3_037_contradictory_command_policy,R01;R03;R07;R12;R13;R22;R36,CONFIG_ERROR,Configuration error,shared_dataset
+TC3_045_negative_numeric_tolerance_config,R01;R03;R07;R09;R22;R28;R36,CONFIG_ERROR,A negative numeric tolerance makes the comparison configuration invalid.,shared_dataset
+TC3_047_multiple_partial_issues_minimum_weight,R01;R03;R07;R19;R36,PARTIALLY_CORRECT,Missing and extra fields are reported separately; the lower issue weight determines the result.,shared_dataset
+TC3_048_severe_issue_dominates_partial,R01;R03;R07;R16;R19;R36,INCORRECT,An incorrect field value makes the result incorrect despite a separate partial projection error.,shared_dataset
+TC3_052_string_binary_case_difference,R01;R03;R07;R16;R25,INCORRECT,Different letter case changes the field value under binary string comparison.,shared_dataset
+TC3_055_ejson_long_exact_large_integer,R01;R03;R07;R16;R23;R27,CORRECT,Equal large integer values retain their exact BSON integer representation.,shared_dataset
+TC3_056_ejson_long_no_lossy_float_equality,R01;R03;R07;R16;R23;R27,INCORRECT,Adjacent large integers must remain distinct without floating-point conversion.,shared_dataset
+TC3_057_ejson_objectid_not_plain_string,R01;R03;R07;R16;R23;R27,INCORRECT,A plain string is not equivalent to an ObjectId with the same hexadecimal text.,shared_dataset
+TC3_060_required_skip_beyond_source_empty,R01;R03;R07;R10;R22;R29,CORRECT,Skipping beyond the eligible result produces a valid empty window.,shared_dataset
+TC4_001_disjoint_visible_fields,R02;R03;R07;R21,NEEDS_REVIEW,No reliable visible matching evidence,shared_dataset
+TC4_002_disjoint_nested_fields,R02;R03;R07;R21,NEEDS_REVIEW,Different nested paths provide no shared visible evidence for document matching.,shared_dataset
+TC4_003_empty_projected_objects,R02;R03;R07;R21,NEEDS_REVIEW,Empty projected objects preserve row count but provide no evidence of row identity.,shared_dataset
+TC4_004_shared_nested_identity,R02;R03;R07;R21,CORRECT,A shared nested identifier establishes correspondence despite omitted optional fields.,shared_dataset
+TC4_005_explicit_null_preserved,R01;R03;R07;R24,CORRECT,An explicit nested null is preserved by an equivalent projection.,shared_dataset
+TC4_006_nested_null_omitted,R01;R03;R07;R19;R24,PARTIALLY_CORRECT,The student omits a required nested field whose reference value is null.,shared_dataset
+TC4_007_extra_null_field,R01;R03;R07;R19;R24,PARTIALLY_CORRECT,"Adding a null field is an extra-field difference, not an absent value.",shared_dataset
+TC4_008_empty_array_replaced_by_null,R01;R03;R07;R24,INCORRECT,A null value does not satisfy a required empty array.,shared_dataset
+TC4_009_null_replaced_by_string,R01;R03;R07;R24,INCORRECT,The string null is distinct from a BSON null value.,shared_dataset
+TC4_013_binary_accent_difference,R01;R03;R07;R25,INCORRECT,Binary string comparison preserves accent differences.,shared_dataset
+TC4_014_date_timezone_same_instant,R01;R03;R07;R27,CORRECT,An offset date string parsed to BSON Date denotes the same instant as the UTC reference.,shared_dataset
+TC4_015_date_millisecond_difference,R01;R03;R07;R27,INCORRECT,A one-millisecond difference changes the BSON Date value.,shared_dataset
+TC4_016_date_returned_as_string,R01;R03;R07;R23;R27,INCORRECT,An ISO timestamp string does not replace the required BSON Date type.,shared_dataset
+TC4_017_decimal_sum_exact,R01;R03;R07;R27,CORRECT,Decimal128 addition preserves the exact course-credit-derived decimal sum.,shared_dataset
+TC4_018_decimal_sum_wrong_value,R01;R03;R07;R27,INCORRECT,Using the wrong Decimal128 operand changes the course-credit-derived decimal sum by one hundredth.,shared_dataset
+TC4_022_nested_unordered_path_permuted,R01;R03;R06;R07,CORRECT,Permuting the unordered labels leaves the required step sequence intact.,shared_dataset
+TC4_023_nested_ordered_path_permuted,R01;R03;R06;R07,PARTIALLY_CORRECT,Reversing the ordered steps violates their path-specific sequence requirement.,shared_dataset
+TC4_024_mixed_array_order_policies,R01;R03;R06;R07,PARTIALLY_CORRECT,Only the ordered steps incur a penalty when both nested arrays are reversed.,shared_dataset
+TC4_025_forbidden_operator_only_comment,R01;R03;R07;R13,CORRECT,A forbidden operator mentioned only in a source-code comment does not violate command policy.,shared_dataset
+TC4_028_negative_required_limit,R22,CONFIG_ERROR,A negative required limit is an invalid comparison configuration.,shared_dataset
+TC4_029_invalid_sort_direction,R22,CONFIG_ERROR,A zero sort direction is invalid for field-based ordering.,shared_dataset
+TC4_030_unknown_projection_mode,R22,CONFIG_ERROR,An unknown projection mode is rejected before result comparison.,shared_dataset
+TC4_044_unique_computed_field_candidate,R02;R03;R07;R09;R20,CORRECT,One renamed computed field gives an unambiguous value-based correspondence.,shared_dataset
+TC4_045_equivalent_duplicate_row_pairings,R01;R03;R07;R20,CORRECT,Indistinguishable duplicate rows admit equivalent pairings without changing the verdict or multiplicity.,shared_dataset
+TC4_046_document_list_returned_as_count,R01;R03;R07;R37,INCORRECT,A numeric row count does not satisfy the required list of documents.,shared_dataset
+TC4_047_document_list_returned_as_strings,R01;R03;R07;R37,INCORRECT,A list of identifier strings does not satisfy the required document element shape.,shared_dataset
+TC4_048_object_field_order_irrelevant,R01;R03;R07;R37,CORRECT,Reordering object fields at both levels preserves the required result shape and values.,shared_dataset
+TC5_005_unknown_projection_mode,R22;R38,CONFIG_ERROR,An unsupported projection mode is rejected by configuration validation before grading.,shared_dataset
+TC5_006_double_absolute_near_zero,R01;R03;R23;R27;R28,CORRECT,The configured absolute Double tolerance accepts a small difference near zero.,shared_dataset
+TC5_007_double_relative_large_value,R01;R03;R23;R27;R28,CORRECT,The configured relative Double tolerance accepts 0.5 at magnitude 1e12; absolute tolerance alone would reject it.,shared_dataset
+TC5_008_integer_count_remains_exact,R01;R03;R09;R23;R28,INCORRECT,An integer count differs by one; Double tolerance never applies to a count.,shared_dataset
+TC5_009_plain_json_large_long_exact,R01;R03;R23;R27;R28,INCORRECT,Adjacent integers beyond binary64 exact range stay distinct in lossless JSON parsing.,shared_dataset
+TC5_011_double_outside_floor,R01;R03;R23;R27;R28,INCORRECT,Without a configured tolerance the two finite Double values must match exactly.,shared_dataset
+TC5_012_negative_double_tolerance,R22;R28,CONFIG_ERROR,A negative configured tolerance is a configuration error.,shared_dataset
+TC5_013_same_errors_minimumIssueWeight,R01;R03;R19;R36;R38,PARTIALLY_CORRECT,Independent errors under minimum scoring,shared_dataset
+TC5_014_same_errors_productIssueWeights,R01;R03;R19;R36;R38,PARTIALLY_CORRECT,Independent errors under product scoring,shared_dataset
+TC5_015_same_errors_sumIssuePenalties,R01;R03;R19;R36;R38,PARTIALLY_CORRECT,Independent errors under additive scoring,shared_dataset
+TC5_016_custom_weights,R01;R03;R19;R36;R38,PARTIALLY_CORRECT,The same two independent projection mistakes are aggregated under the selected mode; issue weights are retained-score coefficients.,shared_dataset
+TC5_017_one_cause_multiple_documents,R01;R03;R19;R36,PARTIALLY_CORRECT,One cause affecting several documents is penalized once,shared_dataset
+TC5_021_comment_does_not_satisfy_aggregate,R01;R03;R12,INCORRECT,A comment mentioning aggregate does not satisfy the required aggregate command.,shared_dataset
+TC5_037_unsupported_required_analysis,R01;R03;R09;R39;R42,NEEDS_REVIEW,Unsupported required analysis remains uncertainty rather than student error,shared_dataset
+TC5_038_unsupported_irrelevant_analysis,R01;R03;R42,CORRECT,Unsupported optional analysis does not block sufficient result evidence,shared_dataset
+TC5_043_local_weight_beats_global,R19;R36;R38,PARTIALLY_CORRECT,An explicit regularFields.name.missingWeight overrides both scoring.weights and the regular-field default.,shared_dataset
+TC5_044_global_weight_beats_default,R19;R36;R38,PARTIALLY_CORRECT,A global scoring weight takes precedence over fieldDefaults for the same missing regular field.,shared_dataset
+TC5_045_field_default_beats_catalog,R19;R36;R38,PARTIALLY_CORRECT,"Without a local or global weight, the regular-field default overrides the issue-code catalog coefficient.",shared_dataset
+TC5_046_nested_strict_path_overrides_ignore,R02;R19;R31,PARTIALLY_CORRECT,The strict profile path requires city even when the root projection policy ignores other differences.,shared_dataset
+TC5_047_nested_relaxed_leaf_overrides_strict,R02;R31,CORRECT,The explicitly relaxed profile.debug path permits a local extra field under an otherwise strict profile object.,shared_dataset
+TC5_048_array_path_weight_beats_global,R07;R30;R36;R38,PARTIALLY_CORRECT,The array-path extraWeight overrides scoring.weights.EXTRA_ARRAY_ITEM for an added item.,shared_dataset
+TC5_049_unknown_numeric_type_immaterial,R23;R27,CORRECT,Equal plain-JSON numeric values need no review when no type-dependent policy changes the decision.,shared_dataset
+TC5_053_independent_missing_fields_same_code,R19;R36,PARTIALLY_CORRECT,Two independently required missing fields share MISSING_FIELD but are distinct causes and both penalties apply.,shared_dataset
+TC5_054_partial_score_rounds_to_one,R36,PARTIALLY_CORRECT,Rounding a partial score of 0.9996 to 1.000 does not change PARTIALLY_CORRECT into CORRECT.,shared_dataset
+TC5_055_partial_score_rounds_to_zero,R36,PARTIALLY_CORRECT,Rounding a partial score of 0.0004 to 0.000 does not change PARTIALLY_CORRECT into INCORRECT.,shared_dataset
+TC5_056_config_error_precedes_wrong_document,R22;R36,CONFIG_ERROR,An invalid projection mode causes CONFIG_ERROR before a separately incorrect student selection can be graded.,shared_dataset
+TC5_059_disallowed_computed_alias,R01;R03;R07;R09,PARTIALLY_CORRECT,Disallowed computed alias,shared_dataset
+TC5_060_allowed_computed_alias,R01;R03;R07;R09,CORRECT,Allowed computed alias,shared_dataset
+TC5_061_disallowed_alias_and_wrong_computation,R01;R03;R07;R09,INCORRECT,Separate alias and value errors,shared_dataset

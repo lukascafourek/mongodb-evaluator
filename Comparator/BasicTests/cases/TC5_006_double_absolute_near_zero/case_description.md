@@ -2,6 +2,6 @@
 
 Task: RULE_NUMERIC
 
-The absolute Double floor accepts a small difference near zero.
+The configured absolute Double tolerance accepts a small difference near zero.
 
 Expected verdict: `CORRECT`

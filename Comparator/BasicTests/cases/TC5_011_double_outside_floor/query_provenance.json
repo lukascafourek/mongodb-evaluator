@@ -3,7 +3,7 @@
   "taskId": "RULE_NUMERIC",
   "referenceQuerySolvesTask": true,
   "studentQueryKind": "result flaw",
-  "controlledDifference": "The absolute difference exceeds both automatic Double bounds.",
+  "controlledDifference": "Without a configured tolerance the two finite Double values must match exactly.",
   "resultFilesExpectedToComeFromQueries": true,
   "notes": []
 }

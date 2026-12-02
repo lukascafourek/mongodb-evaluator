@@ -3,7 +3,7 @@
   "taskId": "RULE_NUMERIC",
   "referenceQuerySolvesTask": true,
   "studentQueryKind": "correct alternative",
-  "controlledDifference": "The absolute Double floor accepts a small difference near zero.",
+  "controlledDifference": "The configured absolute Double tolerance accepts a small difference near zero.",
   "resultFilesExpectedToComeFromQueries": true,
   "notes": []
 }

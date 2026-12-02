@@ -3,7 +3,7 @@
   "taskId": "RULE_NUMERIC",
   "referenceQuerySolvesTask": true,
   "studentQueryKind": "correct alternative",
-  "controlledDifference": "The relative Double floor accepts 0.5 at magnitude 1e12; absolute tolerance alone would reject it.",
+  "controlledDifference": "The configured relative Double tolerance accepts 0.5 at magnitude 1e12; absolute tolerance alone would reject it.",
   "resultFilesExpectedToComeFromQueries": true,
   "notes": []
 }

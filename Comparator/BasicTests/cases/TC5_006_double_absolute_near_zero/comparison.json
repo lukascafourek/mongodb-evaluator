@@ -25,7 +25,7 @@
   "numeric": {
     "double": {
       "absoluteTolerance": 1e-12,
-      "relativeTolerance": 1e-12
+      "relativeTolerance": 0
     }
   }
 }

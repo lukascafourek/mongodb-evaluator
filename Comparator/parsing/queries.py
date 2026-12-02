@@ -1,34 +1,18 @@
-"""Tree-sitter backed structural inspection, never JavaScript execution."""
+"""Acorn-based query analysis for MongoDB shell expressions."""
 from __future__ import annotations
-from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
+from dataclasses import dataclass, field, replace
 import json
-from tree_sitter import Language, Parser
-import tree_sitter_javascript
+import sys
+from pathlib import Path
+from subprocess import run
+from types import MappingProxyType
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from Comparator.parsing.ast_nodes import Span, field_pairs, freeze_node, integer, is_literal, is_string, span
+from Comparator.parsing.mql import Command, MqlFacts, NESTED_OPERATORS, STAGES, SortSpec, Window, sort_spec
 
-_LANGUAGE = Language(tree_sitter_javascript.language())
-_APIS = {'find', 'findOne', 'countDocuments', 'aggregate'}
-_STAGES = {'$match', '$project', '$addFields', '$sort', '$skip', '$limit', '$group', '$unwind'}
-_CONSTRUCTORS = {'ObjectId', 'ISODate', 'NumberInt', 'NumberLong', 'NumberDecimal'}
-
-@dataclass(frozen=True)
-class Span:
-    """Byte offsets into the original UTF-8 query source."""
-    start_byte: int
-    end_byte: int
-
-@dataclass(frozen=True)
-class Command:
-    """A recognized query API call or aggregation stage."""
-    name: str
-    span: Span
-
-@dataclass(frozen=True)
-class Window:
-    """A literal skip or limit operation in source order."""
-    name: str
-    value: int
-    span: Span
+_BRIDGE = Path(__file__).with_name("parse_query.cjs")
+_APIS = {'find', 'findOne', 'countDocuments', 'aggregate', 'distinct'}
 
 @dataclass(frozen=True)
 class QueryAnalysis:
@@ -42,6 +26,12 @@ class QueryAnalysis:
     limitations: tuple[str, ...] = ()
     error_spans: tuple[Span, ...] = ()
     lineage_complete: bool = False  # Always False for now, not yet implemented.
+    operators: tuple[Command, ...] = ()
+    operators_complete: bool = False
+    sorts: tuple[SortSpec, ...] = ()
+    syntax_tree: MappingProxyType | None = field(default=None, repr=False, compare=False)
+    source: str | None = field(default=None, repr=False, compare=False)
+    argument_nodes: tuple = field(default=(), repr=False, compare=False)
 
     def command_presence(self, name: str) -> bool | None:
         """Tri-state structural fact. None must never be treated as absence."""
@@ -49,205 +39,133 @@ class QueryAnalysis:
             return None
         if any(command.name == name for command in self.commands):
             return True
+        if name in NESTED_OPERATORS:
+            if any(operator.name == name for operator in self.operators):
+                return True
+            return False if self.structural_complete and self.operators_complete else None
+        if name not in STAGES | _APIS | {"sort", "skip", "limit"}:
+            return None
         return False if self.structural_complete else None
-
-def _children(node):
-    """Get named syntax children, excluding comments."""
-    return [child for child in node.named_children if child.type != 'comment']
-
-def _text(node):
-    """Decode a node's original UTF-8 source text."""
-    return node.text.decode('utf-8')
-
-def _span(node):
-    """Return a node's byte range in the source."""
-    return Span(node.start_byte, node.end_byte)
-
-def _key(node):
-    """Extract a static property name, or reject unsupported key syntax."""
-    if node.type in ('property_identifier', 'identifier'):
-        text = _text(node)
-        return None if '\\' in text else text
-    if node.type == 'string':
-        text = _text(node)
-        if text.startswith('"'):
-            try:
-                return json.loads(text)
-            except ValueError:
-                return None
-        # Support single-quoted keys for convenience, but do not evaluate escapes.
-        if '\\' not in text:
-            return text[1:-1]
-    return None
-
-def _pairs(node):
-    """Extract unique static object properties, or return None."""
-    if node.type != 'object':
-        return None
-    pairs = []
-    seen = set()
-    for pair in _children(node):
-        if pair.type != 'pair':
-            return None
-        key = _key(pair.child_by_field_name('key'))
-        if key is None or key in seen or key == '__proto__':
-            return None
-        seen.add(key)
-        pairs.append((key, pair.child_by_field_name('value')))
-    return pairs
-
-def _literal(node, depth=0):
-    """Recognize supported literal syntax without evaluating expressions."""
-    if depth > 100:
-        return False
-    if node.type in ('string', 'number', 'true', 'false', 'null', 'regex'):
-        return True
-    if node.type == 'unary_expression':
-        parts = _children(node)
-        return len(parts) == 1 and parts[0].type == 'number' and _text(node).lstrip()[0] in '+-'
-    if node.type == 'array':
-        # Reject sparse arrays and spread elements, but allow empty arrays.
-        return (not any(c.type == 'spread_element' for c in _children(node))
-                and all(_literal(child, depth + 1) for child in _children(node)) and not _has_hole(node))
-    if node.type == 'object':
-        pairs = _pairs(node)
-        return pairs is not None and all(_literal(v, depth + 1) for _, v in pairs)
-    if node.type == 'call_expression':
-        fn = node.child_by_field_name('function')
-        args = node.child_by_field_name('arguments')
-        return (fn.type == 'identifier' and _text(fn) in _CONSTRUCTORS
-                and args is not None and len(_children(args)) == 1
-                and _children(args)[0].type in ('string', 'number', 'unary_expression')
-                and _literal(_children(args)[0], depth + 1))
-    return False
-
-def _has_hole(node):
-    """Detect sparse arrays from syntax tokens rather than source commas."""
-    previous = '['
-    for child in node.children[1:-1]:
-        if child.type == 'comment':
-            continue
-        if child.type == ',' and previous in ('[', ','):
-            return True
-        previous = child.type
-    return False
-
-def _integer(node):
-    """Read a safe integral window argument without floating-point loss."""
-    if node.type not in ('number', 'unary_expression'):
-        return None
-    try:
-        number = Decimal(_text(node).replace(' ', ''))
-        if (not number.is_finite() or number != number.to_integral_value()
-                or number < -(2**53 - 1) or number > 2**53 - 1):
-            return None
-        return int(number)
-    except InvalidOperation:
-        return None
 
 def analyze_query(source: str, *, max_bytes: int = 200_000) -> QueryAnalysis:
     """Inspect a bounded query and report only proven structural facts."""
-    if not isinstance(source, str):
-        raise TypeError('source must be str')
+    return analyze_queries((source,), max_bytes=max_bytes)[0]
+
+def analyze_queries(sources, *, max_bytes=200_000):
+    """Inspect each source independently, sharing one Acorn process for the call."""
     if max_bytes < 1:
-        raise ValueError('max_bytes must be positive')
-    raw = source.encode('utf-8')
-    if len(raw) > max_bytes:
-        return QueryAnalysis('resource_limit', False, limitations=('source_byte_limit',))
-    root = Parser(_LANGUAGE).parse(raw).root_node
-    if root.has_error:
-        pending = [root]
-        errors = []
-        while pending:
-            node = pending.pop()
-            if node.is_error or node.is_missing:
-                errors.append(_span(node))
-            else:
-                pending.extend(reversed(node.children))
-        return QueryAnalysis('parse_error', False, error_spans=tuple(errors))
+        raise ValueError("max_bytes must be positive")
+    pending = []
+    reports = []
+    for source in sources:
+        if not isinstance(source, str):
+            raise TypeError("source must be str")
+        if len(source.encode("utf-8")) > max_bytes:
+            reports.append(QueryAnalysis("resource_limit", False, limitations=("source_byte_limit",)))
+        else:
+            pending.append((len(reports), source))
+            reports.append(None)
+    if pending:
+        payload = json.dumps([source for _, source in pending]).encode()
+        result = run(["node", str(_BRIDGE)], input=payload, capture_output=True,
+                     timeout=5 * len(pending), check=True)
+        for (index, source), line in zip(pending, result.stdout.splitlines(), strict=True):
+            reports[index] = _analysis(source, line)
+    return tuple(reports)
+
+def _analysis(source, line):
+    """Interpret one independent response and retain offsets relative to that source."""
     try:
-        return _inspect(root)
+        response = json.loads(line, object_hook=freeze_node)
+        if "error" in response:
+            return QueryAnalysis("parse_error", False, error_spans=(Span(*response["error"]),), source=source)
+        if "tree" in response:
+            tree = response["tree"]
+            return replace(_inspect(tree), syntax_tree=tree, source=source)
     except RecursionError:
-        return QueryAnalysis('resource_limit', False, limitations=('analysis_depth_limit',))
+        pass
+    return QueryAnalysis("resource_limit", False, limitations=("analysis_depth_limit",), source=source)
+
+def _inspect_arguments(api, arguments, facts):
+    """Validate the base call and inspect its filters, projections or aggregation pipeline."""
+    if api == 'aggregate':
+        if len(arguments) == 2:
+            options = field_pairs(arguments[1])
+            if (options is None or len(options) != 1 or options[0][0] != 'promoteValues'
+                    or options[0][1].get("value") is not False):
+                facts.limitations.append('unsupported_aggregate_options')
+        if len(arguments) not in (1, 2):
+            facts.limitations.append('requires_literal_pipeline')
+        else:
+            facts.inspect(arguments[0], ())
+    elif api == 'distinct':
+        if (len(arguments) not in (1, 2) or not is_string(arguments[0])
+                or (len(arguments) == 2 and (arguments[1]["type"] != "ObjectExpression"
+                                             or not is_literal(arguments[1])))):
+            facts.limitations.append('requires_literal_distinct_arguments')
+    else:
+        max_args = 2 if api in ('find', 'findOne') else 1
+        if len(arguments) > max_args or any(arg["type"] != "ObjectExpression"
+                                            or not is_literal(arg) for arg in arguments):
+            facts.limitations.append('requires_literal_query_arguments')
+    if api != "aggregate":
+        query_args = arguments[1:] if api == "distinct" else arguments
+        if query_args:
+            facts.expressions(query_args[0], "filter")
+        if len(query_args) > 1:
+            # Find projections also allow special projection operators with their own grammar.
+            facts.expressions(query_args[1], "fields")
+
+def _inspect_cursor(api, modifiers, facts):
+    """Record cursor operations in source order, keeping invalid arguments as limitations."""
+    for method, arguments, call in modifiers:
+        if api != 'find' or method not in ('sort', 'skip', 'limit'):
+            facts.limitations.append('unsupported_cursor_chain')
+            continue
+        facts.commands.append(Command(method, span(call)))
+        if method == 'sort':
+            facts.sorts.append(sort_spec(method, arguments[0] if len(arguments) == 1 else None, call))
+        if len(arguments) != 1:
+            facts.limitations.append('unsupported_cursor_arguments')
+        elif method == 'sort':
+            if arguments[0]["type"] != "ObjectExpression" or not is_literal(arguments[0]):
+                facts.limitations.append('requires_literal_sort')
+        else:
+            value = integer(arguments[0])
+            if value is None or value < 0:
+                facts.limitations.append('unsupported_window_value')
+            else:
+                facts.windows.append(Window(method, value, span(call)))
 
 def _inspect(root):
     """Inspect a direct query expression and its supported call chain."""
-    statements = _children(root)
-    if len(statements) != 1 or statements[0].type != 'expression_statement':
+    statements = root["body"]
+    if len(statements) != 1 or statements[0]["type"] != "ExpressionStatement":
         return QueryAnalysis('parsed', False, limitations=('requires_one_direct_query_expression',))
-    node = _children(statements[0])[0]
-    # Walk backwards through chained calls to reach the collection API.
+    node = statements[0]["expression"]
     chain = []
-    while node.type == 'call_expression':
-        fn = node.child_by_field_name('function')
-        args = node.child_by_field_name('arguments')
-        if fn is None or fn.type != 'member_expression' or args is None:
+    while node["type"] == "CallExpression":
+        fn = node["callee"]
+        if (fn["type"] != "MemberExpression" or fn["computed"] or fn["optional"]
+                or node["optional"] or fn["property"]["type"] != "Identifier"):
             break
-        if any(c.type == 'optional_chain' for c in fn.children + node.children):
-            break
-        prop = fn.child_by_field_name('property')
-        method = _key(prop) if prop else None
-        chain.append((method, args, node))
-        node = fn.child_by_field_name('object')
-    if not chain or node.type != 'member_expression':
+        chain.append((fn["property"]["name"], node["arguments"], node))
+        node = fn["object"]
+    if not chain or node["type"] != "MemberExpression":
         return QueryAnalysis('parsed', False, limitations=('unsupported_query_root',))
-    obj = node.child_by_field_name('object')
-    prop = node.child_by_field_name('property')
-    if obj is None or obj.type != 'identifier' or _text(obj) != 'db' or prop is None:
+    if (node["computed"] or node["optional"] or node["object"].get("name") != "db"
+            or node["property"]["type"] != "Identifier"):
         return QueryAnalysis('parsed', False, limitations=('unsupported_collection_access',))
-    collection = _key(prop)
-    if collection is None or any(c.type == 'optional_chain' for c in node.children):
-        return QueryAnalysis('parsed', False, limitations=('unsupported_collection_access',))
+    collection = node["property"]["name"]
     # Restore source order after tracing the outermost call first.
     chain.reverse()
-    api, args, call = chain[0]
+    api, arguments, call = chain[0]
     if api not in _APIS:
         return QueryAnalysis('parsed', False, collection, limitations=('unsupported_api',))
-    commands = [Command(api, _span(call))]
-    windows = []
-    limitations = []
-    arguments = _children(args)
-    # Inspect literal stages only for aggregation pipelines, and literal query arguments for other APIs.
-    if api == 'aggregate':
-        if len(arguments) != 1 or arguments[0].type != 'array' or _has_hole(arguments[0]):
-            limitations.append('requires_literal_pipeline')
-        else:
-            for stage in _children(arguments[0]):
-                pairs = _pairs(stage)
-                if pairs is None or len(pairs) != 1:
-                    limitations.append('unsupported_stage_shape')
-                    continue
-                name, payload = pairs[0]
-                commands.append(Command(name, _span(stage)))
-                if name not in _STAGES or not _literal(payload):
-                    limitations.append('unsupported_stage_or_argument')
-                if name in ('$limit', '$skip'):
-                    value = _integer(payload)
-                    if value is None or value < (1 if name == '$limit' else 0):
-                        limitations.append('unsupported_window_value')
-                    else:
-                        windows.append(Window(name, value, _span(stage)))
-    else:
-        max_args = 2 if api in ('find', 'findOne') else 1
-        if len(arguments) > max_args or any(arg.type != 'object' or not _literal(arg) for arg in arguments):
-            limitations.append('requires_literal_query_arguments')
-    # Retain only the supported cursor chain methods, and validate their literal arguments.
-    for method, args, call in chain[1:]:
-        arguments = _children(args)
-        if api != 'find' or method not in ('sort', 'skip', 'limit'):
-            limitations.append('unsupported_cursor_chain')
-            continue
-        commands.append(Command(method, _span(call)))
-        if len(arguments) != 1:
-            limitations.append('unsupported_cursor_arguments')
-        elif method == 'sort':
-            if arguments[0].type != 'object' or not _literal(arguments[0]):
-                limitations.append('requires_literal_sort')
-        else:
-            value = _integer(arguments[0])
-            if value is None or value < 0:
-                limitations.append('unsupported_window_value')
-            else:
-                windows.append(Window(method, value, _span(call)))
-    return QueryAnalysis('parsed', not limitations, collection, api, tuple(commands),
-                         tuple(windows), tuple(dict.fromkeys(limitations)))
+    facts = MqlFacts(commands=[Command(api, span(call))])
+    _inspect_arguments(api, arguments, facts)
+    _inspect_cursor(api, chain[1:], facts)
+    return QueryAnalysis('parsed', not facts.limitations, collection, api, tuple(facts.commands),
+                         tuple(facts.windows), tuple(dict.fromkeys(facts.limitations)), operators=tuple(facts.operators),
+                         operators_complete=facts.operators_complete and not facts.limitations, sorts=tuple(facts.sorts),
+                         argument_nodes=tuple((name, args) for name, args, _ in chain))
