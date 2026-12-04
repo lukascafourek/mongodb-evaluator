@@ -39,9 +39,9 @@ def identifiers(folder):
         raise ValueError("Directory and provenance caseId differ")
     return metadata["taskId"], folder.name
 
-def _stored_rows(path):
+def _stored_rows(path, result_format):
     """Parse a saved BasicTests result with the fixture JSON profile."""
-    return parse_result(path.read_text(encoding="utf-8"), shape="rows", format="json")
+    return parse_result(path.read_text(encoding="utf-8"), shape="rows", format=result_format)
 
 def load_case(folder: Path) -> EvaluationCase:
     """Load the BasicTests case configuration and query sources from a folder."""
@@ -65,7 +65,9 @@ class StoredResults:
 
     def results(self, case, reference, student):
         """Read both saved results in reference and student order."""
-        return _stored_rows(self.folder / "ref_result.out"), _stored_rows(self.folder / "stud_result.out")
+        result_format = "ejson" if case.configuration.get("input", {}).get("format") == "extendedJson" else "json"
+        return (_stored_rows(self.folder / "ref_result.out", result_format),
+                _stored_rows(self.folder / "stud_result.out", result_format))
 
 def case_directories():
     """List the BasicTests directories supported by the built-in backend."""

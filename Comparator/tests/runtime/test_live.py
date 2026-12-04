@@ -245,10 +245,17 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(report["source"], "mongodb")
         self.assertEqual([r["caseId"] for r in report["cases"]], list(SUPPORTED_CASES))
         used_containers = set()
+        executed_cases = 0
         for record in report["cases"]:
             source = CASES / record["caseId"]
             with self.subTest(case_id=source.name):
                 self.assertEqual(record["status"], "graded", record.get("error"))
+                expected = read_json(source / "expected.json")
+                self.assertEqual(compare_grade(expected, record["grade"]), [])
+                if expected["verdict"] == "CONFIG_ERROR":
+                    self.assertNotIn("runtime", record)
+                    continue
+                executed_cases += 1
                 evidence = record["runtime"]
                 self.assertRegex(evidence["imageId"], r"^sha256:[0-9a-f]{64}$")
                 self.assertTrue(evidence["sameInitialState"])
@@ -264,8 +271,7 @@ class RuntimeTests(unittest.TestCase):
                         self.assertTrue(evidence["matchesBaseline"])
                     used_containers.add(instance["container"])
                     self.assertEqual(instance["returnedRows"], len(read_json(source / fixture)))
-                self.assertEqual(compare_grade(read_json(source / "expected.json"), record["grade"]), [])
-        self.assertEqual(len(used_containers), 2 if shared else 2 * len(SUPPORTED_CASES))
+        self.assertEqual(len(used_containers), 2 if shared else 2 * executed_cases)
 
 class SandboxTests(unittest.TestCase):
     """Verify that the live runtime enforces the read-only policy and container limits in Docker."""

@@ -6,6 +6,7 @@ from Comparator.evaluation.model import Finding, UnsupportedCase
 from Comparator.values import Kind
 
 _ORDERED = {"defaultOrder": "respect", "paths": {}}
+_EJSON_TAGS = {Kind.INT64: "$numberLong", Kind.OBJECT_ID: "$oid", Kind.DECIMAL128: "$numberDecimal"}
 
 def rows_by_id(rows):
     """Index rows by unique string identifiers suitable for diagnostic paths."""
@@ -48,6 +49,14 @@ def changed_fields(ref, actual, path=()):
     elif signature(ref, path, _ORDERED) != signature(actual, path, _ORDERED):
         yield path, ref, actual
 
+def diagnostic_value(value):
+    """Keep the original value for supported scalar types, or convert to a string for unsupported types."""
+    if value.kind == Kind.DATE:
+        return {"$date": {"$numberLong": str(value.data)}}
+    if value.kind == Kind.STRING:
+        return value.data
+    return {_EJSON_TAGS[value.kind]: str(value.data)}
+
 def field_differences(ref, actual, path, arrays, key, accepted_paths):
     """Classify one changed field under its configured array policy."""
     if any(not name.isidentifier() for name in path):
@@ -63,14 +72,43 @@ def field_differences(ref, actual, path, arrays, key, accepted_paths):
         yield Finding("MISSING_FIELD", field, location)
     elif ref.kind == actual.kind == Kind.ARRAY:
         yield array_difference(field, ref, actual, arrays, key)
-    elif ref.kind == actual.kind == Kind.STRING:
-        yield Finding("WRONG_FIELD_VALUE", field, location, string_values=(ref.data, actual.data))
+    elif ref.kind == actual.kind == Kind.INT32:
+        yield Finding("WRONG_FIELD_VALUE", field, location, diagnostic_values=(ref.data, actual.data))
+    elif (ref.kind == actual.kind == Kind.JSON_NUMBER and
+          all(n == n.to_integral_value() for n in (ref.data, actual.data))):
+        # Compare exact parsed integers. Bound optional JSON evidence before expanding decimal exponents.
+        values = (ref.data, actual.data)
+        evidence = tuple(map(int, values)) if all(-2**63 <= n < 2**63 for n in values) else None
+        yield Finding("WRONG_FIELD_VALUE", field, location, diagnostic_values=evidence)
+    elif (ref.supported and actual.supported and (ref.kind == actual.kind or Kind.STRING in (ref.kind, actual.kind))
+          and all(v.kind in _EJSON_TAGS or v.kind in {Kind.STRING, Kind.DATE} for v in (ref, actual))):
+        yield Finding("WRONG_FIELD_VALUE", field, location,
+                      diagnostic_values=(diagnostic_value(ref), diagnostic_value(actual)))
     elif Kind.NULL in (ref.kind, actual.kind):
         yield Finding("WRONG_FIELD_VALUE", field, location)
     else:
         raise UnsupportedCase("Changed value requires additional comparison rules")
 
-def compare_keyed_rows(reference, student, arrays):
+def relaxed_shape_change(path, ref, actual, projection):
+    """Apply projection rules to a missing field or its parent, returning True if the difference is acceptable."""
+    if Kind.MISSING not in (ref.kind, actual.kind):
+        return False
+    rules = projection["paths"]
+    field = ".".join(path)
+    if any(not name.isidentifier() for name in path):
+        raise UnsupportedCase("Projection difference needs a quoted diagnostic path")
+    if any(name.startswith(field + ".") for name in rules) or rules.get(field, {}).get("requiredFields"):
+        raise UnsupportedCase("A missing parent requires descendant projection checks")
+    parent = rules.get(".".join(path[:-1]), {})
+    if actual.kind == Kind.MISSING and path[-1] in parent.get("requiredFields", ()):
+        return False
+    for end in range(len(path), 0, -1):
+        rule = rules.get(".".join(path[:end]), {})
+        if "mode" in rule:
+            return rule["mode"] == "ignore"
+    return projection["mode"] == "ignore"
+
+def compare_keyed_rows(reference, student, arrays, projection=None):
     """Diagnose differing rows after matching their visible identifiers."""
     left = rows_by_id(reference)
     right = rows_by_id(student)
@@ -80,9 +118,16 @@ def compare_keyed_rows(reference, student, arrays):
     if list(left) != list(right):
         findings.append(Finding("ACCEPTABLE_ORDER_DIFFERENCE"))
     accepted_paths = set()
+    relaxed_fields = set()
     for key, row in left.items():
         for path, ref, actual in changed_fields(row, right[key]):
+            if projection and relaxed_shape_change(path, ref, actual, projection):
+                relaxed_fields.add(".".join(path))
+                continue
             findings.extend(field_differences(ref, actual, path, arrays, key, accepted_paths))
+    if relaxed_fields and not any(issue.code not in {"ACCEPTABLE_ORDER_DIFFERENCE"} for issue in findings):
+        field = next(iter(relaxed_fields)) if len(relaxed_fields) == 1 else None
+        findings.append(Finding("ACCEPTABLE_PROJECTION_DIFFERENCE", field))
     return findings + accepted_array_findings(accepted_paths)
 
 def accepted_array_findings(paths):

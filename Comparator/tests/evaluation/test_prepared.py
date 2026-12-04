@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from hypothesis import given, strategies as st
-from Comparator.evaluation.comparison.rows import compare
+from Comparator.evaluation.comparison.rows import compare, compare_visible_rows
 from Comparator.evaluation.contracts.configuration import ConfigurationError, read_json, resolve
 from Comparator.evaluation.coordinator import evaluate
 from Comparator.evaluation.run_report import run_cases
@@ -49,6 +49,17 @@ class PreparedIntegrationTests(unittest.TestCase):
         codes = [issue.code for issue in compare(ref, rows(reversed_items), arrays)]
         self.assertEqual(codes, [] if items == reversed_items else ["ACCEPTABLE_ARRAY_ORDER_DIFFERENCE"])
         self.assertEqual([issue.code for issue in compare(ref, rows(items + items[:1]), arrays)], ["EXTRA_ARRAY_ITEM"])
+
+    def test_relaxed_projection_still_checks_common_values(self):
+        """A shape mismatch in a nested field is still reported even when the projection is relaxed."""
+        case = basic_tests.load_case(CASES / "TC3_015_nested_mixed_projection_correct")
+        reference = parse_result('[{"id":"one","profile":{"city":"Prague","district":"Old Town"}}]', shape="rows")
+        student = parse_result('[{"id":"one","profile":{"city":"Brno"}}]', shape="rows")
+        provider = SimpleNamespace(results=lambda *args: (reference, student))
+        grade = evaluate(case, provider, basic_tests)
+        self.assertEqual(grade["verdict"], "INCORRECT")
+        self.assertEqual([(issue["code"], issue["field"]) for issue in grade["issues"]],
+                         [("WRONG_FIELD_VALUE", "profile.city")])
 
     def test_nested_double_underscore_field(self):
         """MongoDB-style nested fields with double underscores are preserved and compared."""
@@ -123,7 +134,7 @@ class PreparedIntegrationTests(unittest.TestCase):
         """Check that every supported case has a stored expected grade and that the evaluation matches it."""
         with (BASIC / "prototype_selection.csv").open(encoding="utf-8") as selection:
             required = {r["case_id"] for r in csv.DictReader(selection)}
-        self.assertEqual(len(SUPPORTED_CASES), len(set(SUPPORTED_CASES)))
+        self.assertEqual(SUPPORTED_CASES, tuple(sorted(set(SUPPORTED_CASES))))
         for case_id in SUPPORTED_CASES:
             with self.subTest(case=case_id):
                 self.assertIn(case_id, required)
@@ -167,6 +178,7 @@ class PreparedIntegrationTests(unittest.TestCase):
         """Reuse the same configuration error verdict for every case with an invalid comparison.json file."""
         cases = ("TC3_037_contradictory_command_policy", "TC3_045_negative_numeric_tolerance_config",
                  "TC4_028_negative_required_limit", "TC4_029_invalid_sort_direction",
+                 "TC4_030_unknown_projection_mode", "TC5_056_config_error_precedes_wrong_document",
                  "TC5_004_contradictory_effective_commands", "TC5_005_unknown_projection_mode",
                  "TC5_012_negative_double_tolerance")
         folders = [CASES / name for name in cases]
@@ -197,7 +209,7 @@ class PreparedIntegrationTests(unittest.TestCase):
             self.assertEqual(grade, read_json(report_path)["cases"][0]["grade"])
             self.assertEqual((grade["verdict"], grade["weight"]), ("CONFIG_ERROR", None))
             self.assertEqual(grade["issues"][0]["code"], "INVALID_COMPARISON_CONFIG")
-            path.write_text('{"projection": {"mode": "ignore"}}', encoding="utf-8")
+            path.write_text('{"projection": {"allowFlattenedNestedObjects": true}}', encoding="utf-8")
             with patch.object(basic_tests, "session") as session:
                 report = run_cases([folder], "single", live=True)
                 session.assert_not_called()
@@ -288,6 +300,24 @@ class PreparedIntegrationTests(unittest.TestCase):
             with self.subTest(a=a, b=b), self.assertRaises(UnsupportedCase):
                 compare_values(a, b)
 
+    def test_ignored_projection_needs_visible_identity(self):
+        """Reject a case with no common visible fields when the projection is ignored."""
+
+        def rows(values):
+            """Parse a single document with an array of values into a typed row occurrence for comparison."""
+            return parse_result(json.dumps(values), shape="rows").occurrences
+
+        for reference, student in [([{"x": 1}], [{"y": 1}]), ([{"a.b": 1}], [{"a": {"b": 1}}]),]:
+            with self.subTest(reference=reference, student=student):
+                finding, = compare_visible_rows(rows(reference), rows(student))
+                self.assertEqual(finding.code, "NO_COMMON_VISIBLE_FIELDS")
+        for reference, student in [([{"id": 1}, {"id": 2}], [{"id": 1}, {"id": 3}, {"id": 4}]),
+                                   ([{"id": "a", "x": 1}, {"id": "b"}], [{"id": "a"}, {"id": "b", "x": 2}]),
+                                   ([{"x": 1, "id": "a"}, {"x": 1, "id": "b"}], [{"x": 1}, {"x": 1}]),
+                                   ([{"id": "a", "score": 1}], [{"id": "a", "score": 2}]),]:
+            with self.subTest(reference=reference, student=student), self.assertRaises(UnsupportedCase):
+                compare_visible_rows(rows(reference), rows(student))
+
     def test_short_result_and_ambiguous_projection(self):
         """Require evidence of subset membership and unambiguous projection matches."""
 
@@ -311,7 +341,7 @@ class PreparedIntegrationTests(unittest.TestCase):
             shutil.copytree(TC01, folder)
             path = folder / "comparison.json"
             config = read_json(path)
-            config["projection"]["mode"] = "ignore"
+            config["projection"]["allowFlattenedNestedObjects"] = True
             path.write_text(json.dumps(config), encoding="utf-8")
             with self.assertRaises(UnsupportedCase):
                 evaluate_prepared(folder)

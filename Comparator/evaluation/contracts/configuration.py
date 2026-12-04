@@ -73,7 +73,7 @@ def validate_task_config(value, definition):
             if parts[0] == "computedFields" and len(parts) == 3:
                 reference = value["computedFields"][parts[1]].get("referenceField")
                 field = reference if isinstance(reference, str) else None
-        elif parts and parts[0] in {"window", "order"}:
+        elif parts and parts[0] in {"window", "order", "projection"}:
             # Older fixtures use field for these configuration paths.
             field = path
         raise ConfigurationError(exc.message, code=code, path=path, field=field) from exc

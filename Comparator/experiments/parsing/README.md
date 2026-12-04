@@ -10,8 +10,8 @@ Requires Bash, Docker with Buildx, and internet access for the toolchain, depend
 
 | Experiment | Inputs and measurement |
 | --- | --- |
-| Tree-sitter and Acorn | Compare query facts for 392 inputs and BSON commands for the 100 supported inputs. |
-| MQL operand roles | Compare facts and command bytes before and after the role change for the same 100 supported inputs. |
+| Tree-sitter and Acorn | Compare query facts for 392 inputs and BSON commands for the 100 queries from the initial 50 grading cases. |
+| MQL operand roles | Compare facts and command bytes before and after the role change for the same 100 queries. |
 | Syntax and operators | Compare Omni and esquery on the fixture corpus, inspect UCAST predicates and test agg-ast on aggregation stages. |
 | BSON | Compare shell parsing on query arguments and edge cases, check typed rows and byte limits, and measure the historical translator. |
 | MongoDB | Check stored numeric types, field order and compound sort priority with mongosh and MongoDB 7.0.28. |
