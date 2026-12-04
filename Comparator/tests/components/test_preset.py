@@ -1,6 +1,6 @@
 """Tests for resolving task overrides against grading presets."""
 import unittest
-from Comparator.evaluation.contracts.configuration import read_json, resolve
+from Comparator.evaluation.contracts.configuration import ConfigurationError, read_json, resolve
 from Comparator.tests.components.component_helper import case_folders
 
 class PresetResolutionTests(unittest.TestCase):
@@ -35,3 +35,29 @@ class PresetResolutionTests(unittest.TestCase):
         self.assertNotIn("test-only", second.settings["policy"]["requiredCommands"])
         self.assertEqual(preset, read_json(folder / "preset.json"))
         self.assertEqual(override, read_json(folder / "override.json"))
+
+    def test_explicit_and_inherited_settings(self):
+        """Distinguish between explicitly set and inherited settings in the resolved configuration."""
+        resolved = resolve("F1", {"order": {"mode": "ignore"}})
+        self.assertEqual(resolved.origins["order", "mode"], "task")
+        self.assertEqual(resolved.origins["order", "fields"], "preset")
+        self.assertEqual(resolved.origins["taskId",], "case")
+        self.assertEqual(resolved.origins["preset",], "legacyDefault")
+
+    def test_nonfinite_tolerances_are_invalid(self):
+        """Reject a configuration with non-finite numeric tolerances."""
+        for value in (float("inf"), float("-inf"), float("nan")):
+            with self.subTest(value=value), self.assertRaises(ConfigurationError) as error:
+                resolve("F1", {"numeric": {"double": {"absoluteTolerance": value}}})
+            self.assertEqual(error.exception.code, "INVALID_NUMERIC_TOLERANCE")
+            self.assertEqual(error.exception.path, "numeric.double.absoluteTolerance")
+
+    def test_invalid_configuration(self):
+        """Reject a configuration with an invalid field value or an unknown override key."""
+        with self.assertRaises(ConfigurationError):
+            resolve("F1", {"projection": {"mode": "typo"}})
+        for override in [{"taskId": "F2"}, {"order": {"mode": "byFields", "fields": []}},
+                         {"policy": {"requiredCommands": ["find"], "forbiddenCommands": ["find"]}},
+                         {"scoring": {"weights": {"UNKNOWN_ISSUE": 0.5}}}]:
+            with self.subTest(override=override), self.assertRaises(ValueError):
+                resolve("F1", override)

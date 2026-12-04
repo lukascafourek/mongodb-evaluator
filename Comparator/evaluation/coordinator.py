@@ -1,5 +1,4 @@
 """Coordinate evaluation independently of case storage and MongoDB execution."""
-from dataclasses import replace
 from typing import Protocol
 from Comparator.evaluation.comparison.fields import compare_keyed_rows
 from Comparator.evaluation.comparison.rows import compare, compare_visible_rows
@@ -40,7 +39,10 @@ def evaluate_resolved(case, provider, dialect, config):
     else:
         reference, student = inspect_pair(case.reference, case.student)
     ref_rows, stud_rows = provider.results(case, reference, student)
-    return grade_rows(case.task_id, case.case_id, config, reference, student, ref_rows, stud_rows)
+    try:
+        return grade_rows(case.task_id, case.case_id, config, reference, student, ref_rows, stud_rows)
+    except ConfigurationError as exc:
+        return configuration_grade(case.task_id, case.case_id, exc)
 
 def check_support(config, supported_commands):
     """Raise UnsupportedCase if the configuration is not supported by this evaluation implementation."""
@@ -110,10 +112,5 @@ def grade_rows(task_id, case_id, config, reference, student, ref_rows, stud_rows
                 raise UnsupportedCase(f"Cannot establish structural presence of {command}")
             if present != expected:
                 findings.append(Finding(issue, command=command))
-    default = config["fieldDefaults"]["regularField"]["missingWeight"]
-    missing_weight = config["scoring"]["weights"].get("MISSING_FIELD", default)
-    for index, finding in enumerate(findings):
-        if finding.code == "MISSING_FIELD":
-            local = config["regularFields"].get(finding.field, {})
-            findings[index] = replace(finding, weight_override=local.get("missingWeight", missing_weight))
-    return fixture_grade(task_id, case_id, findings, config["scoring"])
+    return fixture_grade(task_id, case_id, findings, config["scoring"],
+                         regular_fields=config["regularFields"], field_defaults=config["fieldDefaults"])

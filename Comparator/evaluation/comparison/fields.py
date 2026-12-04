@@ -1,9 +1,10 @@
 """Field diagnostics inside documents paired by a visible identifier."""
-from collections import Counter
+from collections import Counter, defaultdict
 import re
 from Comparator.evaluation.comparison.matching import array_changes, signature
 from Comparator.evaluation.model import Finding, UnsupportedCase
 from Comparator.values import Kind
+from Comparator.evaluation.contracts.configuration import ConfigurationError
 
 _ORDERED = {"defaultOrder": "respect", "paths": {}}
 _EJSON_TAGS = {Kind.INT64: "$numberLong", Kind.OBJECT_ID: "$oid", Kind.DECIMAL128: "$numberDecimal"}
@@ -108,8 +109,28 @@ def relaxed_shape_change(path, ref, actual, projection):
             return rule["mode"] == "ignore"
     return projection["mode"] == "ignore"
 
+def validate_required_fields(reference, rules):
+    """Check that the reference can demonstrate every explicitly required field."""
+    for parent, rule in rules.items():
+        for name in rule.get("requiredFields", ()):
+            path = (*parent.split("."), name)
+            for row in reference:
+                value = row
+                for part in path:
+                    if value.kind != Kind.DOCUMENT:
+                        break
+                    value = value.field(part)
+                else:
+                    if value.kind != Kind.MISSING:
+                        continue
+                field = ".".join(path)
+                raise ConfigurationError(f"Reference result lacks required field '{field}'",
+                                         code="INVALID_REFERENCE_OUTPUT", field=field)
+
 def compare_keyed_rows(reference, student, arrays, projection=None):
     """Diagnose differing rows after matching their visible identifiers."""
+    if projection:
+        validate_required_fields(reference, projection["paths"])
     left = rows_by_id(reference)
     right = rows_by_id(student)
     if left.keys() != right.keys():
@@ -119,12 +140,22 @@ def compare_keyed_rows(reference, student, arrays, projection=None):
         findings.append(Finding("ACCEPTABLE_ORDER_DIFFERENCE"))
     accepted_paths = set()
     relaxed_fields = set()
+    omissions = defaultdict(list)
     for key, row in left.items():
         for path, ref, actual in changed_fields(row, right[key]):
             if projection and relaxed_shape_change(path, ref, actual, projection):
                 relaxed_fields.add(".".join(path))
                 continue
-            findings.extend(field_differences(ref, actual, path, arrays, key, accepted_paths))
+            for finding in field_differences(ref, actual, path, arrays, key, accepted_paths):
+                if finding.code == "MISSING_FIELD":
+                    omissions[finding.field].append(finding)
+                else:
+                    findings.append(finding)
+    for field, occurrences in omissions.items():
+        if len(occurrences) == len(left) and len(left) > 1:
+            findings.append(Finding("MISSING_FIELD", field, f"$[*].{field}", affected_ids=tuple(left)))
+        else:
+            findings.extend(occurrences)
     if relaxed_fields and not any(issue.code not in {"ACCEPTABLE_ORDER_DIFFERENCE"} for issue in findings):
         field = next(iter(relaxed_fields)) if len(relaxed_fields) == 1 else None
         findings.append(Finding("ACCEPTABLE_PROJECTION_DIFFERENCE", field))

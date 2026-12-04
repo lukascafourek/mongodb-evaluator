@@ -20,13 +20,16 @@ MESSAGES = {"ACCEPTABLE_ARRAY_ORDER_DIFFERENCE": "The elements at {path} are in 
             "WRONG_DOCUMENT_SET": "The returned rows identify different documents. Check the filter.",
             "WRONG_FIELD_VALUE": "Check the value returned at {path}.",}
 
-def fixture_grade(task_id, case_id, findings, scoring):
+def fixture_grade(task_id, case_id, findings, scoring, *, regular_fields, field_defaults):
     """Combine the findings and scoring rules to produce a grade for the fixture."""
-    weights = {**issue_weights(), **scoring["weights"]}
+    weights = {**issue_weights(), "MISSING_FIELD": field_defaults["regularField"]["missingWeight"],
+               **scoring["weights"]}
     issues = []
     coefficients = [Decimal(1)]
     for finding in findings:
         raw_weight = weights[finding.code] if finding.weight_override is None else finding.weight_override
+        if finding.code == "MISSING_FIELD":
+            raw_weight = regular_fields.get(finding.field, {}).get("missingWeight", raw_weight)
         weight = None if raw_weight == "null" else Decimal(str(raw_weight))
         issue = {"code": finding.code, "weight": None if weight is None else float(weight)}
         if finding.field is not None:

@@ -46,6 +46,11 @@ class SelectedFixtureParserTests(unittest.TestCase):
             for role in ('ref', 'student'):
                 with self.subTest(case=row['case_id'], role=role):
                     report = analyze_query((directory / f'{role}_query.mongodb.js').read_text())
+                    if role == 'student' and row['acceptance_mode'] != 'invalid_output_contract':
+                        policy = json.loads((directory / 'comparison.json').read_text()).get('policy', {})
+                        for command in policy.get('requiredCommands', []) + policy.get('forbiddenCommands', []):
+                            with self.subTest(command=command):
+                                self.assertIsNotNone(report.command_presence(command))
                     expected = QUERY_EXCEPTIONS.get((row['case_id'], role))
                     self.assertEqual(report.parse_status, expected[0] if expected else 'parsed')
                     if report.parse_status == "parse_error":
@@ -78,21 +83,6 @@ class SelectedFixtureParserTests(unittest.TestCase):
         self.assertIs(comment.command_presence("$sum"), True)
         sort, = reports["TC24_A3_correct_reference_tie_breaker_ignored"].sorts
         self.assertEqual(sort.fields, (("passedCount", -1), ("title", -1)))
-
-    def test_selected_command_policies_have_structural_evidence(self):
-        """Additional fixtures must not need unknown command-presence facts."""
-        with (BASIC / 'prototype_selection.csv').open() as stream:
-            rows = list(csv.DictReader(stream))
-        for row in rows:
-            if row['acceptance_mode'] == 'invalid_output_contract':
-                continue  # Rejecting invalid output is not a command-presence fact.
-            directory = BASIC / 'cases' / row['case_id']
-            config = json.loads((directory / 'comparison.json').read_text())
-            policy = config.get('policy', {})
-            report = analyze_query((directory / 'student_query.mongodb.js').read_text())
-            for command in policy.get('requiredCommands', []) + policy.get('forbiddenCommands', []):
-                with self.subTest(case=row['case_id'], command=command):
-                    self.assertIsNotNone(report.command_presence(command))
 
 if __name__ == '__main__':
     unittest.main()

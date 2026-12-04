@@ -31,6 +31,11 @@ from Comparator.runtime.live import MongoResults, QUERY_TIMEOUT_SECONDS, live_pa
 CASES = Path(__file__).resolve().parents[2] / "BasicTests/cases"
 TC01 = CASES / "TC01_F1_correct_exact_reference_shape"
 
+@contextmanager
+def fake_instance(image, seed):
+    """Provide a stand-in database handle for the live runtime that returns a fixed image ID."""
+    yield SeededInstance("container", object(), "resolved-image")
+
 def run_live(evidence):
     """Exercise the live runtime with a single test case and return the evaluation report."""
     with live_pair() as pair:
@@ -191,13 +196,7 @@ class RuntimeTests(unittest.TestCase):
         """Reject a batch run when the reference and student instances drift in the same way from the initial state."""
         state = {"students": {"documents": 40, "dataSha256": "initial"}, "subjects": {"documents": 20}}
         drift = {**state, "students": {"documents": 40, "dataSha256": "changed"}}
-
-        @contextmanager
-        def instance(image, seed):
-            """Yield a stand-in database handle for the runtime lifecycle check."""
-            yield SeededInstance("container", object(), "resolved-image")
-
-        with (patch("Comparator.runtime.live.seeded_instance", side_effect=instance) as start,
+        with (patch("Comparator.runtime.live.seeded_instance", side_effect=fake_instance) as start,
               patch("Comparator.runtime.live.database_state", side_effect=[state, state, drift, drift]),
               patch("Comparator.runtime.live.query_rows") as execute):
             report = run_cases([TC01], "batch", live=True, shared=True)
@@ -338,16 +337,10 @@ class SandboxTests(unittest.TestCase):
         """Retain the error status and runtime report when the student query fails to produce a result."""
         state = {"students": {"documents": 40}, "subjects": {"documents": 20}}
         rows = parse_result('[{"id":1}]', shape="rows")
-
-        @contextmanager
-        def instance(image, seed):
-            """Yield a stand-in database handle for the runtime lifecycle check."""
-            yield SeededInstance("container", object(), "same-image")
-
         for failure, status in ((UnsupportedCase("Result exceeds row limit"), "unsupported"),
                                 (ExecutionTimeout("Test timeout", code=50), "error")):
             with (self.subTest(failure=failure),
-                  patch("Comparator.runtime.live.seeded_instance", side_effect=instance),
+                  patch("Comparator.runtime.live.seeded_instance", side_effect=fake_instance),
                   patch("Comparator.runtime.live.database_state", return_value=state),
                   patch("Comparator.runtime.live.query_rows", side_effect=[rows, failure])):
                 report = run_cases([TC01], "batch", live=True, shared=True)
