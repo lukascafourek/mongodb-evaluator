@@ -269,7 +269,13 @@ class RuntimeTests(unittest.TestCase):
                         self.assertEqual(instance["initialState"], initial["initialState"])
                         self.assertTrue(evidence["matchesBaseline"])
                     used_containers.add(instance["container"])
-                    self.assertEqual(instance["returnedRows"], len(read_json(source / fixture)))
+                    result = read_json(source / fixture)
+                    if isinstance(result, list):
+                        self.assertEqual(instance["returnedRows"], len(result))
+                    elif isinstance(result, dict) or result is None:
+                        self.assertEqual(instance["returnedRows"], int(result is not None))
+                    else:
+                        self.assertEqual(instance["returnedCount"], result)
         self.assertEqual(len(used_containers), 2 if shared else 2 * executed_cases)
 
 class SandboxTests(unittest.TestCase):

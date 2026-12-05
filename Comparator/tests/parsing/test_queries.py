@@ -29,6 +29,13 @@ class QueryParserTests(unittest.TestCase):
                 self.assertIs(r.command_presence(api), True)
                 self.assertFalse(r.lineage_complete)
 
+    def test_single_document_limit_must_be_final(self):
+        """A single-document limit is only valid if it is the last stage of a pipeline."""
+        group = '{$group:{_id:"$course"}}'
+        sources = ('db.c.aggregate([' + group + ',{$limit:1}])', 'db.c.aggregate([{$limit:1},' + group + '])',
+                   'db.c.aggregate([{$skip:1},{$limit:1}])')
+        self.assertEqual([query.final_single_limit for query in analyze_queries(sources)], [True, False, False])
+
     def test_command_policy_uses_stages_not_text(self):
         """Ignore operator names inside comments, strings, and expressions."""
         r = analyze_query('/* $group */ db.c.aggregate([{$match:{x:"$group", y:/group/}},{$project:{z:"$sort"}}]);')

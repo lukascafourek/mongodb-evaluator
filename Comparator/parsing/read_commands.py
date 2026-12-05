@@ -1,4 +1,4 @@
-"""Translate a fully inspected find or aggregate into a ReadCommand with BSON arguments."""
+"""Translate a fully inspected read query into a ReadCommand with BSON arguments."""
 from dataclasses import dataclass
 from decimal import DecimalException
 import re
@@ -7,6 +7,7 @@ from bson.errors import BSONError
 from bson.regex import Regex
 from Comparator.parsing.ast_nodes import integer, is_number, field_pairs, is_string
 
+READ_METHODS = frozenset({"find", "findOne", "aggregate", "countDocuments"})
 READ_STAGES = frozenset({"$match", "$project", "$addFields", "$sort", "$skip", "$limit",
                          "$group", "$unwind", "$set", "$count", "$lookup"})
 _NUMERIC_TAGS = {"NumberInt": "$numberInt", "NumberLong": "$numberLong", "NumberDecimal": "$numberDecimal"}
@@ -91,8 +92,8 @@ def supported_pipeline(analysis):
 
 def read_command(source, analysis):
     """Return a ReadCommand for a fully inspected find or aggregate, or raise ValueError."""
-    if len(source.encode()) > 200_000 or not analysis.structural_complete or analysis.api not in {"find", "aggregate"}:
-        raise ValueError("Live execution requires one fully inspected find or aggregate")
+    if len(source.encode()) > 200_000 or not analysis.structural_complete or analysis.api not in READ_METHODS:
+        raise ValueError("Live execution requires one fully inspected read query")
     if analysis.syntax_tree is None or analysis.source != source:
         raise ValueError("Live source differs from the inspected query")
     if analysis.api == "aggregate" and not supported_pipeline(analysis):

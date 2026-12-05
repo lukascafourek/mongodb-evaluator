@@ -1,4 +1,7 @@
 {
+  "input": {
+    "format": "extendedJson"
+  },
   "projection": {
     "mode": "exactReferenceShape"
   },

@@ -11,7 +11,7 @@ class Finding:
     command: str | None = None
     expected_count: int | None = None
     actual_count: int | None = None
-    diagnostic_values: tuple[str | int | dict, str | int | dict] | None = None
+    diagnostic_values: tuple[str | int | float | dict, str | int | float | dict] | None = None
     affected_ids: tuple[str, ...] = ()
     weight_override: float | None = None
 

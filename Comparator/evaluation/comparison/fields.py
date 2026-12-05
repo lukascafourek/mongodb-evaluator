@@ -1,5 +1,7 @@
 """Field diagnostics inside documents paired by a visible identifier."""
 from collections import Counter, defaultdict
+from decimal import Decimal, DecimalException, Inexact, localcontext
+from math import isclose, isfinite
 import re
 from Comparator.evaluation.comparison.matching import array_changes, signature
 from Comparator.evaluation.model import Finding, UnsupportedCase
@@ -19,12 +21,11 @@ def rows_by_id(rows):
         indexed[key.data] = row
     return indexed
 
-def array_difference(field, ref, actual, arrays, key):
-    """Classify a supported scalar-array mismatch under its path-specific policy."""
-    if any(v.kind in {Kind.ARRAY, Kind.DOCUMENT} for v in (*ref.data, *actual.data)):
-        raise UnsupportedCase("Changed array contains nested values")
-    expected = Counter((v.kind, v.data) for v in ref.data)
-    observed = Counter((v.kind, v.data) for v in actual.data)
+def array_difference(path, ref, actual, arrays, location):
+    """Compare two arrays of the same length and element type, returning a single finding for the whole array."""
+    field = ".".join(path)
+    expected = Counter(signature(v, path, arrays) for v in ref.data)
+    observed = Counter(signature(v, path, arrays) for v in actual.data)
     rule = arrays["paths"].get(field, {})
     order = rule.get("order", arrays["defaultOrder"])
     completeness = rule.get("completeness", arrays.get("defaultCompleteness", "exact"))
@@ -32,12 +33,14 @@ def array_difference(field, ref, actual, arrays, key):
         code = "ARRAY_ORDER_MISMATCH"
     elif expected < observed and order == "ignore":
         code = "EXTRA_ARRAY_ITEM"
-    elif observed < expected and order == "ignore" and completeness == "exact":
+    elif observed < expected and order == "ignore" and completeness in {"exact", "allowSubsetAsPartial"}:
         code = "NESTED_ARRAY_TRUNCATED"
     else:
         raise UnsupportedCase("Array differences require additional comparison rules")
     weight = rule.get("extraWeight") if code == "EXTRA_ARRAY_ITEM" else None
-    return Finding(code, field, f"$[id={key}].{field}", weight_override=weight)
+    if code == "NESTED_ARRAY_TRUNCATED" and completeness == "allowSubsetAsPartial":
+        weight = rule.get("subsetWeight")
+    return Finding(code, field, location, weight_override=weight)
 
 def changed_fields(ref, actual, path=()):
     """Yield changed field pairs in path order, keeping arrays as whole grading units."""
@@ -58,7 +61,43 @@ def diagnostic_value(value):
         return value.data
     return {_EJSON_TAGS[value.kind]: str(value.data)}
 
-def field_differences(ref, actual, path, arrays, key, accepted_paths):
+def numeric_evidence(value):
+    """Keep the original value for supported numeric types, or convert to a float for unsupported types."""
+    if isinstance(value, Decimal):
+        if value == value.to_integral_value() and -2**63 <= value < 2**63:
+            return int(value)
+        number = float(value)
+        return number if isfinite(number) and Decimal(str(number)) == value else None
+    return value
+
+def computed_difference(ref, actual, rule, field, location):
+    """Compare two computed values, yielding a single finding if they differ beyond the configured tolerance."""
+    if ref.kind != actual.kind or ref.kind not in {Kind.JSON_NUMBER, Kind.INT32, Kind.INT64, Kind.DOUBLE}:
+        raise UnsupportedCase("Computed field requires comparable numeric values")
+    if not ref.supported or not actual.supported:
+        raise UnsupportedCase("Non-finite computed value")
+    tolerance = rule.get("numericTolerance", 0) if rule["role"] == "avg" else 0
+    if ref.data == actual.data:
+        return
+    if tolerance and ref.kind in {Kind.DOUBLE, Kind.JSON_NUMBER}:
+        if ref.kind == Kind.DOUBLE:
+            within = isclose(ref.data, actual.data, abs_tol=tolerance, rel_tol=0)
+        else:
+            # Do not let decimal context rounding turn an outside value into a boundary match.
+            try:
+                with localcontext() as context:
+                    context.prec = max(context.prec, len(ref.data.as_tuple().digits),
+                                       len(actual.data.as_tuple().digits)) + 1
+                    context.traps[Inexact] = True
+                    within = abs(ref.data - actual.data) <= Decimal(str(tolerance))
+            except DecimalException as exc:
+                raise UnsupportedCase("Cannot establish the exact numeric difference") from exc
+        if within:
+            return
+    evidence = tuple(numeric_evidence(value.data) for value in (ref, actual))
+    yield Finding("WRONG_COMPUTED_VALUE", field, location, diagnostic_values=evidence if None not in evidence else None)
+
+def field_differences(ref, actual, path, arrays, root, accepted_paths, double):
     """Classify one changed field under its configured array policy."""
     if any(not name.isidentifier() for name in path):
         raise UnsupportedCase("Field difference needs a quoted diagnostic path")
@@ -66,13 +105,19 @@ def field_differences(ref, actual, path, arrays, key, accepted_paths):
         accepted_paths.update(array_changes(ref, actual, path, arrays))
         return
     field = ".".join(path)
-    location = f"$[id={key}].{field}"
-    if ref.kind == Kind.MISSING:
+    location = f"{root}.{field}"
+    if ref.kind == actual.kind == Kind.DOUBLE and ref.supported and actual.supported:
+        if not isclose(ref.data, actual.data, abs_tol=double.get("absoluteTolerance", 0),
+                       rel_tol=double.get("relativeTolerance", 0)):
+            yield Finding("WRONG_FIELD_VALUE", field, location)
+    elif ref.kind == actual.kind == Kind.JSON_NUMBER and any(double.values()):
+        raise UnsupportedCase("Double tolerance requires numeric type evidence")
+    elif ref.kind == Kind.MISSING:
         yield Finding("EXTRA_FIELD", field, location)
     elif actual.kind == Kind.MISSING:
         yield Finding("MISSING_FIELD", field, location)
     elif ref.kind == actual.kind == Kind.ARRAY:
-        yield array_difference(field, ref, actual, arrays, key)
+        yield array_difference(path, ref, actual, arrays, location)
     elif ref.kind == actual.kind == Kind.INT32:
         yield Finding("WRONG_FIELD_VALUE", field, location, diagnostic_values=(ref.data, actual.data))
     elif (ref.kind == actual.kind == Kind.JSON_NUMBER and
@@ -127,8 +172,18 @@ def validate_required_fields(reference, rules):
                 raise ConfigurationError(f"Reference result lacks required field '{field}'",
                                          code="INVALID_REFERENCE_OUTPUT", field=field)
 
-def compare_keyed_rows(reference, student, arrays, projection=None):
+def compare_single_document(reference, student, arrays):
+    """Compare two documents, returning a list of findings for each changed field."""
+    findings = []
+    accepted_paths = set()
+    for path, ref, actual in changed_fields(reference, student):
+        findings.extend(field_differences(ref, actual, path, arrays, "$", accepted_paths, {}))
+    return findings + accepted_array_findings(accepted_paths)
+
+def compare_keyed_rows(reference, student, arrays, projection=None, computed=None, double=None):
     """Diagnose differing rows after matching their visible identifiers."""
+    computed = computed or {}
+    double = double or {}
     if projection:
         validate_required_fields(reference, projection["paths"])
     left = rows_by_id(reference)
@@ -142,11 +197,16 @@ def compare_keyed_rows(reference, student, arrays, projection=None):
     relaxed_fields = set()
     omissions = defaultdict(list)
     for key, row in left.items():
+        for name, rule in computed.items():
+            findings.extend(computed_difference(row.field(name), right[key].field(name), rule,
+                                                name, f"$[id={key}].{name}"))
         for path, ref, actual in changed_fields(row, right[key]):
+            if path[0] in computed:
+                continue
             if projection and relaxed_shape_change(path, ref, actual, projection):
                 relaxed_fields.add(".".join(path))
                 continue
-            for finding in field_differences(ref, actual, path, arrays, key, accepted_paths):
+            for finding in field_differences(ref, actual, path, arrays, f"$[id={key}]", accepted_paths, double):
                 if finding.code == "MISSING_FIELD":
                     omissions[finding.field].append(finding)
                 else:

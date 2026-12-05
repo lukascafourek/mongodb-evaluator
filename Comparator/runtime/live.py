@@ -2,13 +2,13 @@
 import hashlib
 import json
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from deepdiff import DeepDiff
 from pymongo import timeout
 from Comparator.evaluation.model import UnsupportedCase
-from Comparator.parsing.read_commands import read_command
-from Comparator.parsing.results import ResultLimitError, parse_bson_rows
+from Comparator.parsing.read_commands import READ_METHODS, read_command
+from Comparator.parsing.results import ResultLimitError, parse_bson_rows, parse_result
 from Comparator.runtime.mongodb import IMAGE, SeededInstance, database_state, seeded_instance
 
 SEED = (Path(__file__).resolve().parents[1] / "BasicTests/dataset" / "prague_course_dataset_en_ascii.mongodb.js")
@@ -16,16 +16,22 @@ QUERY_TIMEOUT_SECONDS = 8
 
 def query_rows(db, command):
     """Run a single query against a seeded database and return its rows."""
-    if command.method not in {"find", "aggregate"}:
+    if command.method not in READ_METHODS:
         raise UnsupportedCase("Unsupported live read method")
-    if (command.method == "aggregate" and command.modifiers
+    if (command.method != "find" and command.modifiers
             or any(method not in {"sort", "skip", "limit"} for method, _ in command.modifiers)):
         raise UnsupportedCase("Unsupported live cursor modifiers")
     coll = db[command.collection]
     # The timeout context manager is used to limit the execution time of the query to avoid long-running operations.
     with timeout(QUERY_TIMEOUT_SECONDS):
-        if command.method == "find":
+        if command.method == "countDocuments":
+            query_filter = command.arguments[0] if command.arguments else {}
+            count = coll.count_documents(query_filter, allowDiskUse=False)
+            return parse_result(str(count), shape="scalar")
+        if command.method in {"find", "findOne"}:
             cursor = coll.find(*command.arguments).allow_disk_use(False)
+            if command.method == "findOne":
+                cursor = cursor.limit(1)
             for method, value in command.modifiers:
                 if method == "sort":
                     cursor = cursor.sort(list(value.items()))
@@ -37,7 +43,8 @@ def query_rows(db, command):
             cursor = coll.aggregate(command.arguments[0], allowDiskUse=False)
         with cursor:
             try:
-                return parse_bson_rows(cursor)
+                result = parse_bson_rows(cursor)
+                return replace(result, shape="document") if command.method == "findOne" else result
             except ResultLimitError as exc:
                 raise UnsupportedCase(str(exc)) from exc
 
@@ -98,7 +105,11 @@ class MongoResults:
         sides = []
         for side, command in zip(("reference", "student"), commands):
             rows = query_rows(self.pair.instances[side].database, command)
-            self.evidence["instances"][side]["returnedRows"] = len(rows.occurrences)
+            instance = self.evidence["instances"][side]
+            if rows.shape == "scalar":
+                instance["returnedCount"] = int(rows.scalar.data)
+            else:
+                instance["returnedRows"] = len(rows.occurrences)
             sides.append(rows)
         return sides[0], sides[1]
 

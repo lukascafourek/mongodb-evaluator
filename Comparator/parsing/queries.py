@@ -33,6 +33,15 @@ class QueryAnalysis:
     source: str | None = field(default=None, repr=False, compare=False)
     argument_nodes: tuple = field(default=(), repr=False, compare=False)
 
+    @property
+    def final_single_limit(self) -> bool:
+        """Whether the query ends with a single limit of 1, which is a common pattern for findOne."""
+        if len(self.windows) != 1 or not self.commands:
+            return False
+        window, = self.windows
+        return (window.name in {"limit", "$limit"} and window.value == 1
+                and self.commands[-1].span == window.span)
+
     def command_presence(self, name: str) -> bool | None:
         """Tri-state structural fact. None must never be treated as absence."""
         if self.parse_status != 'parsed':

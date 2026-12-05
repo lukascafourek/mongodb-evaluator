@@ -17,8 +17,11 @@ MESSAGES = {"ACCEPTABLE_ARRAY_ORDER_DIFFERENCE": "The elements at {path} are in 
             "NESTED_ARRAY_TRUNCATED": "Include all required array occurrences at {path}.",
             "NO_COMMON_VISIBLE_FIELDS": "The results share no visible fields that identify matching documents.",
             "REQUIRED_COMMAND_MISSING": "Use the required command '{command}' in your query.",
+            "RESULT_SHAPE_MISMATCH": "Return the result in the required shape.",
+            "WRONG_COMPUTED_VALUE": "Check the computed value returned at {path}.",
             "WRONG_DOCUMENT_SET": "The returned rows identify different documents. Check the filter.",
-            "WRONG_FIELD_VALUE": "Check the value returned at {path}.",}
+            "WRONG_FIELD_VALUE": "Check the value returned at {path}.",
+            "WRONG_SINGLE_METRIC": "Check the numeric result of your query.",}
 
 def fixture_grade(task_id, case_id, findings, scoring, *, regular_fields, field_defaults):
     """Combine the findings and scoring rules to produce a grade for the fixture."""
@@ -63,12 +66,13 @@ def fixture_grade(task_id, case_id, findings, scoring, *, regular_fields, field_
     coefficient = coefficient.quantize(precision, rounding=ROUND_HALF_UP)
     # A rounded coefficient of zero or one can still describe a partially correct submission.
     codes = {finding.code for finding in findings}
-    if codes & {"EXTRA_DOCUMENT", "WRONG_DOCUMENT_SET", "WRONG_FIELD_VALUE",
-                "MISSING_DOCUMENT", "REQUIRED_COMMAND_MISSING", "FORBIDDEN_COMMAND_USED"}:
+    if codes & {"RESULT_SHAPE_MISMATCH", "WRONG_SINGLE_METRIC", "EXTRA_DOCUMENT", "WRONG_DOCUMENT_SET",
+                "WRONG_FIELD_VALUE", "MISSING_DOCUMENT", "REQUIRED_COMMAND_MISSING", "FORBIDDEN_COMMAND_USED"}:
         verdict = "INCORRECT"
     elif "NO_COMMON_VISIBLE_FIELDS" in codes:
         verdict = "NEEDS_REVIEW"
-    elif codes & {"EXTRA_FIELD", "MISSING_FIELD", "ARRAY_ORDER_MISMATCH", "EXTRA_ARRAY_ITEM", "NESTED_ARRAY_TRUNCATED"}:
+    elif codes & {"WRONG_COMPUTED_VALUE", "EXTRA_FIELD", "MISSING_FIELD", "ARRAY_ORDER_MISMATCH",
+                  "EXTRA_ARRAY_ITEM", "NESTED_ARRAY_TRUNCATED"}:
         verdict = "PARTIALLY_CORRECT"
     else:
         verdict = "CORRECT"
