@@ -1,9 +1,10 @@
 """Field diagnostics inside documents paired by a visible identifier."""
-from collections import Counter, defaultdict
+from collections import defaultdict
 from decimal import Decimal, DecimalException, Inexact, localcontext
 from math import isclose, isfinite
 import re
-from Comparator.evaluation.comparison.matching import array_changes, signature
+from Comparator.evaluation.comparison.arrays import accepted_array_findings, compare_array
+from Comparator.evaluation.comparison.matching import signature
 from Comparator.evaluation.model import Finding, UnsupportedCase
 from Comparator.values import Kind
 from Comparator.evaluation.contracts.configuration import ConfigurationError
@@ -20,27 +21,6 @@ def rows_by_id(rows):
             raise UnsupportedCase("Array diagnostics require unique visible string identifiers")
         indexed[key.data] = row
     return indexed
-
-def array_difference(path, ref, actual, arrays, location):
-    """Compare two arrays of the same length and element type, returning a single finding for the whole array."""
-    field = ".".join(path)
-    expected = Counter(signature(v, path, arrays) for v in ref.data)
-    observed = Counter(signature(v, path, arrays) for v in actual.data)
-    rule = arrays["paths"].get(field, {})
-    order = rule.get("order", arrays["defaultOrder"])
-    completeness = rule.get("completeness", arrays.get("defaultCompleteness", "exact"))
-    if expected == observed and order == "respect":
-        code = "ARRAY_ORDER_MISMATCH"
-    elif expected < observed and order == "ignore":
-        code = "EXTRA_ARRAY_ITEM"
-    elif observed < expected and order == "ignore" and completeness in {"exact", "allowSubsetAsPartial"}:
-        code = "NESTED_ARRAY_TRUNCATED"
-    else:
-        raise UnsupportedCase("Array differences require additional comparison rules")
-    weight = rule.get("extraWeight") if code == "EXTRA_ARRAY_ITEM" else None
-    if code == "NESTED_ARRAY_TRUNCATED" and completeness == "allowSubsetAsPartial":
-        weight = rule.get("subsetWeight")
-    return Finding(code, field, location, weight_override=weight)
 
 def changed_fields(ref, actual, path=()):
     """Yield changed field pairs in path order, keeping arrays as whole grading units."""
@@ -101,9 +81,6 @@ def field_differences(ref, actual, path, arrays, root, accepted_paths, double):
     """Classify one changed field under its configured array policy."""
     if any(not name.isidentifier() for name in path):
         raise UnsupportedCase("Field difference needs a quoted diagnostic path")
-    if ref.kind == actual.kind == Kind.ARRAY and signature(ref, path, arrays) == signature(actual, path, arrays):
-        accepted_paths.update(array_changes(ref, actual, path, arrays))
-        return
     field = ".".join(path)
     location = f"{root}.{field}"
     if ref.kind == actual.kind == Kind.DOUBLE and ref.supported and actual.supported:
@@ -117,7 +94,7 @@ def field_differences(ref, actual, path, arrays, root, accepted_paths, double):
     elif actual.kind == Kind.MISSING:
         yield Finding("MISSING_FIELD", field, location)
     elif ref.kind == actual.kind == Kind.ARRAY:
-        yield array_difference(path, ref, actual, arrays, location)
+        yield from compare_array(path, ref, actual, arrays, location, accepted_paths)
     elif ref.kind == actual.kind == Kind.INT32:
         yield Finding("WRONG_FIELD_VALUE", field, location, diagnostic_values=(ref.data, actual.data))
     elif (ref.kind == actual.kind == Kind.JSON_NUMBER and
@@ -220,8 +197,3 @@ def compare_keyed_rows(reference, student, arrays, projection=None, computed=Non
         field = next(iter(relaxed_fields)) if len(relaxed_fields) == 1 else None
         findings.append(Finding("ACCEPTABLE_PROJECTION_DIFFERENCE", field))
     return findings + accepted_array_findings(accepted_paths)
-
-def accepted_array_findings(paths):
-    """Emit one informational issue per distinct reordered array path."""
-    return [Finding("ACCEPTABLE_ARRAY_ORDER_DIFFERENCE", ".".join(path), "$." + ".".join(path))
-            for path in sorted(paths)]

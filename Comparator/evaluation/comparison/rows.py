@@ -1,7 +1,8 @@
 """Compare whole row occurrences, projection and result order."""
 from collections import Counter
 from dataclasses import replace
-from Comparator.evaluation.comparison.fields import accepted_array_findings, array_difference, compare_keyed_rows, computed_difference, numeric_evidence
+from Comparator.evaluation.comparison.arrays import accepted_array_findings, compare_array
+from Comparator.evaluation.comparison.fields import compare_keyed_rows, computed_difference, numeric_evidence
 from Comparator.evaluation.comparison.matching import array_changes, paired, signature
 from Comparator.evaluation.model import Finding, UnsupportedCase
 from Comparator.values import Kind
@@ -116,10 +117,7 @@ def compare_group_values(reference, student, computed, arrays):
             if ref.kind != Kind.ARRAY or actual.kind != Kind.ARRAY:
                 raise UnsupportedCase("Grouped array output requires two arrays")
             path = (name,)
-            if signature(ref, path, arrays) == signature(actual, path, arrays):
-                accepted_paths.update(array_changes(ref, actual, path, arrays))
-            else:
-                findings.append(array_difference(path, ref, actual, arrays, location))
+            findings.extend(compare_array(path, ref, actual, arrays, location, accepted_paths))
     return findings + accepted_array_findings(accepted_paths)
 
 def check_count_order(rows, order):
@@ -201,10 +199,7 @@ def compare_visible_rows(reference, student, arrays=None):
         for key, row in zip(expected, reference):
             for path in array_fields:
                 ref, observed = row[path], by_key[key][path]
-                if signature(ref, path, arrays) == signature(observed, path, arrays):
-                    accepted_paths.update(array_changes(ref, observed, path, arrays))
-                else:
-                    findings.append(array_difference(path, ref, observed, arrays, ".".join(path)))
+                findings.extend(compare_array(path, ref, observed, arrays, ".".join(path), accepted_paths))
         findings.extend(accepted_array_findings(accepted_paths))
     if left != right:
         findings.append(Finding("ACCEPTABLE_PROJECTION_DIFFERENCE"))
