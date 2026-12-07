@@ -6,14 +6,19 @@ Keep the original `BasicTests`, `TaskTests` and `HiddenTests` fixture directorie
 bash Comparator/experiments/parsing/run.sh
 ```
 
-Requires Bash, Docker with Buildx, and internet access for the toolchain, dependencies and pinned third-party sources. Each run writes reports to a new directory under `Comparator/experiments/parsing/results/`.
+Requires Bash, Docker with Buildx, and internet access for the toolchain, dependencies and pinned third-party sources. Each run writes reports to a new directory under `Comparator/experiments/parsing/results/`. Read `summary.log` for the combined experimental results. The individual files provide detailed evidence.
 
-| Experiment | Inputs and measurement |
-| --- | --- |
-| Tree-sitter and Acorn | Compare query facts for 392 inputs and BSON commands for the 100 queries from the initial 50 grading cases. |
-| MQL operand roles | Compare facts and command bytes before and after the role change for the same 100 queries. |
-| Syntax and operators | Compare Omni and esquery on the fixture corpus, inspect UCAST predicates and test agg-ast on aggregation stages. |
-| BSON | Compare shell parsing on query arguments and edge cases, check typed rows and byte limits, and measure the historical translator. |
-| MongoDB | Check stored numeric types, field order and compound sort priority with mongosh and MongoDB 7.0.28. |
+| Experiment | Measurement | Reports |
+| --- | --- | --- |
+| Tree-sitter and Acorn | Query facts and BSON commands | `tree-sitter.json`, `acorn.json` |
+| MQL operand roles | Facts and command bytes before and after the change | `before-roles.json`, `operand-roles.json` |
+| Bytebase Omni | Collection names, method chains and syntax | `omni.log`, `omni.json` |
+| esquery | Global and local AST selectors | `esquery.log` |
+| UCAST | Preservation of explicit operators | `ucast.log` |
+| MongoSQL agg-ast | Stage acceptance and operator recognition | `agg.log`, `stages.json`, `trees.jsonl` |
+| Shell BSON Parser | BSON bytes and edge cases | `shell.log`, `arguments.json` |
+| Live BSON conversion | Typed results and byte limits | `rows.log` |
+| Historical translator | Numeric types and sort keys | `translator.log` |
+| MongoDB | Stored types, field order and compound sorting | `mongo.log` |
 
-`snapshots/shared/` contains the frozen before-roles parser. The runner rebuilds the other four versions locally from patches, without project history or current parser sources. Experiments use the project fixtures. The translator retains the original field order, while current tests cover the correction. Differences on targeted examples are reported as findings.
+`queries.json` contains the shell corpus and targeted examples. `snapshots/shared/` contains the frozen before-roles parser. The runner rebuilds the other four versions locally from patches, without project history or current parser sources. The historical comparisons use the initial 50 grading cases where applicable. Differences on targeted examples are reported as findings.

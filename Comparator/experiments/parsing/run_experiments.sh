@@ -80,3 +80,7 @@ mkdir -p "$work/mongosql/agg-ast/ast/examples"
 cp probe.rs "$work/mongosql/agg-ast/ast/examples/comparator_probe.rs"
 (cd "$work/mongosql" && cargo run --quiet --locked -p agg-ast --example comparator_probe) < "$work/stages.json" > "$work/trees.jsonl"
 "$py" fixtures.py summarize < "$work/trees.jsonl" | tee "$work/agg.log"
+# Summarize all experimental results.
+"$py" fixtures.py summary "$work" /results/mongo.log > "$work/summary.tmp"
+mv "$work/summary.tmp" "$work/summary.log"
+cat "$work/summary.log"

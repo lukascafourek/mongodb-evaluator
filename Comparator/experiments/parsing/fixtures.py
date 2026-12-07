@@ -226,9 +226,100 @@ def summarize():
     if counts != dict(queries=387, stages=983, accepted=983, sums=81, different=0):
         sys.exit("Counts differ from the historical report; inspect the per-case results.")
 
+def summary():
+    """Summarize the experimental results and preserve the original reports."""
+    work = Path(sys.argv[1])
+    mongo_log = Path(sys.argv[2])
+    def heading(title):
+        """Print a heading for a section of the summary."""
+        print(f"\n{title}:")
+
+    def read_json(name):
+        """Read a JSON file from the working directory and return its contents as a Python object."""
+        return json.loads((work / name).read_text(encoding="utf-8"))
+
+    def show_log(name):
+        """Print the contents of a log file from the working directory."""
+        print((work / name).read_text(encoding="utf-8").strip())
+
+    def compare_snapshots(before_name, after_name):
+        """Compare two JSON snapshots and report the number of matching BSON commands."""
+        before = read_json(before_name)
+        after = read_json(after_name)
+        translated = [key for key, item in before.items() if "bson" in item]
+        matched = sum(before[key]["bson"] == after[key].get("bson") for key in translated)
+        identical = ((work / before_name).read_bytes() == (work / after_name).read_bytes())
+        print("Query files:", len(after))
+        print("Identical JSON reports:", identical)
+        print(f"Matching BSON commands: {matched}/{len(translated)}")
+        return after
+
+    def format_bson(value):
+        """Format a BSON hex string as canonical JSON for display."""
+        if value is None:
+            return "Rejected"
+        return json_util.dumps(BSON(bytes.fromhex(value)).decode()["v"], json_options=json_util.CANONICAL_JSON_OPTIONS)
+
+    print("Summary of parsing experiments and BSON command comparisons:")
+    heading("Tree-sitter and Acorn")
+    queries = compare_snapshots("tree-sitter.json", "acorn.json")
+    complete = sum(item["structural_complete"] for item in queries.values())
+    errors = sum(item["parse_status"] == "parse_error" for item in queries.values())
+    print("Complete structural analysis:", complete)
+    print("Incomplete structural analysis:", len(queries) - complete - errors)
+    print("Syntax errors:", errors)
+    for key, item in queries.items():
+        if not item["structural_complete"]:
+            status = ("Syntax error" if item["parse_status"] == "parse_error" else "Incomplete analysis")
+            print(f"\t{key}: {status}")
+    heading("MQL operand roles")
+    compare_snapshots("before-roles.json", "operand-roles.json")
+    heading("Query corpus")
+    sources = read_json("queries.json")
+    corpus = [source for key, source in sources.items() if not key.startswith("@")]
+    print("MongoDB shell files:", len(corpus))
+    print("Distinct source texts:", len(set(corpus)))
+    print("Additional targeted examples:", len(sources) - len(corpus))
+    heading("Bytebase Omni")
+    print("Agreement concerns collection names and ordered method chains.")
+    show_log("omni.log")
+    heading("esquery")
+    print("Global and local selectors compared with the receiver-chain walk.")
+    show_log("esquery.log")
+    heading("UCAST")
+    print("Identical trees for a single $or branch and its direct filter:")
+    show_log("ucast.log")
+    heading("MongoSQL agg-ast")
+    print("Stage acceptance, $sum occurrences and targeted examples:")
+    show_log("agg.log")
+    heading("Shell BSON Parser")
+    lines = (work / "shell.log").read_text(encoding="utf-8").splitlines()
+    for line in lines:
+        if not line.startswith('{"case":'):
+            print(line)
+            continue
+        record = json.loads(line)
+        if record["expected"] == record["actual"]:
+            print(f'{record["literal"]}: MATCH')
+        else:
+            print(f'{record["literal"]}: DIFFERENT')
+            print("\tOriginal translator:", format_bson(record["expected"]))
+            print("\tShell BSON Parser:", format_bson(record["actual"]))
+    heading("Live BSON result conversion")
+    print("Random seed: 1729")
+    show_log("rows.log")
+    heading("Historical translator")
+    show_log("translator.log")
+    heading("MongoDB and mongosh")
+    for line in mongo_log.read_text(encoding="utf-8").splitlines():
+        if line.startswith(("about to fork", "forked process", "child process")):
+            continue
+        print(line)
+    print("\nSee the individual JSON and log files for detailed evidence.")
+
 if __name__ == "__main__":
     commands = {function.__name__: function for function in (
-        snapshot, arguments, stages, live_rows, translator, corpus, compare, summarize)}
+        snapshot, arguments, stages, live_rows, translator, corpus, compare, summarize, summary)}
     if len(sys.argv) < 2 or sys.argv[1] not in commands:
         sys.exit("Choose one of: " + ", ".join(commands))
     commands[sys.argv.pop(1)]()
