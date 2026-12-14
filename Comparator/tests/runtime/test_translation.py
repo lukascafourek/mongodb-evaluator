@@ -6,12 +6,34 @@ from unittest.mock import patch
 from bson import BSON
 from Comparator.evaluation.adapters.basic_tests import inspect_query
 from Comparator.parsing.read_commands import read_command
+from Comparator.evaluation.model import UnsupportedCase
+from Comparator.parsing.results import parse_result, ResultParseError
 from Comparator.runtime.mongodb import IMAGE, seeded_instance
 from Comparator.runtime.live import query_rows
 from Comparator.tests.runtime.fixtures import TC01
 
 class TranslationTests(unittest.TestCase):
     """Verify that the translation of shell queries into command objects is correct."""
+
+    def test_literal_stage_helper_does_not_prove_lineage(self):
+        """Translate literal stages but do not assume that they are the only stages in the pipeline."""
+        for result, call in [('{$project:{n:1}}', 'stage()'), ('[{$project:{n:1}}]', '...stage()')]:
+            source = "function stage(){return " + result + ";} db.x.aggregate([" + call + "])"
+            query = inspect_query(source, "student")
+            self.assertFalse(query.lineage_complete)
+            self.assertEqual(read_command(source, query).arguments, [[{"$project": {"n": 1}}]])
+        for body in ["return other()", "let x = 1; return {$project:{x:1}}", "return {$out:'y'}"]:
+            with self.subTest(body=body), self.assertRaises(UnsupportedCase):
+                inspect_query("function stage(){" + body + "} db.x.aggregate([stage()])", "student")
+
+    def test_distinct_values_do_not_relax_document_rows(self):
+        """Accept distinct values but do not assume that they are the only rows in the result set."""
+        source = "db.x.distinct('name', {active:true})"
+        command = read_command(source, inspect_query(source, "student"))
+        self.assertEqual(command.arguments, ["name", {"active": True}])
+        self.assertEqual(parse_result('["A"]', shape="values").occurrences[0].data, "A")
+        with self.assertRaises(ResultParseError):
+            parse_result('["A"]', shape="rows")
 
     def test_tc01_translation(self):
         """Verify that the reference query is parsed and translated correctly into a command object."""

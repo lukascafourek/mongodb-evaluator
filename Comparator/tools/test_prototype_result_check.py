@@ -9,6 +9,17 @@ import unittest
 from pathlib import Path
 from Comparator.tools.prototype_result_check import compare_grade, read_grade, run, same_issues, same_value
 
+def make_case(root):
+    """Create a single test case with an expected grade and selection/index files."""
+    case = root / "cases/TC1"
+    case.mkdir(parents=True)
+    grade = {"taskId": "T", "caseId": "TC1", "verdict": "CORRECT", "weight": 1, "issues": []}
+    (case / "expected.json").write_text(json.dumps(grade), encoding="utf-8")
+    selection, index = root / "selection.csv", root / "index.csv"
+    selection.write_text("case_id\nTC1\n", encoding="utf-8")
+    index.write_text("case_id,case_path\nTC1,cases/TC1\nTC2,cases/TC2\n", encoding="utf-8")
+    return selection, index, grade
+
 class GradeCheckTests(unittest.TestCase):
     """Exercise independent grade verification and its report statuses."""
 
@@ -103,42 +114,28 @@ class GradeCheckTests(unittest.TestCase):
         self.assertTrue(compare_grade(expected, {"verdict": "INCORRECT"}))
         self.assertTrue(compare_grade(expected, {**expected, "verdict": "INCORRECT"}))
 
-    def test_not_run_and_no_false_success(self):
+    def test_missing_invalid_and_matching_results(self):
         """Record a NOT_RUN status when a case is missing, and do not report a false success."""
         with tempfile.TemporaryDirectory() as temp:
-            base = Path(temp)
-            basic = base / "BasicTests"
-            case = basic / "cases" / "TC1"
-            case.mkdir(parents=True)
-            grade = {"taskId": "T", "caseId": "TC1", "verdict": "CORRECT", "weight": 1, "issues": []}
-            (case / "expected.json").write_text(json.dumps(grade), encoding="utf-8")
-            index = basic / "test_cases_index.csv"
-            index.write_text("case_id,case_path\nTC1,cases/TC1\n", encoding="utf-8")
-            selection = basic / "prototype_selection.csv"
-            selection.write_text("case_id\nTC1\n", encoding="utf-8")
-            results = base / "results"
+            root = Path(temp)
+            selection, index, grade = make_case(root)
+            results = root / "results"
             results.mkdir()
-            report, code = run(selection, index, basic, results, base / "logs-1")
-            self.assertEqual(code, 3)
-            self.assertEqual(report["counts"], {"NOT_RUN": 1})
-            self.assertTrue((base / "logs-1").is_file())
-            (results / "TC1.json").write_text(json.dumps(grade), encoding="utf-8")
-            report, code = run(selection, index, basic, results, base / "logs-2")
-            self.assertEqual(code, 0)
-            self.assertEqual(report["counts"], {"MATCH": 1})
-            self.assertTrue((base / "logs-1").is_file())
+            for status, expected_code, contents in [("NOT_RUN", 3, None), ("INVALID_JSON", 1, "{bad"),
+                                                    ("MATCH", 0, json.dumps(grade))]:
+                with self.subTest(status=status):
+                    if contents is not None:
+                        (results / "TC1.json").write_text(contents, encoding="utf-8")
+                    report, code = run(selection, index, root, results, root / status)
+                    self.assertEqual((code, report["counts"]), (expected_code, {status: 1}))
+                    self.assertTrue((root / status).is_file())
 
     def test_check_saved_evaluation(self):
         """Single and batch modes should check saved evaluation results and report the correct status."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            case = root / "cases/TC1"
-            case.mkdir(parents=True)
-            grade = {"taskId": "T", "caseId": "TC1", "verdict": "CORRECT", "weight": 1, "issues": []}
-            (case / "expected.json").write_text(json.dumps(grade))
-            selection, index = root / "selection.csv", root / "index.csv"
+            selection, index, grade = make_case(root)
             selection.write_text("case_id\nTC1\nTC2\n")
-            index.write_text("case_id,case_path\nTC1,cases/TC1\nTC2,cases/TC2\n")
             for mode, status, actual, outcome, code in [("single", "graded", grade, "MATCH", 0),
                                                         ("batch", "graded", {**grade, "weight": 0}, "MISMATCH", 1),
                                                         ("batch", "unsupported", None, "NOT_RUN", 3),]:
@@ -148,28 +145,27 @@ class GradeCheckTests(unittest.TestCase):
                     source.write_text(json.dumps({"mode": mode, "caseCount": 1, "cases": [record]}))
                     with self.assertRaisesRegex(ValueError, "missing=.*TC2"):
                         run(selection, index, root, source, root / "incomplete.json",
-                            from_report=True, required_cases={"TC1", "TC2"})
+                            from_report=True, all_supported=True)
                     report, exit_code = run(selection, index, root, source, root / f"{outcome}.json", from_report=True)
                     self.assertEqual((report["counts"], exit_code), ({outcome: 1}, code))
 
-    def test_invalid_json(self):
-        """Record an INVALID_JSON status when a result file is not valid JSON."""
-        with tempfile.TemporaryDirectory() as temp:
-            base = Path(temp)
-            basic = base / "BasicTests"
-            case = basic / "cases" / "TC1"
-            case.mkdir(parents=True)
-            expected = {"taskId": "T", "caseId": "TC1", "verdict": "CORRECT", "weight": 1, "issues": []}
-            (case / "expected.json").write_text(json.dumps(expected), encoding="utf-8")
-            (basic / "test_cases_index.csv").write_text("case_id,case_path\nTC1,cases/TC1\n", encoding="utf-8")
-            (basic / "prototype_selection.csv").write_text("case_id\nTC1\n", encoding="utf-8")
-            results = base / "results"
-            results.mkdir()
-            (results / "TC1.json").write_text("{bad", encoding="utf-8")
-            report, code = run(basic / "prototype_selection.csv", basic / "test_cases_index.csv",
-                               basic, results, base / "log")
-            self.assertEqual(code, 1)
-            self.assertEqual(report["counts"], {"INVALID_JSON": 1})
+    def test_live_coverage_excludes_only_stored_contracts(self):
+        """Require that all cases in the selection are present in the stored evaluation, and report missing cases."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            selection, index, grade = make_case(root)
+            selection.write_text("case_id,acceptance_mode\nTC1,shared_dataset\nTC2,invalid_output_contract\n")
+            record = {"caseId": "TC1", "grade": grade, "status": "graded"}
+            source = root / "main.json"
+            for mode in ("mongodb", "prepared"):
+                source.write_text(json.dumps({"mode": "batch", "source": mode, "caseCount": 1, "cases": [record]}))
+                args = (selection, index, root, source, root / mode)
+                if mode == "mongodb":
+                    report, code = run(*args, from_report=True, all_supported=True)
+                    self.assertEqual((code, report["counts"]), (0, {"MATCH": 1}))
+                else:
+                    with self.assertRaisesRegex(ValueError, "missing=.*TC2"):
+                        run(*args, from_report=True, all_supported=True)
 
 if __name__ == "__main__":
     unittest.main()

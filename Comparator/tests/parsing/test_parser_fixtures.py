@@ -1,9 +1,10 @@
 """Selected source fixtures and transport checks."""
 import csv
+from itertools import batched
 import json
 from pathlib import Path
 import unittest
-from Comparator.parsing.queries import analyze_query
+from Comparator.parsing.queries import analyze_query, analyze_queries
 from Comparator.parsing.results import parse_value, ResultParseError
 
 BASIC = Path(__file__).resolve().parents[2] / 'BasicTests'
@@ -31,6 +32,13 @@ EJSON_CASES = {'TC3_055_ejson_long_exact_large_integer',
                'TC5_007_double_relative_large_value',
                'TC5_011_double_outside_floor',}
 
+def analyzed_pairs(rows):
+    """Share analyze_queries() results for each pair of reference and student queries."""
+    for batch in batched(rows, 16):
+        sources = ((BASIC / "cases" / row["case_id"] / f"{role}_query.mongodb.js").read_text(encoding="utf-8")
+                   for row in batch for role in ("ref", "student"))
+        yield from zip(batch, batched(analyze_queries(sources), 2), strict=True)
+
 class SelectedFixtureParserTests(unittest.TestCase):
     """Check selection boundaries, syntax facts and typed stored transports."""
 
@@ -41,11 +49,10 @@ class SelectedFixtureParserTests(unittest.TestCase):
         selected = {r['case_id'] for r in rows}
         self.assertTrue({key[0] for key in QUERY_EXCEPTIONS} <= selected)
         self.assertTrue(EJSON_CASES <= selected)
-        for row in rows:
+        for row, reports in analyzed_pairs(rows):
             directory = BASIC / 'cases' / row['case_id']
-            for role in ('ref', 'student'):
+            for role, report in zip(('ref', 'student'), reports, strict=True):
                 with self.subTest(case=row['case_id'], role=role):
-                    report = analyze_query((directory / f'{role}_query.mongodb.js').read_text())
                     if role == 'student' and row['acceptance_mode'] != 'invalid_output_contract':
                         policy = json.loads((directory / 'comparison.json').read_text()).get('policy', {})
                         for command in policy.get('requiredCommands', []) + policy.get('forbiddenCommands', []):

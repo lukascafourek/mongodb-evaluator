@@ -37,7 +37,12 @@ def main(argv=None):
         parser.error(f"Incomplete evaluation backend: {args.backend}")
     if args.live and not getattr(backend, "LIVE_SOURCE", None):
         parser.error(f"Backend does not declare a live result source: {args.backend}")
-    folders = list(backend.case_directories()) if args.all else [args.case_directory]
+    if args.all:
+        directories = getattr(backend, "live_case_directories", backend.case_directories)\
+            if args.live else backend.case_directories
+        folders = list(directories())
+    else:
+        folders = [args.case_directory]
     report = run_cases(folders, "batch" if args.all else "single",
                        live=args.live, shared=args.shared_containers, backend=backend)
     try:

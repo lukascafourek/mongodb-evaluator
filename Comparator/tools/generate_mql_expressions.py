@@ -56,15 +56,19 @@ def main():
     checkout = parser.parse_args().checkout
     # Read committed blobs at the pin, including when the local worktree is modified.
     git = ["git", "-C", str(checkout)]
+
+    def definition_at(path):
+        """Load a single expression definition from the pinned revision."""
+        content = subprocess.check_output([*git, "show", f"{REVISION}:{path}"], text=True)
+        return yaml.load(content, Loader=yaml.BaseLoader)
+
     files = subprocess.check_output([*git, "ls-tree", "-r", "--name-only", REVISION,
                                      "definitions/expression"], text=True).splitlines()
     names = []
     named = {}
     for path in files:
         if path.endswith(".yaml"):
-            content = subprocess.check_output([*git, "show", f"{REVISION}:{path}"], text=True)
-            # BaseLoader preserves BSON-tagged examples as data. Only metadata is inspected.
-            definition = yaml.load(content, Loader=yaml.BaseLoader)
+            definition = definition_at(path)
             if definition["name"] in NAMED_OPERATORS:
                 named[definition["name"]] = named_arguments(definition)
             if expression_operands(definition):
@@ -75,9 +79,7 @@ def main():
         raise ValueError("No expression definitions found")
     stages = {}
     for stage in ("facet", "lookup", "unionWith"):
-        path = f"definitions/stage/{stage}.yaml"
-        content = subprocess.check_output([*git, "show", f"{REVISION}:{path}"], text=True)
-        definition = yaml.load(content, Loader=yaml.BaseLoader)
+        definition = definition_at(f"definitions/stage/{stage}.yaml")
         roles = {}
         required = []
         for arg in definition["arguments"]:

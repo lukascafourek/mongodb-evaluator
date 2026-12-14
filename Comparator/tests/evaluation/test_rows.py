@@ -1,25 +1,38 @@
 """Unit tests for row comparison in the Comparator evaluation module."""
-import json
 import unittest
 from hypothesis import given, strategies as st
-from Comparator.evaluation.comparison.rows import check_count_order, compare, compare_scalar_result, compare_visible_rows
+from Comparator.evaluation.comparison.rows import compare, compare_scalar_result, compare_visible_rows
+from Comparator.evaluation.comparison.windows import WindowFacts, compare_window
 from Comparator.evaluation.model import UnsupportedCase
 from Comparator.parsing.results import parse_result
-
-def rows(documents):
-    """Parse a list of documents as a single row occurrence for comparison."""
-    return parse_result(json.dumps(documents), shape="rows").occurrences
+from Comparator.tests.evaluation.fixtures import rows
 
 class RowComparisonTests(unittest.TestCase):
     """Check that row comparison finds the expected differences and raises exceptions for unsupported cases."""
 
-    def test_order_by_count_allows_ties_but_requires_direction(self):
-        """Sorting by a count field allows ties, but the direction must be consistent."""
-        order = {"fields": [{"field": "count", "direction": -1}]}
-        documents = rows([{"label": "B", "count": 2}, {"label": "A", "count": 2}, {"label": "C", "count": 1}])
-        check_count_order(documents, order)
+    def test_complementary_columns_must_cover_every_row_once(self):
+        """Combine two complementary columns to cover every row once, or raise an exception."""
+        reference = rows([{"id": "A", "name": "a"}, {"id": "B", "full name": "b"}])
+        student = rows([{"id": "A"}, {"id": "B"}])
+        issue, = compare(reference, student, {})
+        self.assertEqual((issue.code, issue.path), ("MISSING_FIELD", "$[*].name or $[*]['full name']"))
         with self.assertRaises(UnsupportedCase):
-            check_count_order(documents[::-1], order)
+            compare(reference + rows([{"id": "C"}]), student + rows([{"id": "C"}]), {})
+
+    def test_window_diagnostics_require_both_results_to_match_their_slices(self):
+        """Reject a skip diagnosis if either result disagrees with its expected slice."""
+        config = {"window": {"skip": 1, "limit": 1}, "order": {"mode": "ignore"},
+                  "arrays": {"defaultOrder": "respect", "paths": {}}}
+        reference = WindowFacts("c", b"prefix", (("id", 1),), 1, 1)
+        student = WindowFacts("c", b"prefix", (("id", 1),), 2, 1)
+        full = parse_result('[{"id":1},{"id":2},{"id":3}]', shape="rows")
+        middle = parse_result('[{"id":2}]', shape="rows")
+        last = parse_result('[{"id":3}]', shape="rows")
+        findings = compare_window(config, reference, student, middle, last, full)
+        self.assertEqual([finding.code for finding in findings], ["WRONG_SKIP_VALUE"])
+        for ref, actual in ((last, last), (middle, middle)):
+            with self.assertRaises(UnsupportedCase):
+                compare_window(config, reference, student, ref, actual, full)
 
     def test_numeric_wrapper_requires_its_own_shape_permission(self):
         """Each shape of result (scalar, document, rows) has its own permission in the policy."""
@@ -116,3 +129,6 @@ class RowComparisonTests(unittest.TestCase):
             compare(reference, rows([{"x": 2}, {"x": 2}]), arrays)
         with self.assertRaises(UnsupportedCase):
             compare(rows([{"id": 1, "x": 1}, {"id": 2, "x": 1}]), rows([{"x": 1}, {"x": 1}]), arrays)
+
+if __name__ == "__main__":
+    unittest.main()

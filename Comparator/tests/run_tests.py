@@ -1,6 +1,7 @@
 """Run the Comparator test suite and save a JSON log of the results."""
 from __future__ import annotations
 import argparse
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from importlib import metadata
 import json
@@ -40,7 +41,7 @@ def run_metadata():
     """Record the Python version, platform, installed dependencies, and git commit/branch/dirty status."""
     dependencies = {}
     for package in ("pymongo", "jsonschema", "deepdiff", "hypothesis",
-                    "docker", "testcontainers", "mergedeep", "networkx"):
+                    "docker", "testcontainers", "mergedeep", "networkx", "pyyaml"):
         try:
             dependencies[package] = metadata.version(package)
         except metadata.PackageNotFoundError:
@@ -102,11 +103,7 @@ class LoggingTestResult(unittest.TextTestResult):
         """Attach a skip reason to the test method and mark it as skipped."""
         super().addSkip(test, reason)
         if hasattr(test, "test_case") and hasattr(test, "params"):
-            record = self._active[test.test_case.id()][1]
-            record["subtests"].append({"id": test.id(),
-                                       "parameters": safe_value(dict(test.params)),
-                                       "status": "skipped",
-                                       "details": {"reason": reason},})
+            self._record_subtest(test.test_case, test, "skipped", {"reason": reason})
         else:
             self._set_status(test, "skipped", {"reason": reason})
 
@@ -124,15 +121,18 @@ class LoggingTestResult(unittest.TextTestResult):
         """Append the outcome of a subtest to its parent test method's record, including parameters and status."""
         super().addSubTest(test, subtest, err)
         status = "passed" if err is None else ("failed" if issubclass(err[0], test.failureException) else "error")
-        self._active[test.id()][1]["subtests"].append({"id": subtest.id(),
-                                                       "parameters": safe_value(dict(subtest.params)),
-                                                       "status": status,
-                                                       "details": self._error_details(subtest, err) if err else None,})
+        self._record_subtest(test, subtest, status, self._error_details(subtest, err) if err else None)
+
+    def _record_subtest(self, test, subtest, status, details):
+        """Append the subtest's outcome to the parent test method's record, including its parameters and status."""
+        self._active[test.id()][1]["subtests"].append(
+            {"id": subtest.id(), "parameters": safe_value(dict(subtest.params)), "status": status, "details": details,})
 
     def stopTest(self, test):
         """Finalize timing and derive any unresolved method status from its subtests."""
         start, record = self._active.pop(test.id())
         record["duration_ms"] = round((time.perf_counter() - start) * 1000, 3)
+        # A failing subtest can leave its parent without a separate method-level outcome.
         if record["status"] == "running":
             substatus = [sub["status"] for sub in record["subtests"]]
             record["status"] = "error" if "error" in substatus else "failed" if "failed" in substatus \
@@ -140,29 +140,22 @@ class LoggingTestResult(unittest.TextTestResult):
         super().stopTest(test)
 
 def counts(items):
-    """Count the number of items in each status category, returning a dictionary with totals for each status."""
-    result = {status: 0 for status in STATUSES}
-    for item in items:
-        result[item["status"]] += 1
-    return {"total": len(items), **result}
+    """Count the number of test methods or subtests in each status category and return a summary dictionary."""
+    totals = Counter(item["status"] for item in items)
+    return {"total": len(items), **{status: totals[status] for status in STATUSES}}
+
+def check_counts(records):
+    """Count the number of test methods and subtests in each status category and return a summary dictionary."""
+    children = [child for record in records for child in record["subtests"]]
+    return {"methods": counts(records), "subtests": counts(children), "displayed_checks": len(records) + len(children)}
 
 def summarize(records):
-    """Keep unittest method counts separate from subtest/check counts."""
-    children = [child for record in records for child in record["subtests"]]
-    by_module = {}
+    """Use the test records to produce a summary of counts by status and by module."""
+    by_module = defaultdict(list)
     for record in records:
-        module = by_module.setdefault(record["module"], [])
-        module.append(record)
-    modules = {}
-    for module, tests in sorted(by_module.items()):
-        nested = [child for test in tests for child in test["subtests"]]
-        modules[module] = {"methods": counts(tests),
-                           "subtests": counts(nested),
-                           "displayed_checks": len(tests) + len(nested),}
-    return {"methods": counts(records),
-            "subtests": counts(children),
-            "displayed_checks": len(records) + len(children),
-            "by_module": modules,}
+        by_module[record["module"]].append(record)
+    return {**check_counts(records),
+            "by_module": {name: check_counts(tests) for name, tests in sorted(by_module.items())}}
 
 def main(argv=None):
     """Run the Comparator test suite and save a JSON log of the results."""

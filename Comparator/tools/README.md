@@ -1,10 +1,21 @@
-# Comparator grade checker
+# Comparator tools
 
-Run from the repository root.
+Run from the repository root. Choose new report paths on each run.
 
 ```sh
 python -m Comparator.evaluation --all --output results/all-supported.json
-python Comparator/tools/prototype_result_check.py --report results/all-supported.json
+python -m Comparator.tools.prototype_result_check --report results/all-supported.json --all-supported
 ```
 
-Use `--report` for a single or batch evaluation, with stored results or live MongoDB. The checker compares each recorded grade with its case's `expected.json`. Add `--all-supported` to require the exact set of supported evaluator cases, as in CI. Use `--results-dir DIR` to check the entire selection against separate `<case_id>.json` files. Missing grades are recorded as `NOT_RUN`. Each check writes one timestamped JSON file in `Comparator/tools/logs/`, or a new file specified by `--output`.
+Use `--all-supported` for a complete report (196 stored or 193 live cases). Omit it for partial reports. Use `--results-dir DIR` to check separate `<case_id>.json` files against the entire selection.
+
+Logs go to `Comparator/tools/logs/` or the file specified by `--output`.
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | All grades match |
+| 1 | Mismatch or invalid JSON |
+| 2 | Input or usage error |
+| 3 | Missing grades or runtime error without a mismatch |
+
+See [regenerating MQL expressions](../parsing/README.md#regenerating-mql-expressions) for the YAML catalogue generator.

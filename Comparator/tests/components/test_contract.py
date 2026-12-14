@@ -33,3 +33,6 @@ class OutputContractTests(unittest.TestCase):
             for changes in invalid_changes:
                 with self.subTest(case=folder.name, changes=changes):
                     self.assertFalse(OUTPUT.is_valid({**grade, **changes}))
+
+if __name__ == "__main__":
+    unittest.main()

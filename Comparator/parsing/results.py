@@ -13,6 +13,9 @@ from Comparator.values import Kind, ParsedResult, Value, child_pointer
 class ResultParseError(ValueError):
     """Malformed transport or incompatible requested result shape."""
 
+class ResultLimitError(ResultParseError):
+    """A stored or live result exceeds the adapter's configured byte or row limit."""
+
 _OPTIONS = json_util.JSONOptions(datetime_conversion=DatetimeConversion.DATETIME_MS)
 _TAG_KINDS = {'$numberInt': Kind.INT32, '$numberLong': Kind.INT64, '$numberDouble': Kind.DOUBLE,
               '$numberDecimal': Kind.DECIMAL128, '$oid': Kind.OBJECT_ID, '$date': Kind.DATE}
@@ -31,7 +34,7 @@ def parse_value(text: str, *, format: str = 'json', max_bytes: int = 4_000_000, 
         raise TypeError('text must be str')
     try:
         if len(text.encode('utf-8')) > max_bytes:
-            raise ResultParseError('Result exceeds byte limit')
+            raise ResultLimitError('Result exceeds byte limit')
         # Decimal is used for all JSON numbers to avoid losing precision on large integers.
         raw = strict_json.loads(text, parse_int=Decimal, parse_float=Decimal)
         return _convert(raw, '', format, 0, max_depth)
@@ -43,7 +46,7 @@ def parse_value(text: str, *, format: str = 'json', max_bytes: int = 4_000_000, 
 def _convert(raw, path, format, depth, limit, charge=None):
     """Recursively convert values while keeping paths and array occurrences."""
     if depth > limit:
-        raise ResultParseError('Result exceeds nesting limit')
+        raise ResultLimitError('Result exceeds nesting limit')
     if charge is not None:
         value = _bson_node(raw, path, depth, limit, charge)
         if value is not None:
@@ -114,9 +117,6 @@ def _typed(tag, decoded, path):
                      or (kind == Kind.DECIMAL128 and not decoded.is_finite()))
     return Value(kind, decoded, path, supported)
 
-class ResultLimitError(ResultParseError):
-    """A live cursor exceeded its byte or row allowance."""
-
 def _bson_node(raw, path, depth, limit, charge):
     """Account for a live node and adapt BSON-specific values before shared traversal."""
     if isinstance(raw, (dict, list)):
@@ -139,7 +139,7 @@ def _bson_node(raw, path, depth, limit, charge):
             return _convert(encoded, path, 'ejson', depth, limit)
     return None
 
-def parse_bson_rows(cursor, *, max_bytes=4_000_000, max_rows=10_000, max_depth=100):
+def parse_bson_rows(cursor, *, distinct=False, max_bytes=4_000_000, max_rows=10_000, max_depth=100):
     """Read typed rows incrementally using the live cursor's canonical-EJSON byte budget."""
     remaining = max_bytes - 2  # Brackets around the result array.
     rows = []
@@ -162,16 +162,20 @@ def parse_bson_rows(cursor, *, max_bytes=4_000_000, max_rows=10_000, max_depth=1
             raise
         except (ValueError, TypeError, OverflowError, RecursionError, DecimalException, BSONError) as exc:
             raise ResultParseError(str(exc)) from exc
-        if value.kind != Kind.DOCUMENT:
+        if not distinct and value.kind != Kind.DOCUMENT:
             raise ResultParseError('Rows result requires an array of documents')
         rows.append(value)
-    return ParsedResult('rows', tuple(rows))
+    return ParsedResult('values' if distinct else 'rows', tuple(rows))
 
 def parse_result(text: str, *, shape: str, format: str = 'json', **limits) -> ParsedResult:
     """Shape comes from a trusted adapter/API contract, never guessed from data."""
-    if shape not in ('rows', 'document', 'scalar'):
-        raise ValueError('shape must be rows, document or scalar')
+    if shape not in ('rows', 'document', 'scalar', 'values'):
+        raise ValueError('shape must be rows, document, scalar or values')
     value = parse_value(text, format=format, **limits)
+    if shape == 'values':
+        if value.kind != Kind.ARRAY:
+            raise ResultParseError('Distinct result requires an array')
+        return ParsedResult(shape, value.data)
     if shape == 'scalar':
         if value.kind in (Kind.ARRAY, Kind.DOCUMENT):
             raise ResultParseError('Scalar wrapper normalization belongs to the adapter')

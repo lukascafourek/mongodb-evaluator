@@ -178,3 +178,38 @@ def _inspect(root):
                          tuple(facts.windows), tuple(dict.fromkeys(facts.limitations)), operators=tuple(facts.operators),
                          operators_complete=facts.operators_complete and not facts.limitations, sorts=tuple(facts.sorts),
                          argument_nodes=tuple((name, args) for name, args, _ in chain))
+
+def resolve_literal_helper(query):
+    """Expand one parameterless literal pipeline helper for translation, without inferring lineage."""
+    tree = query.syntax_tree
+    if tree is None or len(tree["body"]) != 2:
+        return query
+    fn, statement = tree["body"]
+    if (fn["type"] != "FunctionDeclaration" or fn["params"] or fn["async"] or fn["generator"]
+            or fn["id"]["name"] == "db" or statement["type"] != "ExpressionStatement"):
+        return query
+    body = fn["body"]["body"]
+    if len(body) != 1 or body[0]["type"] != "ReturnStatement":
+        return query
+    result = body[0]["argument"]
+    call = statement["expression"]
+    if (not is_literal(result) or call["type"] != "CallExpression" or len(call["arguments"]) != 1
+            or call["arguments"][0]["type"] != "ArrayExpression"):
+        return query
+    pipeline, = call["arguments"]
+    elements = pipeline["elements"]
+    if not elements or not elements[-1] or not all(is_literal(stage) for stage in elements[:-1]):
+        return query
+    spread = elements[-1]["type"] == "SpreadElement"
+    invocation = elements[-1]["argument"] if spread else elements[-1]
+    if (invocation["type"] != "CallExpression" or invocation["arguments"] or invocation["optional"]
+            or invocation["callee"]["type"] != "Identifier" or invocation["callee"]["name"] != fn["id"]["name"]
+            or result["type"] != ("ArrayExpression" if spread else "ObjectExpression")):
+        return query
+    stages = result["elements"] if spread else (result,)
+    expanded = freeze_node({**pipeline, "elements": elements[:-1] + stages})
+    expression = freeze_node({**call, "arguments": (expanded,)})
+    inspected = _inspect({"body": ({**statement, "expression": expression},)})
+    if inspected.api != "aggregate" or not inspected.structural_complete:
+        return query
+    return replace(inspected, syntax_tree=tree, source=query.source)

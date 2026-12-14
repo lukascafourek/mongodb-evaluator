@@ -1,12 +1,14 @@
 # Parser experiments
 
-Keep the original `BasicTests`, `TaskTests` and `HiddenTests` fixture directories under `Comparator/`. From the repository root, run:
+Requires Bash, Docker with Buildx and internet access. Keep `BasicTests/`, `TaskTests/` and `HiddenTests/` under `Comparator/`.
+
+Run from the repository root.
 
 ```sh
 bash Comparator/experiments/parsing/run.sh
 ```
 
-Requires Bash, Docker with Buildx, and internet access for the toolchain, dependencies and pinned third-party sources. Each run writes reports to a new directory under `Comparator/experiments/parsing/results/`. Read `summary.log` for the combined experimental results. The individual files provide detailed evidence.
+Each run creates a directory under `Comparator/experiments/parsing/results/`. Start with `summary.log` for an overview.
 
 | Experiment | Measurement | Reports |
 | --- | --- | --- |
@@ -21,4 +23,4 @@ Requires Bash, Docker with Buildx, and internet access for the toolchain, depend
 | Historical translator | Numeric types and sort keys | `translator.log` |
 | MongoDB | Stored types, field order and compound sorting | `mongo.log` |
 
-`queries.json` contains the shell corpus and targeted examples. `snapshots/shared/` contains the frozen before-roles parser. The runner rebuilds the other four versions locally from patches, without project history or current parser sources. The historical comparisons use the initial 50 grading cases where applicable. Differences on targeted examples are reported as findings.
+`queries.json` contains the query corpus and targeted examples. The runner reconstructs five parser versions from `snapshots/shared/` and local patches. Historical comparisons use the initial 50 grading cases where applicable.

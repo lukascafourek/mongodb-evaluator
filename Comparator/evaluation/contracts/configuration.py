@@ -49,6 +49,7 @@ class ConfigurationError(ValueError):
 
     def __init__(self, message, *, code="INVALID_COMPARISON_CONFIG", path=None,
                  field=None, command=None, task_id=None, case_id=None):
+        """Attach the proven cause and location to the exception."""
         super().__init__(message)
         self.code = code
         self.path = path
@@ -141,7 +142,7 @@ def resolve(task_id, override, preset=None):
         raise ConfigurationError("A required window needs a limit or skip", path="window")
     if window["mode"] == "unorderedLimit" and window["limit"] is None:
         raise ConfigurationError("unorderedLimit requires a limit", path="window.limit")
-    unknown = result["scoring"]["weights"].keys() - issue_weights().keys()
+    unknown = result["scoring"]["weights"].keys() - issue_catalog().keys()
     if unknown:
         raise ConfigurationError(f"Unknown scoring codes: {sorted(unknown)}", path="scoring.weights")
     explicit_paths = set(leaf_paths(override))
@@ -153,7 +154,14 @@ def resolve(task_id, override, preset=None):
     return ResolvedConfig(result, origins)
 
 @lru_cache(maxsize=1)
-def issue_weights():
-    """Read default issue coefficients from the common catalog, keyed by issue code."""
+def issue_catalog():
+    """Keep a cached mapping of issue codes to severity levels and default weights."""
+    catalog = {}
     with (COMMON / "issue_coefficients.csv").open(encoding="utf-8", newline="") as source:
-        return MappingProxyType({row["issue_code"]: row["default_weight"] for row in csv.DictReader(source)})
+        for row in csv.DictReader(source):
+            code, severity = row["issue_code"], row["severity"]
+            choices = catalog.setdefault(code, {})
+            if severity in choices:
+                raise ValueError(f"Duplicate coefficient for {code} ({severity})")
+            choices[severity] = row["default_weight"]
+    return MappingProxyType({code: MappingProxyType(rules) for code, rules in catalog.items()})

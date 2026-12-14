@@ -56,7 +56,11 @@ def computed_difference(ref, actual, rule, field, location):
         raise UnsupportedCase("Computed field requires comparable numeric values")
     if not ref.supported or not actual.supported:
         raise UnsupportedCase("Non-finite computed value")
-    tolerance = rule.get("numericTolerance", 0) if rule["role"] == "avg" else 0
+    if rule.get("dataType") == "int":
+        if ref.kind == Kind.DOUBLE or (ref.kind == Kind.JSON_NUMBER
+                                       and any(n != n.to_integral_value() for n in (ref.data, actual.data))):
+            raise UnsupportedCase("Integer metrics require integral values")
+    tolerance = rule.get("numericTolerance", 0) if rule.get("role") == "avg" else 0
     if ref.data == actual.data:
         return
     if tolerance and ref.kind in {Kind.DOUBLE, Kind.JSON_NUMBER}:
@@ -196,4 +200,6 @@ def compare_keyed_rows(reference, student, arrays, projection=None, computed=Non
     if relaxed_fields and not any(issue.code not in {"ACCEPTABLE_ORDER_DIFFERENCE"} for issue in findings):
         field = next(iter(relaxed_fields)) if len(relaxed_fields) == 1 else None
         findings.append(Finding("ACCEPTABLE_PROJECTION_DIFFERENCE", field))
+    if any(issue.code == "ARRAY_ORDER_MISMATCH" for issue in findings):
+        return findings
     return findings + accepted_array_findings(accepted_paths)

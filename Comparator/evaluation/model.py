@@ -14,6 +14,8 @@ class Finding:
     diagnostic_values: tuple[str | int | float | dict, str | int | float | dict] | None = None
     affected_ids: tuple[str, ...] = ()
     weight_override: float | None = None
+    fields: tuple[str, ...] = ()
+    expected_limit: int | None = None
 
 class UnsupportedCase(ValueError):
     """This integration cannot establish the requested grade."""

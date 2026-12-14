@@ -8,11 +8,13 @@ import unittest
 from unittest.mock import patch
 from Comparator.evaluation.contracts.configuration import read_json
 from Comparator.evaluation.run_report import run_cases
-from Comparator.evaluation.adapters.supported import SUPPORTED_CASES
+from Comparator.evaluation.adapters.supported import LIVE_CASES, STORED_ONLY, SUPPORTED_CASES
 from Comparator.parsing.results import parse_result
 from Comparator.tools.prototype_result_check import compare_grade
 from Comparator.evaluation.adapters import basic_tests
 from Comparator.evaluation.coordinator import evaluate
+from Comparator.evaluation.model import UnsupportedCase
+from Comparator.parsing.results import ResultParseError
 from Comparator.runtime.mongodb import IMAGE, SeededInstance
 from Comparator.runtime.live import MongoResults, live_pair
 from Comparator.tests.runtime.fixtures import CASES, TC01, fake_instance
@@ -24,6 +26,31 @@ def run_live(evidence):
 
 class RuntimeTests(unittest.TestCase):
     """Check the live runtime behavior for a single test case and the Docker acceptance run."""
+
+    def test_acceptance_modes_cover_the_selection(self):
+        """Verify that the supported cases and live cases are consistent with the stored-only cases."""
+        self.assertEqual(len(SUPPORTED_CASES), 196)
+        self.assertEqual(len(LIVE_CASES), 193)
+        self.assertEqual(set(SUPPORTED_CASES) - set(LIVE_CASES), STORED_ONLY)
+        self.assertEqual(tuple(folder.name for folder in basic_tests.live_case_directories()), LIVE_CASES)
+
+    def test_malformed_result_is_independent_of_student_syntax(self):
+        """Distinguish between a malformed result and a student syntax error in the live runtime."""
+        source = CASES / sorted(STORED_ONLY)[0]
+        case = basic_tests.load_case(source)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            provider = basic_tests.StoredResults(folder)
+            copyfile(source / "ref_result.out", folder / "ref_result.out")
+            (folder / "stud_result.out").write_text("[", encoding="utf-8")
+            grade = evaluate(case, provider, basic_tests)
+            self.assertEqual([issue["code"] for issue in grade["issues"]], ["INVALID_OUTPUT"])
+            (folder / "stud_result.out").write_text("[]", encoding="utf-8")
+            with self.assertRaises(UnsupportedCase):
+                evaluate(case, provider, basic_tests)
+            (folder / "ref_result.out").write_text("[", encoding="utf-8")
+            with self.assertRaises(ResultParseError):
+                evaluate(case, provider, basic_tests)
 
     def test_state_checks_and_cleanup(self):
         """Verify that the runtime detects state changes and cleans up the database instances."""
@@ -96,7 +123,7 @@ class RuntimeTests(unittest.TestCase):
             self.skipTest("requires Docker")
         with tempfile.TemporaryDirectory() as tmp:
             folders = []
-            for case_id in SUPPORTED_CASES:
+            for case_id in LIVE_CASES:
                 folder = Path(tmp) / case_id
                 folder.mkdir()
                 for name in ("query_provenance.json", "comparison.json",
@@ -106,7 +133,7 @@ class RuntimeTests(unittest.TestCase):
             report = run_cases(folders, "batch", live=True, shared=shared)
         self.assertNotIn("runtimeError", report)
         self.assertEqual(report["source"], "mongodb")
-        self.assertEqual([r["caseId"] for r in report["cases"]], list(SUPPORTED_CASES))
+        self.assertEqual([r["caseId"] for r in report["cases"]], list(LIVE_CASES))
         used_containers = set()
         executed_cases = 0
         for record in report["cases"]:

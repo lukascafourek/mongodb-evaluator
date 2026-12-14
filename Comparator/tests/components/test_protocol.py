@@ -50,3 +50,6 @@ class InputProtocolTests(unittest.TestCase):
                 self.assertEqual(compare_grade(read_json(folder / "expected.json"), grade), [])
                 if any(issue["code"] == "EVALUATION_UNAVAILABLE" for issue in grade["issues"]):
                     self.assertEqual(grade["executionStatus"], "unavailable")
+
+if __name__ == "__main__":
+    unittest.main()

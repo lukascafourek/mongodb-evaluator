@@ -7,7 +7,7 @@ from bson.errors import BSONError
 from bson.regex import Regex
 from Comparator.parsing.ast_nodes import integer, is_number, field_pairs, is_string
 
-READ_METHODS = frozenset({"find", "findOne", "aggregate", "countDocuments"})
+READ_METHODS = frozenset({"find", "findOne", "aggregate", "countDocuments", "distinct"})
 READ_STAGES = frozenset({"$match", "$project", "$addFields", "$sort", "$skip", "$limit",
                          "$group", "$unwind", "$set", "$count", "$lookup"})
 _NUMERIC_TAGS = {"NumberInt": "$numberInt", "NumberLong": "$numberLong", "NumberDecimal": "$numberDecimal"}
@@ -109,3 +109,31 @@ def read_command(source, analysis):
     if analysis.api == "aggregate" and len(base) == 2 and base[1] == {"promoteValues": False}:
         base.pop()
     return ReadCommand(analysis.collection, analysis.api, base, modifiers)
+
+def split_terminal_window(command):
+    """Split a terminal window aggregate into its stages, skip, and limit, or raise ValueError."""
+    if command.method != "aggregate" or len(command.arguments) != 1 or command.modifiers:
+        raise ValueError("Window analysis requires one aggregate pipeline")
+    stages = list(command.arguments[0])
+    limit = stages.pop()["$limit"] if stages and "$limit" in stages[-1] else None
+    skip = stages.pop()["$skip"] if stages and "$skip" in stages[-1] else 0
+    if type(skip) is not int or skip < 0 or (limit is not None and (type(limit) is not int or limit <= 0)):
+        raise ValueError("Window bounds must be literal integers")
+    if not stages or "$sort" not in stages[-1]:
+        raise ValueError("Terminal windows require an explicit preceding sort")
+    # Only deterministic filters and projections are supported in the shared source.
+
+    def supported(value):
+        """Check that a BSON value is supported in a shared source pipeline before the window sort."""
+        if isinstance(value, dict):
+            return all((not key.startswith("$") or key in {"$in", "$max", "$size"})
+                       and supported(item) for key, item in value.items())
+        if isinstance(value, list):
+            return all(supported(item) for item in value)
+        return not (isinstance(value, str) and value.startswith("$$"))
+
+    for stage in stages[:-1]:
+        name, expression = next(iter(stage.items()))
+        if name not in {"$match", "$project"} or not supported(expression):
+            raise ValueError("Unsupported stage before the window sort")
+    return stages, skip, limit

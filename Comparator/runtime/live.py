@@ -7,12 +7,19 @@ from pathlib import Path
 from deepdiff import DeepDiff
 from pymongo import timeout
 from Comparator.evaluation.model import UnsupportedCase
-from Comparator.parsing.read_commands import READ_METHODS, read_command
+from Comparator.parsing.read_commands import READ_METHODS, read_command, split_terminal_window
 from Comparator.parsing.results import ResultLimitError, parse_bson_rows, parse_result
 from Comparator.runtime.mongodb import IMAGE, SeededInstance, database_state, seeded_instance
 
 SEED = (Path(__file__).resolve().parents[1] / "BasicTests/dataset" / "prague_course_dataset_en_ascii.mongodb.js")
 QUERY_TIMEOUT_SECONDS = 8
+
+def bounded_rows(values, *, distinct=False):
+    """Keep the number of returned rows within a reasonable limit, and parse them into a structured result."""
+    try:
+        return parse_bson_rows(values, distinct=distinct)
+    except ResultLimitError as exc:
+        raise UnsupportedCase(str(exc)) from exc
 
 def query_rows(db, command):
     """Run a single query against a seeded database and return its rows."""
@@ -22,8 +29,9 @@ def query_rows(db, command):
             or any(method not in {"sort", "skip", "limit"} for method, _ in command.modifiers)):
         raise UnsupportedCase("Unsupported live cursor modifiers")
     coll = db[command.collection]
-    # The timeout context manager is used to limit the execution time of the query to avoid long-running operations.
     with timeout(QUERY_TIMEOUT_SECONDS):
+        if command.method == "distinct":
+            return bounded_rows(coll.distinct(*command.arguments), distinct=True)
         if command.method == "countDocuments":
             query_filter = command.arguments[0] if command.arguments else {}
             count = coll.count_documents(query_filter, allowDiskUse=False)
@@ -42,11 +50,8 @@ def query_rows(db, command):
         else:
             cursor = coll.aggregate(command.arguments[0], allowDiskUse=False)
         with cursor:
-            try:
-                result = parse_bson_rows(cursor)
-                return replace(result, shape="document") if command.method == "findOne" else result
-            except ResultLimitError as exc:
-                raise UnsupportedCase(str(exc)) from exc
+            result = bounded_rows(cursor)
+            return replace(result, shape="document") if command.method == "findOne" else result
 
 @dataclass
 class DatabasePair:
@@ -112,6 +117,14 @@ class MongoResults:
                 instance["returnedRows"] = len(rows.occurrences)
             sides.append(rows)
         return sides[0], sides[1]
+
+    def full_reference(self, case, reference):
+        """Read the full reference query result, without any limit on the number of returned rows."""
+        command = read_command(case.reference.source, reference)
+        stages, _, _ = split_terminal_window(command)
+        rows = query_rows(self.pair.instances["reference"].database, replace(command, arguments=[stages]))
+        self.evidence["instances"]["reference"]["fullReferenceRows"] = len(rows.occurrences)
+        return rows
 
 @contextmanager
 def live_providers(shared, batch):

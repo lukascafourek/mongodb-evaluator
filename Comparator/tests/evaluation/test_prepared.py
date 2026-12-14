@@ -1,6 +1,6 @@
 """Tests for the prepared evaluation and grading of stored results."""
 from collections import Counter
-from contextlib import nullcontext, redirect_stdout
+from contextlib import contextmanager, nullcontext, redirect_stdout
 from io import StringIO
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -15,10 +15,9 @@ from pathlib import Path
 from Comparator.evaluation.contracts.configuration import read_json
 from Comparator.evaluation.coordinator import evaluate
 from Comparator.evaluation.run_report import run_cases
-from Comparator.evaluation.model import EvaluationCase, QuerySource
-from Comparator.evaluation.model import UnsupportedCase
+from Comparator.evaluation.model import EvaluationCase, QuerySource, UnsupportedCase
 from Comparator.evaluation.adapters import basic_tests
-from Comparator.evaluation.adapters.supported import SUPPORTED_CASES
+from Comparator.evaluation.adapters.supported import SUPPORTED_CASES, load_selection
 from Comparator.parsing.results import parse_result
 from Comparator.tools.prototype_result_check import compare_grade, read_grade
 from Comparator.evaluation.__main__ import main
@@ -26,6 +25,12 @@ from Comparator.evaluation.__main__ import main
 BASIC = Path(__file__).resolve().parents[2] / "BasicTests"
 CASES = BASIC / "cases"
 TC01 = CASES / "TC01_F1_correct_exact_reference_shape"
+
+@contextmanager
+def copied_case(source=TC01):
+    """Keep a temporary copy of a prepared case folder for evaluation, excluding the expected grade file."""
+    with tempfile.TemporaryDirectory() as tmp:
+        yield shutil.copytree(source, Path(tmp) / source.name, ignore=shutil.ignore_patterns("expected.json"))
 
 def stored_pair(reference, student):
     """Provide a pair of stored results for evaluation, given the reference and student JSON strings."""
@@ -42,9 +47,8 @@ class PreparedIntegrationTests(unittest.TestCase):
     def test_relaxed_projection_still_checks_common_values(self):
         """A shape mismatch in a nested field is still reported even when the projection is relaxed."""
         case = basic_tests.load_case(CASES / "TC3_015_nested_mixed_projection_correct")
-        reference = parse_result('[{"id":"one","profile":{"city":"Prague","district":"Old Town"}}]', shape="rows")
-        student = parse_result('[{"id":"one","profile":{"city":"Brno"}}]', shape="rows")
-        provider = SimpleNamespace(results=lambda *args: (reference, student))
+        provider = stored_pair('[{"id":"one","profile":{"city":"Prague","district":"Old Town"}}]',
+                               '[{"id":"one","profile":{"city":"Brno"}}]')
         grade = evaluate(case, provider, basic_tests)
         self.assertEqual(grade["verdict"], "INCORRECT")
         self.assertEqual([(issue["code"], issue["field"]) for issue in grade["issues"]],
@@ -122,12 +126,22 @@ class PreparedIntegrationTests(unittest.TestCase):
             self.assertEqual(read_json(Path(tmp) / "run.json")["cases"][0]["grade"], json.loads(actual))
         self.assertEqual(compare_grade(read_grade(TC01 / "expected.json"), json.loads(actual)), [])
 
+    def test_selection_rejects_duplicate_ids_and_unknown_modes(self):
+        """Reject a selection file that contains duplicate case IDs or an unknown acceptance mode."""
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "selection.csv"
+            for row in ("TC1,shared_dataset", "TC2,unknown"):
+                with self.subTest(row=row):
+                    path.write_text(f"case_id,acceptance_mode\nTC1,shared_dataset\n{row}\n", encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        load_selection(path)
+
     def test_batch_cli_saves_one_file(self):
         """Check that the CLI produces a single report file with all cases and their grades."""
         with (BASIC / "prototype_selection.csv").open(encoding="utf-8") as selection:
             required = {r["case_id"] for r in csv.DictReader(selection)}
         self.assertEqual(SUPPORTED_CASES, tuple(sorted(set(SUPPORTED_CASES))))
-        self.assertTrue(set(SUPPORTED_CASES) <= required)
+        self.assertEqual(set(SUPPORTED_CASES), required)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "grades.json"
             command = [sys.executable, "-m", "Comparator.evaluation", "--all", "--output", str(path)]
@@ -169,13 +183,11 @@ class PreparedIntegrationTests(unittest.TestCase):
 
     def test_configuration_error_cli_and_distinct_failures(self):
         """Return a grade for invalid JSON or settings, but not for missing files or runtime failures."""
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp) / TC01.name
-            shutil.copytree(TC01, folder)
+        with copied_case() as folder:
             path = folder / "comparison.json"
             original = path.read_text()
             path.write_text('{"projection": {}, "projection": {}}', encoding="utf-8")
-            report_path = Path(tmp) / "report.json"
+            report_path = folder.parent / "report.json"
             with patch.object(basic_tests, "session") as session, redirect_stdout(StringIO()) as stdout:
                 status = main([str(folder), "--live", "--output", str(report_path)])
                 session.assert_not_called()
@@ -219,9 +231,7 @@ class PreparedIntegrationTests(unittest.TestCase):
     def test_student_command_policy(self):
         """Check that the evaluation rejects a student query that violates the required and forbidden command policy."""
         source = CASES / "TC2_001A_from_TC01_F1_correct_exact_reference_shape"
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp) / source.name
-            shutil.copytree(source, folder)
+        with copied_case(source) as folder:
             path = folder / "comparison.json"
             config = read_json(path)
             config["policy"].update(requiredCommands=["find"], forbiddenCommands=["$project"])
@@ -237,9 +247,7 @@ class PreparedIntegrationTests(unittest.TestCase):
 
     def test_evaluation_without_expected_grade(self):
         """Grade without an oracle file and reject an unsupported change in row membership."""
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp) / TC01.name
-            shutil.copytree(TC01, folder, ignore=shutil.ignore_patterns("expected.json"))
+        with copied_case() as folder:
             self.assertEqual(evaluate_prepared(folder)["verdict"], "CORRECT")
             output = folder / "stud_result.out"
             rows = read_json(output)
@@ -250,9 +258,7 @@ class PreparedIntegrationTests(unittest.TestCase):
 
     def test_unsupported_settings_stop_before_grading(self):
         """Reject a case with an unsupported projection mode before attempting to grade it."""
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp) / TC01.name
-            shutil.copytree(TC01, folder)
+        with copied_case() as folder:
             path = folder / "comparison.json"
             config = read_json(path)
             config["projection"]["allowFlattenedNestedObjects"] = True

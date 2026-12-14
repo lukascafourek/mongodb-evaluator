@@ -1,5 +1,6 @@
 """Typed occurrence keys and pairing under the task's array policy."""
 from collections import Counter, defaultdict, deque
+from Comparator.evaluation.model import UnsupportedCase
 from Comparator.values import Kind
 
 def signature(value, path, arrays):
@@ -39,3 +40,17 @@ def array_changes(left, right, path, arrays):
             matches = paired(left.data, right.data, a, b)
         for ref, student in matches:
             yield from array_changes(ref, student, path, arrays)
+
+def visible_keys(rows, fields):
+    """Build an unambiguous identity from the scalar fields visible on both sides."""
+    keys = []
+    for row in rows:
+        if not all(path in row for path in fields):
+            raise UnsupportedCase("A common projection field is missing on some rows")
+        values = [row[path] for path in fields]
+        if any(not v.supported or v.kind in {Kind.ARRAY, Kind.DOCUMENT, Kind.NULL, Kind.MISSING} for v in values):
+            raise UnsupportedCase("Projection matching requires comparable visible scalar fields")
+        keys.append(tuple((v.kind, v.data) for v in values))
+    if len(set(keys)) != len(keys):
+        raise UnsupportedCase("Visible projection does not distinguish row occurrences")
+    return keys

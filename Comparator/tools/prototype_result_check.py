@@ -18,7 +18,6 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from Comparator.tools.git_metadata import revision
 from Comparator import strict_json
-from Comparator.evaluation.adapters.supported import SUPPORTED_CASES
 
 COMPARATOR = Path(__file__).resolve().parents[1]
 CASE_ID = re.compile(r"^[A-Za-z0-9_]+$")
@@ -74,23 +73,14 @@ def same_issues(expected: object, actual: object) -> bool:
         return False
     if Counter(i["code"] for i in expected) != Counter(i["code"] for i in actual):
         return False
-    for code in {i["code"] for i in expected}:
-        required = [i for i in expected if i["code"] == code]
-        observed = [i for i in actual if i["code"] == code]
-        # Use a bipartite graph to find a maximum matching between expected and actual issues with the same code.
-        graph = Graph()
-        expected_nodes = [("expected", i) for i in range(len(required))]
-        actual_nodes = [("actual", i) for i in range(len(observed))]
-        graph.add_nodes_from(expected_nodes)
-        graph.add_nodes_from(actual_nodes)
-        graph.add_edges_from((left, right)
-                             for left, wanted in zip(expected_nodes, required)
-                             for right, got in zip(actual_nodes, observed)
-                             if issue_matches(wanted, got))
-        matching = maximum_matching(graph, top_nodes=expected_nodes)
-        if any(node not in matching for node in expected_nodes):
-            return False
-    return True
+    # Each occurrence needs its own match. The required code is part of issue_matches.
+    size = len(expected)
+    graph = Graph()
+    graph.add_nodes_from(range(2 * size))
+    graph.add_edges_from((i, size + j) for i, wanted in enumerate(expected)
+                         for j, got in enumerate(actual) if issue_matches(wanted, got))
+    # NetworkX records both endpoints of each pair, so a complete match has twice as many entries.
+    return len(maximum_matching(graph, top_nodes=range(size))) == 2 * size
 
 def compare_grade(expected: dict, actual: object) -> list[str]:
     """Compare an expected and actual grade JSON object, returning a list of differences."""
@@ -131,7 +121,7 @@ def report_cases(report: dict) -> dict:
     return records
 
 def run(selection: Path, index: Path, basic: Path, results: Path,
-        output: Path, *, from_report: bool = False, required_cases=None) -> tuple[dict, int]:
+        output: Path, *, from_report: bool = False, all_supported=False) -> tuple[dict, int]:
     """Run the independent comparator grade check and return the report and exit code."""
     chosen = read_csv(selection)
     indexed = {row["case_id"]: row for row in read_csv(index)}
@@ -143,9 +133,13 @@ def run(selection: Path, index: Path, basic: Path, results: Path,
     if from_report:
         evaluation = read_grade(results)
         cases = report_cases(evaluation)
-        if required_cases is not None and set(required_cases) != cases.keys():
-            missing = sorted(set(required_cases) - cases.keys())
-            extra = sorted(cases.keys() - set(required_cases))
+        required_cases = selected_ids
+        if all_supported and evaluation.get("source") == "mongodb":
+            stored_only = {row["case_id"] for row in chosen if row.get("acceptance_mode") == "invalid_output_contract"}
+            required_cases = selected_ids - stored_only
+        if all_supported and required_cases != cases.keys():
+            missing = sorted(required_cases - cases.keys())
+            extra = sorted(cases.keys() - required_cases)
             raise ValueError(f"All-supported report coverage differs: missing={missing}, extra={extra}")
         unknown = cases.keys() - selected_ids
         if unknown:
@@ -222,16 +216,13 @@ def main() -> int:
     parser.add_argument("--all-supported", action="store_true",
                         help="Require a report covering every supported evaluator case")
     args = parser.parse_args()
-    required_cases = None
-    if args.all_supported:
-        if args.report is None:
-            parser.error("--all-supported requires --report")
-        required_cases = SUPPORTED_CASES
+    if args.all_supported and args.report is None:
+        parser.error("--all-supported requires --report")
     destination = args.output or (COMPARATOR / "tools" / "logs" /
                                   f"prototype_{datetime.now(timezone.utc):%Y%m%d_%H%M%S_%f}_{uuid4().hex[:8]}.json")
     try:
         report, status = run(args.selection, args.index, args.basic_dir, args.report or args.results_dir,
-                             destination, from_report=args.report is not None, required_cases=required_cases)
+                             destination, from_report=args.report is not None, all_supported=args.all_supported)
     except (OSError, ValueError, KeyError) as exc:
         parser.error(str(exc))
     print(f"Checked {report['caseCount']} grade cases: {report['counts']}")

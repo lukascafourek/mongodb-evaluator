@@ -61,3 +61,6 @@ class PresetResolutionTests(unittest.TestCase):
                          {"scoring": {"weights": {"UNKNOWN_ISSUE": 0.5}}}]:
             with self.subTest(override=override), self.assertRaises(ValueError):
                 resolve("F1", override)
+
+if __name__ == "__main__":
+    unittest.main()
