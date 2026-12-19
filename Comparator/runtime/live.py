@@ -59,6 +59,7 @@ class DatabasePair:
     image: str
     seed_hash: str
     instances: dict[str, SeededInstance]
+    inventory: dict[str, int]
 
     def check_state(self, evidence):
         """Record the initial state of both databases and verify they match the shared seed inventory."""
@@ -67,8 +68,8 @@ class DatabasePair:
         for side, instance in self.instances.items():
             state = database_state(instance.database)
             evidence["instances"][side] = {"container": instance.name, "initialState": state}
-            if {k: v["documents"] for k, v in state.items()} != {"students": 40, "subjects": 20}:
-                raise RuntimeError("Loaded database does not match the shared BasicTests seed inventory")
+            if {k: v["documents"] for k, v in state.items()} != self.inventory:
+                raise RuntimeError("Loaded database does not match the expected seed inventory")
             states[side] = state
         evidence["sameInitialState"] = states["reference"] == states["student"]
         if not evidence["sameInitialState"]:
@@ -78,17 +79,16 @@ class DatabasePair:
         return states["reference"]
 
 @contextmanager
-def live_pair():
-    """Acquire two seeded databases for this evaluation only, and record their initial state."""
-    seed = SEED.read_bytes()
+def live_pair(seed_path=SEED, inventory=(("students", 40), ("subjects", 20))):
+    """Seed two independent MongoDB instances from the same inventory and yield them as a DatabasePair."""
+    seed = seed_path.read_bytes()
     script = seed.decode("utf-8")
-    with seeded_instance(IMAGE, script) as reference:
-        # The tag may move between starts. Pin the student to the image of the running reference.
-        with seeded_instance(reference.image_id, script) as student:
-            if student.image_id != reference.image_id:
-                raise RuntimeError("MongoDB containers use different images")
-            yield DatabasePair(reference.image_id, hashlib.sha256(seed).hexdigest(),
-                               {"reference": reference, "student": student})
+    with (seeded_instance(IMAGE, script) as reference,
+          seeded_instance(reference.image_id, script) as student):
+        if student.image_id != reference.image_id:
+            raise RuntimeError("MongoDB containers use different images")
+        yield DatabasePair(reference.image_id, hashlib.sha256(seed).hexdigest(),
+                           {"reference": reference, "student": student}, dict(inventory))
 
 @dataclass
 class MongoResults:
@@ -127,21 +127,21 @@ class MongoResults:
         return rows
 
 @contextmanager
-def live_providers(shared, batch):
+def live_providers(shared, batch, *, pair_factory=live_pair):
     """Manage the acquisition of seeded database pairs for a batch of evaluations, either shared or per-case."""
     batch["containerMode"] = "shared" if shared else "per-case"
 
     @contextmanager
     def per_case(folder, record):
         """Acquire two seeded databases for this evaluation only."""
-        with live_pair() as pair:
+        with pair_factory() as pair:
             record["runtime"] = {}
             yield MongoResults(pair, record["runtime"])
 
     if not shared:
         yield per_case
         return
-    with live_pair() as pair:
+    with pair_factory() as pair:
         batch["initialization"] = {}
         baseline = pair.check_state(batch["initialization"])
 

@@ -1,0 +1,10 @@
+{
+  "preset": "REFERENCE_COMPATIBLE",
+  "scoring": {
+    "aggregationMode": "productIssueWeights",
+    "weights": {
+      "MISSING_FIELD": 0.5
+    },
+    "suppressDuplicateCauses": true
+  }
+}

@@ -19,3 +19,13 @@ Logs go to `Comparator/tools/logs/` or the file specified by `--output`.
 | 3 | Missing grades or runtime error without a mismatch |
 
 See [regenerating MQL expressions](../parsing/README.md#regenerating-mql-expressions) for the YAML catalogue generator.
+
+## Thesis graphs (manual)
+
+```sh
+python -m pip install "matplotlib>=3.6"
+python Comparator/tools/generate_graphs.py
+```
+
+This writes `rule_coverage.pdf` and `verdict_distribution.pdf` to `results/graphs/`.
+Add `--report results/all-supported.json` to use recorded verdicts from the complete stored-result run above instead of expected verdicts.

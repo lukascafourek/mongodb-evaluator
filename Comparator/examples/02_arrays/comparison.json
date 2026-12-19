@@ -1,0 +1,10 @@
+{
+  "preset": "REFERENCE_COMPATIBLE",
+  "arrays": {
+    "paths": {
+      "chapters": {
+        "order": "respect"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "taskId": "window",
+  "caseId": "03_window",
+  "verdict": "INCORRECT",
+  "weight": 0.0,
+  "issues": [
+    {
+      "code": "WRONG_SKIP_VALUE",
+      "weight": 0.0,
+      "expected": 1,
+      "actual": 2
+    }
+  ]
+}

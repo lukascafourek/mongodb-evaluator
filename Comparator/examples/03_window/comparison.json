@@ -1,0 +1,19 @@
+{
+  "preset": "REFERENCE_COMPATIBLE",
+  "order": {
+    "mode": "byFields",
+    "fields": [
+      {
+        "field": "price",
+        "direction": 1
+      }
+    ]
+  },
+  "window": {
+    "mode": "required",
+    "limit": 2,
+    "skip": 1,
+    "referenceResultIsWindowed": true,
+    "fullReferenceFile": "ref_full_result.out"
+  }
+}

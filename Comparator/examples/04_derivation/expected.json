@@ -1,0 +1,12 @@
+{
+  "taskId": "derivation",
+  "caseId": "04_derivation",
+  "verdict": "NEEDS_REVIEW",
+  "weight": null,
+  "issues": [
+    {
+      "code": "QUERY_EVIDENCE_UNAVAILABLE",
+      "weight": null
+    }
+  ]
+}

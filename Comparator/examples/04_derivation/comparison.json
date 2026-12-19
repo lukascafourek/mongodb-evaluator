@@ -1,0 +1,10 @@
+{
+  "preset": "REFERENCE_COMPATIBLE",
+  "computedFields": [
+    {
+      "referenceField": "total",
+      "requireDerivedValue": true,
+      "isPrimaryGoal": true
+    }
+  ]
+}
