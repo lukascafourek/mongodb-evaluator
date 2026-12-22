@@ -3,7 +3,7 @@ from collections import Counter
 from dataclasses import replace
 from Comparator.evaluation.comparison.arrays import accepted_array_findings, compare_array
 from Comparator.evaluation.comparison.fields import compare_keyed_rows, numeric_evidence
-from Comparator.evaluation.comparison.matching import array_changes, paired, signature, visible_keys
+from Comparator.evaluation.comparison.matching import array_changes, index_visible, ordered_signature, paired, signature
 from Comparator.evaluation.model import Finding, UnsupportedCase
 from Comparator.values import Kind
 
@@ -35,9 +35,8 @@ def compare(reference, student, arrays):
     if len(student) < len(reference):
         # Establish a strict subset of whole rows before attributing the count
         # difference. Other value or array changes need separate diagnostics.
-        ordered = {"defaultOrder": "respect", "paths": {}}
-        available = Counter(signature(row, (), ordered) for row in reference)
-        returned = Counter(signature(row, (), ordered) for row in student)
+        available = Counter(map(ordered_signature, reference))
+        returned = Counter(map(ordered_signature, student))
         if returned <= available:
             return [Finding("MISSING_DOCUMENT", expected_count=len(reference), actual_count=len(student))]
         raise UnsupportedCase("Shorter result also contains changed or unexpected rows")
@@ -57,7 +56,7 @@ def compare(reference, student, arrays):
         if missing:
             columns = list(missing_columns(reference, missing))
             reference = without_fields(reference, missing)
-            ids = tuple(row.field("id").data for row in reference if row.field("id").kind == Kind.STRING)
+            ids = tuple(value.data for row in reference if (value := row.field("id")).kind == Kind.STRING)
             affected = ids if len(set(ids)) == len(reference) else ()
             for name, path in columns:
                 findings.append(Finding("MISSING_FIELD", name, path, affected_ids=affected))
@@ -84,6 +83,29 @@ def visible_leaves(document, prefix=()):
         else:
             yield path, value
 
+def _array_fields(fields, reference, student):
+    """Separate the shared paths that are arrays in every row from the scalar identity fields."""
+    for path in fields:
+        kinds = {row[path].kind if path in row else Kind.MISSING for side in (reference, student) for row in side}
+        if Kind.ARRAY in kinds:
+            if kinds != {Kind.ARRAY} or any(not part.isidentifier() for part in path):
+                raise UnsupportedCase("Shared array paths must be unambiguous and present in every row")
+            yield path
+
+def _membership_difference(expected, actual):
+    """Classify the difference between two sets of row identities as missing or extra."""
+    if expected < actual:
+        return Finding("EXTRA_DOCUMENT", expected_count=len(expected), actual_count=len(actual))
+    if len(expected) != len(actual):
+        raise UnsupportedCase("Different row counts with missing or changed identities")
+    # Each common column must be disjoint before attributing the difference to selection.
+    reference_columns = zip(*expected, strict=True)
+    student_columns = zip(*actual, strict=True)
+    for ref, stud in zip(reference_columns, student_columns, strict=True):
+        if not set(ref).isdisjoint(stud):
+            raise UnsupportedCase("Common fields only partially identify the differing rows")
+    return Finding("WRONG_DOCUMENT_SET")
+
 def compare_visible_rows(reference, student, arrays=None):
     """Compare the visible scalar fields of each row and report differences in membership or order."""
     if not reference or not student:
@@ -92,49 +114,32 @@ def compare_visible_rows(reference, student, arrays=None):
     student = [dict(visible_leaves(row)) for row in student]
     left = {path for row in reference for path in row}
     right = {path for row in student for path in row}
-    fields = sorted(left & right)
+    fields = left & right
     if not fields:
         if len(reference) == len(student):
             return [Finding("NO_COMMON_VISIBLE_FIELDS")]
         raise UnsupportedCase("Different row counts without shared identity")
-    array_fields = []
-    if arrays:
-        for path in fields:
-            kinds = {row[path].kind if path in row else Kind.MISSING for side in (reference, student) for row in side}
-            if Kind.ARRAY in kinds:
-                if kinds != {Kind.ARRAY} or any(not part.isidentifier() for part in path):
-                    raise UnsupportedCase("Shared array paths must be unambiguous and present in every row")
-                array_fields.append(path)
-    if array_fields:
-        fields = sorted(set(fields) - set(array_fields))
-        if not fields:
-            raise UnsupportedCase("Array comparison requires a shared scalar identity")
-    expected = visible_keys(reference, fields)
-    actual = visible_keys(student, fields)
-    if array_fields and set(expected) != set(actual):
-        raise UnsupportedCase("Array differences require matching row identities")
-    if len(expected) != len(actual):
-        if set(expected) < set(actual):
-            return [Finding("EXTRA_DOCUMENT", expected_count=len(expected), actual_count=len(actual))]
-        raise UnsupportedCase("Different row counts with missing or changed identities")
-    if set(expected) != set(actual):
-        # A shared projection field is not sufficient to identify the differing rows.
-        # Report a membership difference only when every shared column is disjoint.
-        if any(set(a) & set(b) for a, b in zip(zip(*expected), zip(*actual))):
-            raise UnsupportedCase("Common fields only partially identify the differing rows")
-        return [Finding("WRONG_DOCUMENT_SET")]
+    array_fields = sorted(_array_fields(fields, reference, student)) if arrays else []
+    identity = sorted(fields.difference(array_fields))
+    if not identity:
+        raise UnsupportedCase("Array comparison requires a shared scalar identity")
+    expected = index_visible(reference, identity)
+    actual = index_visible(student, identity)
+    if expected.keys() != actual.keys():
+        if array_fields:
+            raise UnsupportedCase("Array differences require matching row identities")
+        return [_membership_difference(expected.keys(), actual.keys())]
     findings = []
     if array_fields:
-        by_key = dict(zip(actual, student))
         accepted_paths = set()
-        for key, row in zip(expected, reference):
+        for key, row in expected.items():
             for path in array_fields:
-                ref, observed = row[path], by_key[key][path]
-                findings.extend(compare_array(path, ref, observed, arrays, ".".join(path), accepted_paths))
+                findings.extend(compare_array(path, row[path], actual[key][path],
+                                              arrays, ".".join(path), accepted_paths))
         findings.extend(accepted_array_findings(accepted_paths))
     if left != right:
         findings.append(Finding("ACCEPTABLE_PROJECTION_DIFFERENCE"))
-    if expected != actual:
+    if list(expected) != list(actual):
         findings.append(Finding("ACCEPTABLE_ORDER_DIFFERENCE"))
     return findings
 
@@ -158,5 +163,4 @@ def compare_scalar_result(reference, student, scalar_policy):
         raise UnsupportedCase("Non-finite scalar metric")
     if expected.data == actual.data:
         return []
-    evidence = tuple(numeric_evidence(value.data) for value in (expected, actual))
-    return [Finding("WRONG_SINGLE_METRIC", diagnostic_values=evidence if None not in evidence else None)]
+    return [Finding("WRONG_SINGLE_METRIC", diagnostic_values=numeric_evidence(expected, actual))]

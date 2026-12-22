@@ -44,6 +44,28 @@ def sort_spec(method, node, call):
         fields.append((key, direction))
     return SortSpec(method, tuple(fields) if fields else None, span(call))
 
+def _filter_operators(key, key_node, value, record):
+    """Visit a filter operand for supported operators, and record their source spans."""
+    if key == "$where":
+        record(key, key_node)
+        return True
+    if key in {"$and", "$or", "$nor"}:
+        return _operators(value, "filter", record)
+    if key == "$expr":
+        return _operators(value, "expression", record)
+    if key.startswith("$"):
+        return False
+    if value["type"] != "ObjectExpression":
+        return True
+    complete = True
+    for op, arg in field_pairs(value) or ():
+        if op == "$elemMatch":
+            complete &= _operators(arg, "filter", record)
+        elif op.startswith("$") and op not in {"$eq", "$ne", "$in", "$nin", "$lt", "$lte", "$gt", "$gte",
+                                               "$exists", "$regex", "$options", "$type", "$size"}:
+            complete = False
+    return complete
+
 def _operators(node, context, record):
     """Inspect a literal object or array for supported operators, and record their source spans."""
     if node is None:
@@ -61,22 +83,7 @@ def _operators(node, context, record):
     complete = True
     for key, key_node, value in properties:
         if context == "filter":
-            if key == "$where":
-                record(key, key_node)
-            elif key in {"$and", "$or", "$nor"}:
-                complete &= _operators(value, "filter", record)
-            elif key == "$expr":
-                complete &= _operators(value, "expression", record)
-            elif key.startswith("$"):
-                complete = False
-            elif value["type"] == "ObjectExpression":
-                # A literal embedded document is data. Only selector operands use query grammar.
-                for op, arg in field_pairs(value) or ():
-                    if op == "$elemMatch":
-                        complete &= _operators(arg, "filter", record)
-                    elif op.startswith("$") and op not in {"$eq", "$ne", "$in", "$nin", "$lt", "$lte", "$gt", "$gte",
-                                                           "$exists", "$regex", "$options", "$type", "$size"}:
-                        complete = False
+            complete &= _filter_operators(key, key_node, value, record)
         elif context == "fields":
             complete &= _operators(value, "expression", record)
         elif key in {"$literal", "$const"}:

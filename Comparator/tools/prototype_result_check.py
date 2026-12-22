@@ -1,7 +1,6 @@
 """Independently compare saved comparator grades with existing BasicTests expectations."""
 from __future__ import annotations
 import argparse
-import csv
 import hashlib
 import json
 import re
@@ -17,6 +16,7 @@ from jsonschema import Draft202012Validator, validators
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from Comparator.tools.git_metadata import revision
+from Comparator.tools.report_inputs import index_cases, read_csv, report_cases
 from Comparator import strict_json
 
 COMPARATOR = Path(__file__).resolve().parents[1]
@@ -40,11 +40,6 @@ def digest(path: Path) -> str:
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
-def read_csv(path: Path) -> list[dict[str, str]]:
-    """Load a CSV file as a list of dicts, using the first row as field names."""
-    with path.open(encoding="utf-8-sig", newline="") as source:
-        return list(csv.DictReader(source))
-
 def same_value(a: object, b: object) -> bool:
     """Recursively compare two JSON values for equality, treating numbers with decimal precision."""
     if a is None or b is None:
@@ -58,7 +53,7 @@ def same_value(a: object, b: object) -> bool:
                 and all(same_value(a[key], b[key]) for key in a))
     if isinstance(a, list) or isinstance(b, list):
         return (isinstance(a, list) and isinstance(b, list) and len(a) == len(b)
-                and all(same_value(x, y) for x, y in zip(a, b)))
+                and all(same_value(x, y) for x, y in zip(a, b, strict=True)))
     return a == b
 
 def issue_matches(expected: dict, actual: dict) -> bool:
@@ -101,33 +96,12 @@ def compare_grade(expected: dict, actual: object) -> list[str]:
         errors.append("issues: occurrences or required diagnostic fields differ")
     return errors
 
-def report_cases(report: dict) -> dict:
-    """Extract a dictionary of evaluation cases from a main report, validating the structure."""
-    if not isinstance(report, dict) or report.get("mode") not in ("single", "batch"):
-        raise ValueError("Expected an evaluation report from main --output")
-    cases = report.get("cases")
-    if not isinstance(cases, list) or not cases or len(cases) != report.get("caseCount"):
-        raise ValueError("Empty or inconsistent evaluation case list")
-    if report["mode"] == "single" and len(cases) != 1:
-        raise ValueError("A single evaluation must contain one case")
-    records = {}
-    for case in cases:
-        if not isinstance(case, dict) or not isinstance(case.get("caseId"), str):
-            raise ValueError("Missing evaluation case ID")
-        cid = case["caseId"]
-        if cid in records:
-            raise ValueError(f"Duplicate evaluation case: {cid}")
-        records[cid] = case
-    return records
-
 def run(selection: Path, index: Path, basic: Path, results: Path,
         output: Path, *, from_report: bool = False, all_supported=False) -> tuple[dict, int]:
     """Run the independent comparator grade check and return the report and exit code."""
     chosen = read_csv(selection)
-    indexed = {row["case_id"]: row for row in read_csv(index)}
-    selected_ids = {r["case_id"] for r in chosen}
-    if not chosen or len(selected_ids) != len(chosen):
-        raise ValueError("Empty selection or duplicate selected case ID")
+    selected_ids = index_cases(chosen).keys()
+    indexed = index_cases(read_csv(index))
     cases = {}
     metadata = {}
     if from_report:
@@ -176,7 +150,7 @@ def run(selection: Path, index: Path, basic: Path, results: Path,
                     actual = read_grade(actual_file)
                 differences = compare_grade(expected, actual)
                 record.update(status="MATCH" if not differences else "MISMATCH", errors=differences)
-            except (ValueError, UnicodeError) as exc:
+            except ValueError as exc:
                 record.update(status="INVALID_JSON", errors=[str(exc)])
         records.append(record)
     counts = dict(sorted(Counter(r["status"] for r in records).items()))

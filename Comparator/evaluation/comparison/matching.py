@@ -3,6 +3,12 @@ from collections import Counter, defaultdict, deque
 from Comparator.evaluation.model import UnsupportedCase
 from Comparator.values import Kind
 
+_ORDERED = {"defaultOrder": "respect", "paths": {}}
+
+def ordered_signature(value):
+    """Compare values under the default order policy, ignoring any configured array multiplicities."""
+    return signature(value, (), _ORDERED)
+
 def signature(value, path, arrays):
     """Build a hashable key that preserves types and the configured array multiplicities."""
     if value.kind == Kind.DOCUMENT:
@@ -18,11 +24,11 @@ def signature(value, path, arrays):
 
 def paired(left, right, keys_left, keys_right):
     """Pair matching keys in encounter order, consuming each occurrence once."""
-    positions = defaultdict(deque)
-    for index, key in enumerate(keys_right):
-        positions[key].append(index)
-    for value, key in zip(left, keys_left):
-        yield value, right[positions[key].popleft()]
+    available = defaultdict(deque)
+    for key, value in zip(keys_right, right, strict=True):
+        available[key].append(value)
+    for key, value in zip(keys_left, left, strict=True):
+        yield value, available[key].popleft()
 
 def array_changes(left, right, path, arrays):
     """Called only for values known to match under the active order policy."""
@@ -34,23 +40,24 @@ def array_changes(left, right, path, arrays):
         a = [signature(v, path, arrays) for v in left.data]
         b = [signature(v, path, arrays) for v in right.data]
         if a == b:
-            matches = zip(left.data, right.data)
+            matches = zip(left.data, right.data, strict=True)
         else:
             yield path
             matches = paired(left.data, right.data, a, b)
         for ref, student in matches:
             yield from array_changes(ref, student, path, arrays)
 
-def visible_keys(rows, fields):
-    """Build an unambiguous identity from the scalar fields visible on both sides."""
-    keys = []
+def index_visible(rows, fields):
+    """Index rows in encounter order by the scalar fields visible on both sides."""
+    indexed = {}
     for row in rows:
         if not all(path in row for path in fields):
             raise UnsupportedCase("A common projection field is missing on some rows")
         values = [row[path] for path in fields]
         if any(not v.supported or v.kind in {Kind.ARRAY, Kind.DOCUMENT, Kind.NULL, Kind.MISSING} for v in values):
             raise UnsupportedCase("Projection matching requires comparable visible scalar fields")
-        keys.append(tuple((v.kind, v.data) for v in values))
-    if len(set(keys)) != len(keys):
-        raise UnsupportedCase("Visible projection does not distinguish row occurrences")
-    return keys
+        key = tuple((v.kind, v.data) for v in values)
+        if key in indexed:
+            raise UnsupportedCase("Visible projection does not distinguish row occurrences")
+        indexed[key] = row
+    return indexed

@@ -108,7 +108,7 @@ class MongoResults:
                 self.evidence["baselineDifferences"] = json.loads(differences.to_json())
                 raise RuntimeError("Database state differs from the shared batch baseline")
         sides = []
-        for side, command in zip(("reference", "student"), commands):
+        for side, command in zip(("reference", "student"), commands, strict=True):
             rows = query_rows(self.pair.instances[side].database, command)
             instance = self.evidence["instances"][side]
             if rows.shape == "scalar":

@@ -1,7 +1,7 @@
 """Match grouped results by visible labels before comparing order and declared metrics."""
 from Comparator.evaluation.comparison.arrays import accepted_array_findings, compare_array
 from Comparator.evaluation.comparison.fields import computed_difference
-from Comparator.evaluation.comparison.matching import visible_keys
+from Comparator.evaluation.comparison.matching import index_visible
 from Comparator.evaluation.model import Finding, UnsupportedCase
 from Comparator.values import Kind
 
@@ -43,6 +43,13 @@ def alias_findings(aliases, computed):
         yield Finding("FIELD_NAME_MISMATCH_ACCEPTED", fields=tuple(accepted),
                       field=accepted[0] if len(accepted) == 1 else None)
 
+def _index_groups(rows, columns, labels):
+    """Require that all rows have the same group fields and index them by visible labels."""
+    documents = [dict(row.data) for row in rows]
+    if any(document.keys() != columns for document in documents):
+        raise UnsupportedCase("Inconsistent group fields")
+    return index_visible(documents, labels)
+
 def compare_group_values(reference, student, computed, arrays, *, reference_order=False,
                          allow_aliases=False, ignore_projection=False, limited=False):
     """Match grouped results by visible labels before comparing order and declared metrics."""
@@ -57,15 +64,8 @@ def compare_group_values(reference, student, computed, arrays, *, reference_orde
                  and all(rule.get("dataType") == "int" for rule in computed.values()))
     if (not labels and not singleton) or not computed.keys() <= names:
         raise UnsupportedCase("Grouped results need visible labels and declared metrics")
-
-    def index(rows, columns):
-        """Map the visible label values to the corresponding row of declared metrics."""
-        documents = [dict(row.data) for row in rows]
-        if any(document.keys() != columns for document in documents):
-            raise UnsupportedCase("Inconsistent group fields")
-        return dict(zip(visible_keys(documents, labels), documents))
-
-    left, right = index(reference, names), index(student, actual_names)
+    left = _index_groups(reference, names, labels)
+    right = _index_groups(student, actual_names, labels)
     if limited:
         if not reference_labels <= actual_names or not right.keys() < left.keys():
             raise UnsupportedCase("Limited groups must form a strict subset")
@@ -100,13 +100,20 @@ def compare_group_values(reference, student, computed, arrays, *, reference_orde
         else:
             findings.append(Finding("ACCEPTABLE_ORDER_DIFFERENCE"))
     findings.extend(alias_findings(aliases, computed))
+    findings.extend(_metric_findings(left, right, labels, computed, arrays, aliases, missing))
+    return findings
+
+def _metric_findings(left, right, labels, computed, arrays, aliases, missing):
+    """Compare the computed fields for each group and report any violations."""
+    findings = []
     accepted_paths = set()
     for key, row in left.items():
+        student = right[key]
         selector = ", ".join(f"{name}={row[name].data!r}" for name in labels)
         for name, rule in computed.items():
             if name in missing:
                 continue
-            ref, actual = row[name], right[key][aliases.get(name, name)]
+            ref, actual = row[name], student[aliases.get(name, name)]
             location = f"$[{selector}].{name}" if selector else f"$[0].{name}"
             if rule.get("role") not in {"array", "pushArray"}:
                 findings.extend(computed_difference(ref, actual, rule, name, location))

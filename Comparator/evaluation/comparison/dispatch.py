@@ -12,52 +12,59 @@ def computed_field_index(rules):
         raise UnsupportedCase("Computed field names must be unambiguous")
     return indexed
 
+def _compare_distinct(ref_rows, stud_rows):
+    """Only keep result differences when the reference and student results have comparable shapes."""
+    if (ref_rows.shape == "rows" and stud_rows.shape == "values"
+            and any(value.kind != Kind.DOCUMENT for value in stud_rows.occurrences)):
+        return [Finding("RESULT_SHAPE_MISMATCH")]
+    raise UnsupportedCase("Distinct results require comparable element shapes")
+
+def _compare_derived(student, ref_rows, stud_rows, arrays):
+    """Keep result differences even when evidence for a required calculation is missing."""
+    if ref_rows.shape != "rows" or stud_rows.shape != "rows" or student.windows:
+        raise UnsupportedCase("Derived value checks require unwindowed rows")
+    findings = compare(ref_rows.occurrences, stud_rows.occurrences, arrays)
+    if getattr(student, "lineage_complete", False):
+        raise UnsupportedCase("Derived value verification requires lineage comparison")
+    return findings + [Finding("QUERY_EVIDENCE_UNAVAILABLE")]
+
 def compare_results(config, reference, student, ref_rows, stud_rows):
     """Choose the appropriate comparison for the reference and student results and return a list of findings."""
     if reference.collection != student.collection:
         raise UnsupportedCase("Queries read different collections")
     if reference.windows:
         raise UnsupportedCase("Query windows require additional evaluation")
-    if "values" in (ref_rows.shape, stud_rows.shape):
-        if (ref_rows.shape == "rows" and stud_rows.shape == "values"
-                and any(value.kind != Kind.DOCUMENT for value in stud_rows.occurrences)):
-            return [Finding("RESULT_SHAPE_MISMATCH")]
-        raise UnsupportedCase("Distinct results require comparable element shapes")
+    shapes = ref_rows.shape, stud_rows.shape
+    if "values" in shapes:
+        return _compare_distinct(ref_rows, stud_rows)
     if any(rule.get("requireDerivedValue") for rule in config["computedFields"]):
-        if ref_rows.shape != "rows" or stud_rows.shape != "rows" or student.windows:
-            raise UnsupportedCase("Derived value checks require unwindowed rows")
-        findings = compare(ref_rows.occurrences, stud_rows.occurrences, config["arrays"])
-        if not getattr(student, "lineage_complete", False):
-            findings.append(Finding("QUERY_EVIDENCE_UNAVAILABLE"))
-        else:
-            raise UnsupportedCase("Derived value verification requires lineage comparison")
-        return findings
+        return _compare_derived(student, ref_rows, stud_rows, config["arrays"])
     rules = computed_field_index(config["computedFields"])
     roles = {rule.get("role") for rule in rules.values()}
     order = config["order"]["mode"]
     projection = config["projection"]
     by_count = order == "byFields"
     by_reference = order == "matchReferenceOrder"
-    grouped_arrays = bool(roles & {"array", "pushArray"})
+    needs_groups = by_count or bool(roles & {"array", "pushArray"})
     integer_count = sum(rule.get("dataType") == "int" for rule in rules.values())
     if 0 < integer_count < len(rules):
         raise UnsupportedCase("Mixed integer and role-based metrics require separate evaluation")
     grouped = (bool(rules) or by_count) and reference.command_presence("$group") and student.command_presence("$group")
     metrics = grouped and roles <= {"avg", "count", "secondary"}
-    rows = ref_rows.shape == stud_rows.shape == "rows"
+    rows = shapes == ("rows", "rows")
     if "secondary" in roles and not metrics:
         raise UnsupportedCase("Secondary metric comparison requires grouped results")
     if by_reference and not (metrics and rows):
         raise UnsupportedCase("Reference order comparison requires grouped numeric metrics")
-    if grouped_arrays or by_count:
+    if needs_groups:
         if not grouped or student.windows or projection["mode"] != "exactReferenceShape":
             raise UnsupportedCase("Computed group comparison needs unwindowed grouped document results")
-    elif "scalar" in (ref_rows.shape, stud_rows.shape):
+    elif "scalar" in shapes:
         findings = compare_scalar_result(ref_rows, stud_rows, config["scalar"])
         if student.windows and not any(issue.code == "RESULT_SHAPE_MISMATCH" for issue in findings):
             raise UnsupportedCase("Query windows require additional evaluation")
         return findings
-    elif not (integer_count or (metrics and (by_reference or projection["mode"] == "ignore"))):
+    elif not integer_count and not (metrics and (by_reference or projection["mode"] == "ignore")):
         return document_findings(config, student, ref_rows, stud_rows, rules)
     if not rows or projection["paths"] or any(config["numeric"]["double"].values()):
         raise UnsupportedCase("Metrics require document rows and supported numeric settings")
@@ -70,7 +77,7 @@ def compare_results(config, reference, student, ref_rows, stud_rows):
         check_count_order(left, config["order"])
         check_count_order(right, config["order"])
     defaults = config["fieldDefaults"]["computedField"]
-    aliases = not (grouped_arrays or by_count) and defaults["allowDifferentName"] and not defaults["allowedAliases"]
+    aliases = not needs_groups and defaults["allowDifferentName"] and not defaults["allowedAliases"]
     return compare_group_values(left, right, rules, config["arrays"], reference_order=by_reference,
                                 limited=bool(student.windows), allow_aliases=aliases,
                                 ignore_projection=projection["mode"] == "ignore")
@@ -79,31 +86,31 @@ def document_findings(config, student, ref_rows, stud_rows, computed):
     """Compare document rows and return a list of findings."""
     if not ref_rows.occurrences:
         raise UnsupportedCase("Empty reference results require separate evidence checks")
+    projection = config["projection"]
+    arrays = config["arrays"]
+    left, right = ref_rows.occurrences, stud_rows.occurrences
     double = config["numeric"]["double"]
-    numeric_policy = bool(computed or any(double.values()))
-    if computed and any(double.values()):
+    tolerance = any(double.values())
+    if computed and tolerance:
         raise UnsupportedCase("Combined Double and computed-field tolerances require separate evaluation")
-    if numeric_policy and config["projection"]["mode"] == "ignore":
+    if (computed or tolerance) and projection["mode"] == "ignore":
         raise UnsupportedCase("Numeric policies require matched rows with visible identifiers")
-    if (ref_rows.shape == "document" and config["projection"]["mode"] == "exactReferenceShape"
-            and not config["projection"]["paths"] and not numeric_policy):
-        if student.windows and not getattr(student, "final_single_limit", False):
-            raise UnsupportedCase("Single-document comparison requires an unwindowed result or a final limit of one")
-        if len(stud_rows.occurrences) != 1:
-            raise UnsupportedCase("Single-document comparison requires exactly one student document")
-        return compare_single_document(ref_rows.occurrences[0], stud_rows.occurrences[0], config["arrays"])
-    if numeric_policy or config["projection"]["paths"]:
+    if computed or tolerance or projection["paths"]:
         if student.windows:
             raise UnsupportedCase("Query windows require additional evaluation")
-        findings = compare_keyed_rows(ref_rows.occurrences, stud_rows.occurrences,
-                                      config["arrays"], config["projection"], computed, double)
-    elif config["projection"]["mode"] == "ignore":
-        findings = compare_visible_rows(ref_rows.occurrences, stud_rows.occurrences, config["arrays"])
+        return compare_keyed_rows(left, right, arrays, projection, computed, double)
+    if projection["mode"] == "ignore":
+        findings = compare_visible_rows(left, right, arrays)
         # A student window cannot explain rows outside the unwindowed reference set.
         if student.windows and not any(issue.code == "WRONG_DOCUMENT_SET" for issue in findings):
             raise UnsupportedCase("Query windows require additional evaluation")
-    else:
-        if student.windows:
-            raise UnsupportedCase("Query windows require additional evaluation")
-        findings = compare(ref_rows.occurrences, stud_rows.occurrences, config["arrays"])
-    return findings
+        return findings
+    if ref_rows.shape == "document" and projection["mode"] == "exactReferenceShape":
+        if student.windows and not getattr(student, "final_single_limit", False):
+            raise UnsupportedCase("Single-document comparison requires an unwindowed result or a final limit of one")
+        if len(right) != 1:
+            raise UnsupportedCase("Single-document comparison requires exactly one student document")
+        return compare_single_document(left[0], right[0], arrays)
+    if student.windows:
+        raise UnsupportedCase("Query windows require additional evaluation")
+    return compare(left, right, arrays)

@@ -6,6 +6,9 @@ from Comparator.evaluation.adapters.basic_tests import (
 from Comparator.evaluation.adapters import basic_tests
 from Comparator.runtime.live import live_pair, live_providers
 
+__all__ = ["LIVE_SOURCE", "SUPPORTED_COMMANDS", "case_directories", "inspect_pair", "inspect_query",
+           "load_case", "session", "window_facts"]
+
 ROOT = Path(__file__).resolve().parent
 
 def case_directories():
@@ -17,7 +20,7 @@ def books_pair():
     return live_pair(ROOT / "books.mongodb.js", {"books": 4})
 
 def session(*, live, shared, batch):
-    """Reuse the basic_tests.session function to run the appendix examples."""
+    """Use the basic tests adapter to provide a session for the appendix examples."""
     if live:
         return live_providers(shared, batch, pair_factory=books_pair)
     return basic_tests.session(live=False, shared=shared, batch=batch)

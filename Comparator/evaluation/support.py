@@ -39,49 +39,60 @@ def supported_metrics(config, baseline):
             return False
     return True
 
+def _supported_window(config, baseline):
+    """Allow only window modes that are compatible with the comparison paths."""
+    window = config["window"]
+    default = baseline["window"]
+    if window["mode"] != "required" or window["limit"] is None or config["projection"] != baseline["projection"]:
+        return default
+    allowed = {**default, "mode": "required", "skip": window["skip"], "limit": window["limit"]}
+    if window["referenceResultIsWindowed"] and window["fullReferenceFile"] == "ref_full_result.out":
+        allowed.update(referenceResultIsWindowed=True, fullReferenceFile="ref_full_result.out")
+    return allowed
+
+def _supported_projection(projection, default):
+    """Allow only projection modes that are compatible with the comparison paths."""
+    modes = {"ignore", "exactReferenceShape"}
+    if projection["mode"] not in modes:
+        return default
+    for rule in projection["paths"].values():
+        if rule.keys() - {"mode", "requiredFields"} or rule.get("mode") not in modes:
+            return default
+        if not all(name.isidentifier() for name in rule.get("requiredFields", ())):
+            return default
+    return {**default, "mode": projection["mode"], "paths": projection["paths"]}
+
 def check_support(config, supported_commands):
-    """Raise UnsupportedCase if the configuration is not supported by this evaluation implementation."""
+    """Reject configurations that are not supported by this evaluation implementation."""
     baseline = repository_preset("REFERENCE_COMPATIBLE")
-    for key, value in baseline.items():
+    allowed = dict(baseline)
+    allowed["window"] = _supported_window(config, baseline)
+    allowed["projection"] = _supported_projection(config["projection"], baseline["projection"])
+    allowed["order"] = supported_order(config, baseline["order"])
+    if config["input"]["format"] in {"json", "extendedJson"}:
+        allowed["input"] = {**baseline["input"], "format": config["input"]["format"]}
+    if not config["analysis"]["fieldLineage"] and not config["computedFields"]:
+        allowed["analysis"] = {**baseline["analysis"], "fieldLineage": False}
+    allowed["numeric"] = {**baseline["numeric"], "double": config["numeric"]["double"]}
+    if supported_metrics(config, baseline):
+        allowed["computedFields"] = config["computedFields"]
+    if all(rule.keys() <= {"missingWeight"} for rule in config["regularFields"].values()):
+        allowed["regularFields"] = config["regularFields"]
+    defaults = baseline["fieldDefaults"]
+    regular = {**defaults["regularField"], "missingWeight": config["fieldDefaults"]["regularField"]["missingWeight"]}
+    allowed["fieldDefaults"] = {**defaults, "regularField": regular}
+    for key, value in allowed.items():
         if key in {"presetId", "description", "arrays", "scoring", "policy", "scalar"}:
             continue
-        if key == "window" and config[key]["mode"] == "required":
-            window = config[key]
-            if window["limit"] is not None and config["projection"] == baseline["projection"]:
-                value = {**value, "mode": "required", "skip": window["skip"], "limit": window["limit"]}
-                if window["referenceResultIsWindowed"] and window["fullReferenceFile"] == "ref_full_result.out":
-                    value.update(referenceResultIsWindowed=True, fullReferenceFile="ref_full_result.out")
-        if key == "input" and config[key]["format"] in {"json", "extendedJson"}:
-            value = {**value, "format": config[key]["format"]}
-        if key == "projection":
-            projection = config[key]
-            if projection["mode"] in {"ignore", "exactReferenceShape"} and all(
-                    rule.keys() <= {"mode", "requiredFields"} and
-                    rule.get("mode") in {"ignore", "exactReferenceShape"} and
-                    all(name.isidentifier() for name in rule.get("requiredFields", ()))
-                    for rule in projection["paths"].values()):
-                value = {**value, "mode": projection["mode"], "paths": projection["paths"]}
-        if key == "order":
-            value = supported_order(config, value)
-        if key == "analysis" and not config[key]["fieldLineage"] and not config["computedFields"]:
-            value = {**value, "fieldLineage": False}
-        if key == "numeric":
-            value = {**value, "double": config[key]["double"]}
-        if key == "computedFields" and supported_metrics(config, baseline):
-            value = config[key]
-        if key == "regularFields" and all(rule.keys() <= {"missingWeight"} for rule in config[key].values()):
-            value = config[key]
-        if key == "fieldDefaults":
-            regular = {**value["regularField"], "missingWeight": config[key]["regularField"]["missingWeight"]}
-            value = {**value, "regularField": regular}
         if config[key] != value:
             raise UnsupportedCase(f"Unsupported settings for {key}")
     policy = config["policy"]
     if policy["commandDetection"] != "structural" or policy["requireEffectiveCommands"]:
         raise UnsupportedCase("Only structural command policies are supported")
     requested = set(policy["requiredCommands"]) | set(policy["forbiddenCommands"])
-    if requested - supported_commands:
-        raise UnsupportedCase(f"Unsupported command policy: {sorted(requested - supported_commands)}")
+    unknown = requested - supported_commands
+    if unknown:
+        raise UnsupportedCase(f"Unsupported command policy: {sorted(unknown)}")
     arrays = config["arrays"]
     for path, rule in arrays["paths"].items():
         if rule.keys() - {"order", "completeness", "extraWeight", "subsetWeight"}:

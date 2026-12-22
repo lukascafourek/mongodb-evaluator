@@ -4,6 +4,7 @@ import platform
 import time
 import traceback
 from collections import Counter
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -15,6 +16,34 @@ from Comparator.evaluation.coordinator import evaluate_resolved, prepare_config
 
 LOG_DIR = Path(__file__).resolve().parent / "logs"
 
+@contextmanager
+def _case_step(record):
+    """Time the execution of a case evaluation step and record any exceptions."""
+    tick = time.perf_counter()
+    try:
+        yield
+    except Exception as exc:
+        record_failure(record, exc)
+    finally:
+        elapsed = round((time.perf_counter() - tick) * 1000, 3)
+        record["durationMs"] = record.get("durationMs", 0) + elapsed
+
+def _prepare(folder, backend, record):
+    """Resolve a case from a folder and prepare its configuration for evaluation."""
+    case = None
+    try:
+        case = backend.load_case(folder)
+        record["caseId"] = case.case_id
+        return case, prepare_config(case, backend)
+    except ConfigurationError as exc:
+        # Loading or preparing the configuration failed, so we cannot evaluate the case.
+        identity = case if case is not None else exc
+        if identity.task_id is None or identity.case_id is None:
+            raise
+        grade = configuration_grade(identity.task_id, identity.case_id, exc)
+        record.update(caseId=identity.case_id, status="graded", grade=grade)
+        return None
+
 def run_cases(folders, mode, *, live=False, shared=False, backend=None):
     """Evaluate a set of cases and return a report of the results and execution diagnostics."""
     if backend is None:
@@ -25,46 +54,22 @@ def run_cases(folders, mode, *, live=False, shared=False, backend=None):
     records = []
     batch = {}
     pending = []
-    # Resolve each case and prepare its configuration, recording any failures.
     for folder in folders:
-        tick = time.perf_counter()
         record = {"caseId": folder.name, "directory": str(folder.resolve())}
-        case = None
-        try:
-            case = backend.load_case(folder)
-            record["caseId"] = case.case_id
-            config = prepare_config(case, backend)
-        except ConfigurationError as exc:
-            task_id = case.task_id if case is not None else exc.task_id
-            case_id = case.case_id if case is not None else exc.case_id
-            if task_id is not None and case_id is not None:
-                try:
-                    grade = configuration_grade(task_id, case_id, exc)
-                except ValidationError as invalid_identity:
-                    # An invalid identity in the configuration is a failure of the case, not of the evaluation.
-                    record_failure(record, invalid_identity)
-                else:
-                    record.update(caseId=case_id, status="graded", grade=grade)
-            else:
-                record_failure(record, exc)
-        except Exception as exc:
-            record_failure(record, exc)
-        else:
-            pending.append((folder, case, config, record))
-        record["durationMs"] = round((time.perf_counter() - tick) * 1000, 3)
         records.append(record)
+        with _case_step(record):
+            prepared = _prepare(folder, backend, record)
+            if prepared is not None:
+                case, config = prepared
+                pending.append((folder, case, config, record))
     try:
         if pending:
             with backend.session(live=live, shared=shared, batch=batch) as provider_for:
                 for folder, case, config, record in pending:
-                    tick = time.perf_counter()
-                    try:
+                    with _case_step(record):
                         with provider_for(folder, record) as provider:
                             grade = evaluate_resolved(case, provider, backend, config)
                         record.update(grade=grade, status="graded")
-                    except Exception as exc:
-                        record_failure(record, exc)
-                    record["durationMs"] += round((time.perf_counter() - tick) * 1000, 3)
     except Exception as exc:
         # Shared setup and cleanup failures belong to the batch report.
         error = {"type": type(exc).__name__, "message": str(exc)}

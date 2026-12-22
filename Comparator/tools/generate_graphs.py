@@ -1,14 +1,16 @@
 """Generate graphs from the prototype selection and a stored-result report."""
 import argparse
-import csv
-import json
+import sys
 from collections import Counter
 from pathlib import Path
 import matplotlib as mpl
 from matplotlib.figure import Figure
 from matplotlib.ticker import MaxNLocator
-
 ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT.parent))
+from Comparator.tools.report_inputs import index_cases, read_csv, read_verdicts
+
 BASIC = ROOT / "BasicTests"
 OUTPUT = ROOT.parent / "results" / "graphs"
 INK = "#20384A"
@@ -17,31 +19,6 @@ VERDICTS = {"CORRECT": ("Correct", "#86C7A3"),
             "INCORRECT": ("Incorrect", "#ED9382"),
             "NEEDS_REVIEW": ("Needs review", "#8BBCE5"),
             "CONFIG_ERROR": ("Config. error", "#B6A1D8"),}
-
-def read_csv(path):
-    """Read a CSV file with UTF-8-sig encoding and return a list of dictionaries."""
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        return list(csv.DictReader(stream))
-
-def read_verdicts(selection, report):
-    """Use expected grades unless a complete stored-result evaluation was supplied."""
-    expected = {row["case_id"]: row["expected_verdict"] for row in selection}
-    if len(expected) != len(selection) or not expected:
-        raise ValueError("The selection must contain distinct case IDs and cannot be empty.")
-    if report is None:
-        return expected
-    data = json.loads(report.read_text(encoding="utf-8"))
-    if data["source"] != "prepared":
-        raise ValueError("Use a stored-result report generated with --all and without --live.")
-    actual = {}
-    for case in data["cases"]:
-        key = case["caseId"]
-        if case["status"] != "graded" or key in actual:
-            raise ValueError(f"Ungraded or duplicate case: {key}")
-        actual[key] = case["grade"]["verdict"]
-    if actual.keys() != expected.keys():
-        raise ValueError("The report must contain exactly the selected cases.")
-    return actual
 
 def rule_coverage(selection):
     """Count how many selected cases are covered by each comparison rule and return a horizontal bar chart."""
@@ -64,8 +41,8 @@ def rule_coverage(selection):
 
 def verdict_distribution(verdicts, observed):
     """Stack absolute verdict counts by source suite and label small segments outside."""
-    index = {r["case_id"]: r["source_suite"] for r in read_csv(BASIC / "test_cases_index.csv")}
-    counts = Counter((index[key], verdict) for key, verdict in verdicts.items())
+    index = index_cases(read_csv(BASIC / "test_cases_index.csv"))
+    counts = Counter((index[key]["source_suite"], verdict) for key, verdict in verdicts.items())
     suites = sorted({suite for suite, _ in counts})
     unknown = set(verdicts.values()) - VERDICTS.keys()
     if unknown:
@@ -81,7 +58,7 @@ def verdict_distribution(verdicts, observed):
                 offset = (0.36 if j % 2 == 0 else -0.36) if count < 4 else 0
                 ax.text(i + offset, totals[i] + count / 2, str(count), ha="center", va="center", weight="bold")
                 totals[i] += count
-    ax.set_xticks(range(len(suites)), [f"{s}\n(n = {n})" for s, n in zip(suites, totals)])
+    ax.set_xticks(range(len(suites)), [f"{s}\n(n = {n})" for s, n in zip(suites, totals, strict=True)])
     ax.set_xlim(-0.55, len(suites) - 0.45)
     ax.set_ylabel("Number of cases")
     ax.set_title("Recorded verdicts" if observed else "Expected verdicts", loc="left", weight="bold")

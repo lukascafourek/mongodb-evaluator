@@ -4,12 +4,11 @@ from decimal import Decimal, DecimalException, Inexact, localcontext
 from math import isclose, isfinite
 import re
 from Comparator.evaluation.comparison.arrays import accepted_array_findings, compare_array
-from Comparator.evaluation.comparison.matching import signature
+from Comparator.evaluation.comparison.matching import ordered_signature
 from Comparator.evaluation.model import Finding, UnsupportedCase
 from Comparator.values import Kind
 from Comparator.evaluation.contracts.configuration import ConfigurationError
 
-_ORDERED = {"defaultOrder": "respect", "paths": {}}
 _EJSON_TAGS = {Kind.INT64: "$numberLong", Kind.OBJECT_ID: "$oid", Kind.DECIMAL128: "$numberDecimal"}
 
 def rows_by_id(rows):
@@ -30,7 +29,7 @@ def changed_fields(ref, actual, path=()):
             before = left[name] if name in left else ref.field(name)
             after = right[name] if name in right else actual.field(name)
             yield from changed_fields(before, after, (*path, name))
-    elif signature(ref, path, _ORDERED) != signature(actual, path, _ORDERED):
+    elif ordered_signature(ref) != ordered_signature(actual):
         yield path, ref, actual
 
 def diagnostic_value(value):
@@ -41,14 +40,19 @@ def diagnostic_value(value):
         return value.data
     return {_EJSON_TAGS[value.kind]: str(value.data)}
 
-def numeric_evidence(value):
-    """Keep the original value for supported numeric types, or convert to a float for unsupported types."""
+def _json_number(value):
+    """Return a JSON number if the value can be represented without losing precision, otherwise None."""
     if isinstance(value, Decimal):
         if value == value.to_integral_value() and -2**63 <= value < 2**63:
             return int(value)
         number = float(value)
         return number if isfinite(number) and Decimal(str(number)) == value else None
     return value
+
+def numeric_evidence(expected, actual):
+    """Include the original numeric values if they can be represented as JSON numbers, otherwise None."""
+    pair = _json_number(expected.data), _json_number(actual.data)
+    return pair if None not in pair else None
 
 def computed_difference(ref, actual, rule, field, location):
     """Compare two computed values, yielding a single finding if they differ beyond the configured tolerance."""
@@ -78,8 +82,7 @@ def computed_difference(ref, actual, rule, field, location):
                 raise UnsupportedCase("Cannot establish the exact numeric difference") from exc
         if within:
             return
-    evidence = tuple(numeric_evidence(value.data) for value in (ref, actual))
-    yield Finding("WRONG_COMPUTED_VALUE", field, location, diagnostic_values=evidence if None not in evidence else None)
+    yield Finding("WRONG_COMPUTED_VALUE", field, location, diagnostic_values=numeric_evidence(ref, actual))
 
 def field_differences(ref, actual, path, arrays, root, accepted_paths, double):
     """Classify one changed field under its configured array policy."""
@@ -178,16 +181,17 @@ def compare_keyed_rows(reference, student, arrays, projection=None, computed=Non
     relaxed_fields = set()
     omissions = defaultdict(list)
     for key, row in left.items():
+        student_row = right[key]
+        root = f"$[id={key}]"
         for name, rule in computed.items():
-            findings.extend(computed_difference(row.field(name), right[key].field(name), rule,
-                                                name, f"$[id={key}].{name}"))
-        for path, ref, actual in changed_fields(row, right[key]):
+            findings.extend(computed_difference(row.field(name), student_row.field(name), rule, name, f"{root}.{name}"))
+        for path, ref, actual in changed_fields(row, student_row):
             if path[0] in computed:
                 continue
             if projection and relaxed_shape_change(path, ref, actual, projection):
                 relaxed_fields.add(".".join(path))
                 continue
-            for finding in field_differences(ref, actual, path, arrays, f"$[id={key}]", accepted_paths, double):
+            for finding in field_differences(ref, actual, path, arrays, root, accepted_paths, double):
                 if finding.code == "MISSING_FIELD":
                     omissions[finding.field].append(finding)
                 else:
@@ -197,7 +201,7 @@ def compare_keyed_rows(reference, student, arrays, projection=None, computed=Non
             findings.append(Finding("MISSING_FIELD", field, f"$[*].{field}", affected_ids=tuple(left)))
         else:
             findings.extend(occurrences)
-    if relaxed_fields and not any(issue.code not in {"ACCEPTABLE_ORDER_DIFFERENCE"} for issue in findings):
+    if relaxed_fields and all(issue.code == "ACCEPTABLE_ORDER_DIFFERENCE" for issue in findings):
         field = next(iter(relaxed_fields)) if len(relaxed_fields) == 1 else None
         findings.append(Finding("ACCEPTABLE_PROJECTION_DIFFERENCE", field))
     if any(issue.code == "ARRAY_ORDER_MISMATCH" for issue in findings):

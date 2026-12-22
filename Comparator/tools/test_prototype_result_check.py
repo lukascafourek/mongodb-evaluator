@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from Comparator.tools.report_inputs import index_cases, read_verdicts, report_cases
 from Comparator.tools.prototype_result_check import compare_grade, read_grade, run, same_issues, same_value
 
 def make_case(root):
@@ -129,6 +130,34 @@ class GradeCheckTests(unittest.TestCase):
                     report, code = run(selection, index, root, results, root / status)
                     self.assertEqual((code, report["counts"]), (expected_code, {status: 1}))
                     self.assertTrue((root / status).is_file())
+
+    def test_report_inputs_preserve_case_identity(self):
+        """Neither index_cases nor report_cases should modify the case_id or caseId fields."""
+        row = {"case_id": "TC1"}
+        with self.assertRaises(ValueError):
+            index_cases([row, row])
+        record = {"caseId": "TC1"}
+        for count, cases in [(True, [record]), (2, [record]), (2, [record, record]), (1, [{"caseId": ""}])]:
+            with self.subTest(count=count, cases=cases), self.assertRaises(ValueError):
+                report_cases({"mode": "batch", "caseCount": count, "cases": cases})
+
+    def test_graph_verdicts_require_complete_stored_grades(self):
+        """Plot verdicts from a stored evaluation report, and reject incomplete or inconsistent reports."""
+        selection = [{"case_id": "TC1", "expected_verdict": "CORRECT"}]
+        self.assertEqual(read_verdicts(selection, None), {"TC1": "CORRECT"})
+        grade = {"caseId": "TC1", "verdict": "INCORRECT"}
+        record = {"caseId": "TC1", "status": "graded", "grade": grade}
+        report = {"source": "prepared", "mode": "batch", "caseCount": 1, "cases": [record]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "grades.json"
+            path.write_text(json.dumps(report), encoding="utf-8")
+            self.assertEqual(read_verdicts(selection, path), {"TC1": "INCORRECT"})
+            for change in ({"source": "mongodb"}, {"runtimeError": {}}, {"caseCount": 2},
+                           {"cases": [{**record, "status": "error"}]},
+                           {"cases": [{**record, "grade": {**grade, "caseId": "TC2"}}]}):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    path.write_text(json.dumps({**report, **change}), encoding="utf-8")
+                    read_verdicts(selection, path)
 
     def test_check_saved_evaluation(self):
         """Single and batch modes should check saved evaluation results and report the correct status."""
